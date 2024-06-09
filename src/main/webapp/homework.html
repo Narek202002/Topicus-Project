@@ -14,7 +14,6 @@
 <div class="sidebar">
     <ul>
         <img src="Group%201.svg" alt="Site Logo" class="sidebar-logo">
-        <li><a href="#">home</a></li>
         <li><a href="#">calendar</a></li>
         <li><a href="#">homework</a></li>
     </ul>
@@ -25,11 +24,11 @@
         <h1>Homework</h1>
     </header>
 
-   <label for="filter">Filter:</label>
+    <label for="filter">Filter:</label>
     <select id="filter" name="filter">
         <option value="all">All</option>
-        <option value="recent">To DO</option>
-        <option value="popular">Complete</option>
+        <option value="to do">To Do</option>
+        <option value="complete">Complete</option>
     </select>
 
     <table>
@@ -45,11 +44,11 @@
         <tbody>
         <tr>
             <td>Mathematics</td>
-            <td>29-05-2024</td>
+            <td>29-07-2024</td>
             <td><span class="status done">Done</span></td>
             <td>2h</td>
             <td><button>Details</button><button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-                <input type="checkbox" name="done">
+                <input type="checkbox" class="status-toggle" name="done">
             </td>
         </tr>
         <tr>
@@ -58,7 +57,7 @@
             <td><span class="status pending">Pending</span></td>
             <td>1h</td>
             <td><button>Details</button><button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-                <input type="checkbox" name="done">
+                <input type="checkbox" class="status-toggle" name="done">
             </td>
         </tr>
         <tr>
@@ -67,7 +66,7 @@
             <td><span class="status overdue">Overdue</span></td>
             <td>1h</td>
             <td><button>Details</button><button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-                <input type="checkbox" name="done">
+                <input type="checkbox" class="status-toggle" name="done">
             </td>
         </tr>
         <tr>
@@ -76,20 +75,23 @@
             <td><span class="status pending">Pending</span></td>
             <td>12h</td>
             <td><button>Details</button><button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-                <input type="checkbox" name="done">
+                <input type="checkbox" class="status-toggle" name="done">
             </td>
         </tr>
         <tr>
             <td>PE</td>
-            <td>02-05-2024</td>
+            <td>20-05-2024</td>
             <td><span class="status done">Done</span></td>
             <td>1h</td>
-            <td><button>Details</button><button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-                <input type="checkbox" name="done">
+            <td><button>Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+                <input type="checkbox" class="status-toggle" name="done">
             </td>
         </tr>
         </tbody>
     </table>
 </div>
+<script src="homework.js"></script>
 </body>
+
 </html>

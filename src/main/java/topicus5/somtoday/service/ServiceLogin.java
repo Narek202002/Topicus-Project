@@ -20,6 +20,5 @@ public class ServiceLogin extends HttpServlet {
 
         String pswd = request.getParameter("pswd");
 
-
     }
 }

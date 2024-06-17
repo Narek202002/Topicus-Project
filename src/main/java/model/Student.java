@@ -1,5 +1,7 @@
 package model;
 
+import model.calendar.Calendar;
+
 public class Student {
     private long id;
     private Calendar calendar;

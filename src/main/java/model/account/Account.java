@@ -1,4 +1,6 @@
-package model;
+package model.account;
+
+import model.Person;
 
 public class Account {
     private long id;

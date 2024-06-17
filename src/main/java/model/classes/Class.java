@@ -1,6 +1,6 @@
 package model.classes;
 
-import model.Teacher;
+import model.teacher.*;
 
 public class Class {
     private String student_id;

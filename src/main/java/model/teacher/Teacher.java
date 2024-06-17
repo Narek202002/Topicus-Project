@@ -1,16 +1,16 @@
-package model;
+package model.teacher;
 
-import model.calendar.Calendar;
+import model.calendar.*;
+import model.person.*;
 
-public class Student {
+public class Teacher {
     private long id;
     private Calendar calendar;
     private Person person;
 
-    public Student(Calendar calendar, Person person){
-        this.calendar = calendar;
+    public Teacher(Person person, Calendar calendar){
         this.person = person;
-
+        this.calendar = calendar;
     }
 
     public Calendar getCalendar() {

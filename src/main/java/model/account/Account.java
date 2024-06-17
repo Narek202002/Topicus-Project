@@ -1,6 +1,6 @@
 package model.account;
 
-import model.Person;
+import model.person.Person;
 
 public class Account {
     private long id;

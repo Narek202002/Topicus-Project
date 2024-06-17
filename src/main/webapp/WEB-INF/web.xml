@@ -6,4 +6,14 @@
     <welcome-file-list>
         <welcome-file>login.html</welcome-file>
     </welcome-file-list>
+    <servlet>
+        <description>Service login functionality</description>
+        <display-name>ServiceLogin</display-name>
+        <servlet-name>ServiceLogin</servlet-name>
+        <servlet-class>topicus5.somtoday.service.ServiceLogin</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServiceLogin</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
 </web-app>

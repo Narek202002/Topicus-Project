@@ -10,6 +10,7 @@ public class AuthService {
     public boolean authenticate(String email, String password) throws SQLException {
         User user = userDAO.findUserByEmail(email);
         Hasher hasher = new Hasher();
+        System.out.println("Comparing " + hasher.hash(password) + " to " + user.getPassword());
         return user != null && hasher.hash(password).equals(user.getPassword());
     }
 }

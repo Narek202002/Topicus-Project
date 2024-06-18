@@ -17,13 +17,14 @@
     <div class="login-header">
       <span>Login</span>
     </div>
+    <form id="LoginForm">
     <div class="input_box">
       <input type="text" name="user" id="user" class="input-field">
-      <label for="user" class="label">Username</label>
+      <label for="user" class="label">Email</label>
       <i class="bx bx-user icon"></i>
     </div>
     <div class="input_box">
-      <input type="text" name="pswd" id="pswd" class="input-field">
+      <input type="password" name="pswd" id="pswd" class="input-field">
       <label for="pswd" class="label">Password</label>
       <i class="bx bx-lock-alt icon"></i>
     </div>
@@ -32,10 +33,11 @@
       <label for="remember">Remember me</label>
     </div>
     <div class="input_box">
-      <input type="sumbit" class="input-submit" value="Login">
+      <button type="sumbit" class="input-submit" value="Login">Login</button>
     </div>
+    </form>
   </div>
 </div>
-
+<script src="js/login.js"></script>
 </body>
 </html>

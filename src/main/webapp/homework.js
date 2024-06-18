@@ -1,42 +1,107 @@
-document.getElementById('filter').addEventListener('change', function() {
-    var value = this.value;
-    var rows = document.querySelectorAll('.content tbody tr');
-    var tableRows = Array.from(rows); // Convert NodeList to Array for sorting
+document.addEventListener('DOMContentLoaded', function() {
+    checkCheckboxes();
+    sortAndFilterTable();
+});
 
-    // Always sort rows by date first
+function checkCheckboxes() {
+    const rows = document.querySelectorAll('.content tbody tr');
+    rows.forEach(row => {
+        const status = row.querySelector('.status').textContent.trim();
+        const checkbox = row.querySelector('.status-toggle');
+        if (status.toLowerCase() === 'done') {
+            checkbox.checked = true;
+        }
+    });
+}
+
+document.getElementById('filter').addEventListener('change', sortAndFilterTable);
+
+function sortAndFilterTable() {
+    var value = document.getElementById('filter').value;
+    var rows = document.querySelectorAll('.content tbody tr');
+    var tableRows = Array.from(rows);
+
+    // Sort rows by date
     tableRows.sort(function(a, b) {
-        var dateA = a.cells[1].textContent.split('-');
-        var dateB = b.cells[1].textContent.split('-');
-        // Adjust these indices based on your date format DD-MM-YYYY
-        dateA = new Date(dateA[0], dateA[1] - 1, dateA[2]);
-        dateB = new Date(dateB[0], dateB[1] - 1, dateB[2]);
+        var dateA = a.cells[1].textContent.trim().split('-');
+        var dateB = b.cells[1].textContent.trim().split('-');
+        dateA = new Date(dateA[2], dateA[1] - 1, dateA[0]);
+        dateB = new Date(dateB[2], dateB[1] - 1, dateB[0]);
         return dateA - dateB;
     });
 
-    // Apply filtering based on the selected status
-    if (value !== 'all') {
-        const isComplete = value === 'complete';
-        tableRows = tableRows.filter(row => {
-            const status = row.querySelector('.status').textContent.trim().toLowerCase();
-            return (isComplete && status === 'done') || (!isComplete && status !== 'done');
-        });
-    }
-
-    // Clear existing rows and re-append sorted and potentially filtered rows
+    // Apply sorting
     const tbody = document.querySelector('.content tbody');
     tbody.innerHTML = '';
-    tableRows.forEach(row => {
-        tbody.appendChild(row);
+    tableRows.forEach(row => tbody.appendChild(row)); // Append sorted rows
+
+    // Filter by showing/hiding rows instead of removing them
+    if (value === 'all') {
+        tableRows.forEach(row => row.style.display = ''); // Show all rows
+    } else {
+        const isComplete = value === 'complete';
+        tableRows.forEach(row => {
+            const status = row.querySelector('.status').textContent.trim().toLowerCase();
+            if ((isComplete && status === 'done') || (!isComplete && status !== 'done')) {
+                row.style.display = ''; // Show row
+            } else {
+                row.style.display = 'none'; // Hide row
+            }
+        });
+    }
+}
+
+
+document.querySelectorAll('.status-toggle').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        var statusSpan = this.closest('tr').querySelector('.status');
+
+        if (this.checked) {
+            statusSpan.textContent = 'Done';
+            statusSpan.classList.remove('pending', 'overdue');
+            statusSpan.classList.add('done');
+        } else {
+            statusSpan.textContent = 'Pending';
+            statusSpan.classList.remove('done');
+            statusSpan.classList.add('pending');
+        }
     });
 });
 
+// Retrieve modals
+var detailModal = document.getElementById("detailsModal");
+var calendarModal = document.getElementById('calendarModal');
 
+// Retrieve close buttons
+var spans = document.querySelectorAll(".close"); // Using a general class for all close buttons
 
-
-document.querySelectorAll('button').forEach(button => {
-    if (button.textContent.trim() === 'Details') {
-        button.addEventListener('click', () => {
-            alert('More details here!');
-        });
+// Event listeners for modal close buttons
+spans.forEach(span => {
+    span.onclick = function() {
+        span.closest('.modal').style.display = "none";
     }
 });
+
+// Retrieve action buttons
+var btnDetails = document.querySelectorAll('.button-details');
+var btnCalendar = document.querySelectorAll('.button-img');
+
+// Add event listeners for modal open buttons
+btnDetails.forEach(button => {
+    button.addEventListener('click', function() {
+        detailModal.style.display = "block";
+    });
+});
+
+btnCalendar.forEach(button => {
+    button.addEventListener('click', function() {
+        calendarModal.style.display = "block";
+    });
+});
+
+// Close modals by clicking outside
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+    }
+}

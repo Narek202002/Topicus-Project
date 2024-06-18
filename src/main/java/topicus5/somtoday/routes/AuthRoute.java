@@ -28,7 +28,6 @@ public class AuthRoute {
     }
 
     @GET
-    @Path("/test")
     @Produces(MediaType.TEXT_PLAIN)
     public Response testEndpoint() {
         return Response.ok("Server is running and can handle requests.").build();

@@ -3,7 +3,7 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
     let username = document.getElementById("user").value;
     let password = document.getElementById("pswd").value;
 
-    fetch('http://localhost:8080/somtoday/api/auth/login', {
+    fetch('http://localhost:8080/topicus5/api/auth/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

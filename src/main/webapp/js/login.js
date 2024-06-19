@@ -1,5 +1,6 @@
 document.getElementById("LoginForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    let role = document.getElementById("role").value; // Get the selected role
     let username = document.getElementById("user").value;
     let password = document.getElementById("pswd").value;
 

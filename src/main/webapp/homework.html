@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="homework.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <title>Topicus</title>
+</head>
+<body>
+<div class="sidebar">
+    <ul>
+        <img src="Group%201.svg" alt="Site Logo" class="sidebar-logo">
+        <li><a href="calendar.html">calendar</a></li>
+        <li><a href="#">homework</a></li>
+    </ul>
+</div>
+
+<div class="content">
+    <header>
+        <h1>Homework</h1>
+    </header>
+
+    <label for="filter">Filter:</label>
+    <select id="filter" name="filter">
+        <option value="all">All</option>
+        <option value="to do">To Do</option>
+        <option value="complete">Complete</option>
+    </select>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Mathematics</td>
+            <td>29-07-2024</td>
+            <td><span class="status done">Done</span><input type="checkbox" class="status-toggle" name="done"></td>
+            <td>2h</td>
+            <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>
+        </tr>
+        <tr>
+            <td>Chemistry</td>
+            <td>29-05-2024</td>
+            <td><span class="status pending">Pending</span> <input type="checkbox" class="status-toggle" name="done"></td>
+            <td>1h</td>
+            <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>
+        </tr>
+        <tr>
+            <td>Biology</td>
+            <td>02-05-2024</td>
+            <td><span class="status overdue">Overdue</span> <input type="checkbox" class="status-toggle" name="done"></td>
+            <td>1h</td>
+            <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>
+        </tr>
+        <tr>
+            <td>Mathematics</td>
+            <td>22-06-2024</td>
+            <td><span class="status pending">Pending</span> <input type="checkbox" class="status-toggle" name="done"></td>
+            <td>12h</td>
+            <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>
+        </tr>
+        <tr>
+            <td>PE</td>
+            <td>20-05-2024</td>
+            <td><span class="status done">Done</span> <input type="checkbox" class="status-toggle" name="done"></td>
+            <td>1h</td>
+            <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<!-- The Modal for details -->
+<!-- Details Modal -->
+<div id="detailsModal" class="modal">
+    <div class="modal-content">
+        <span class="close close-detail">&times;</span>
+        <h2>Details</h2>
+        <p>Here are the details of the selected item.</p>
+    </div>
+</div>
+
+<!-- Calendar Modal -->
+<div id="calendarModal" class="modal">
+    <div class="modal-content">
+        <span class="close close-calendar">&times;</span>
+        <h2>Add to Calendar</h2>
+        <p>Here you can add or view calendar entries.</p>
+    </div>
+</div>
+<script src="homework.js"></script>
+</body>
+
+</html>

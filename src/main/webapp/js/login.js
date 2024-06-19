@@ -12,6 +12,8 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
     }).then(response => {
         if (response.ok) {
             console.log('Login successful!');
+            //window.location.href = 'src/main/webapp/login.html';
+
         } else {
             alert('Login failed')
         }

@@ -11,6 +11,7 @@ import topicus5.somtoday.service.AuthService;
 public class AuthRoute {
     private AuthService authService = new AuthService();
 
+
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -18,6 +19,7 @@ public class AuthRoute {
     public Response login(User user) {
         try {
             if (authService.authenticate(user.getEmail(), user.getPassword())) {
+
                 return Response.ok().build();
             } else {
                 return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid credentials").build();

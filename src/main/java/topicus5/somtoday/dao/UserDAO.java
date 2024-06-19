@@ -7,7 +7,8 @@ import java.sql.SQLException;
 import topicus5.somtoday.model.User;
 import topicus5.somtoday.util.DatabaseUtil;
 
-public class UserDAO {
+public enum UserDAO {
+    INSTANCE;
     public User findUserByEmail(String email) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person WHERE email = ?";
@@ -16,7 +17,7 @@ public class UserDAO {
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
                         User user = new User();
-                        user.setUsername(rs.getString("email"));
+                        user.setEmail(rs.getString("email"));
                         user.setPassword(rs.getString("password"));
                         return user;
                     }

@@ -18,6 +18,11 @@
       <span>Login</span>
     </div>
     <form id="LoginForm">
+      <label for="role">Role:</label>
+      <select id="role" name="role" class="input-field">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
     <div class="input_box">
       <input type="text" name="user" id="user" class="input-field">
       <label for="user" class="label">Email</label>
@@ -27,10 +32,6 @@
       <input type="password" name="pswd" id="pswd" class="input-field">
       <label for="pswd" class="label">Password</label>
       <i class="bx bx-lock-alt icon"></i>
-    </div>
-    <div class="remember_me">
-      <input type="checkbox" id="remember">
-      <label for="remember">Remember me</label>
     </div>
     <div class="input_box">
       <button type="sumbit" class="input-submit" value="Login">Login</button>

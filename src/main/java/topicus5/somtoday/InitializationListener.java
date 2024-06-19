@@ -12,14 +12,13 @@ import topicus5.somtoday.dao.UserDAO;
 public class InitializationListener implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        System.out.println("Initializing PokeApp...");
-        UserDAO.INSTANCE.findUserByEmail("narekmoradian@gmail.com");
+        System.out.println("Initializing SomToday...");
         System.out.println("initialized.");
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        System.out.println("Shutting down PokeApp...");
-        System.out.println("PokeApp shutdown.");
+        System.out.println("Shutting down SomToday...");
+        System.out.println("SomToday shutdown.");
     }
 }

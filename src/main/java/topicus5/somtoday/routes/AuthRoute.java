@@ -17,8 +17,12 @@ public class AuthRoute {
     @Path("/login")
     public Response login(User user) {
         try {
+            if (user == null) {
+                return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing").build();
+            }
             if (authService.authenticate(user.getEmail(), user.getPassword())) {
-                return Response.ok().build();
+                String token = authService.generateToken();
+                return Response.ok().entity("{\"token\": \"" + token + "\"}").build();
             } else {
                 return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid credentials").build();
             }

@@ -3,7 +3,7 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
     let username = document.getElementById("user").value;
     let password = document.getElementById("pswd").value;
 
-    fetch('http://localhost:8080/topicus5/api/auth/login', {
+    fetch('http://localhost:8080/somtoday/api/auth/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -11,10 +11,13 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
         body: JSON.stringify({email: username, password: password})
     }).then(response => {
         if (response.ok) {
-            console.log('Login successful!');
+            return response.json();
         } else {
             alert('Login failed')
         }
+    }).then(data => {
+        sessionStorage.setItem('token', data.token);
+        window.location.href = 'http://localhost:8080/somtoday/';
     }).catch(error => {
         console.error('Error:', error);
         alert('Login failed: ' + error.message);

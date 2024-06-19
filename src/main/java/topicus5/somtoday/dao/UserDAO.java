@@ -17,7 +17,7 @@ public enum UserDAO {
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
                         User user = new User();
-                        user.setUsername(rs.getString("email"));
+                        user.setEmail(rs.getString("email"));
                         user.setPassword(rs.getString("password"));
                         return user;
                     }

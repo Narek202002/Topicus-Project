@@ -6,7 +6,6 @@
     <link rel="stylesheet" href="classes.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <title>Topicus</title>
 </head>
@@ -15,10 +14,27 @@
     <ul>
         <img src="Group%201.svg" alt="Site Logo" class="sidebar-logo">
         <li><a href="#">calendar</a></li>
-        <li><a href="#">homework</a></li>
+        <li><a href="#">classes</a></li>
+        <li><a href="#"></a></li>
+        <li><a href="#"></a></li>
     </ul>
 </div>
 
-
+<main class="content">
+    <section class="class-list">
+        <!-- No initial class divs here, they will be added dynamically -->
+    </section>
+</main>
+<script src="classes.js"></script>
+<button onclick="addClass()" class="add-new-class-button">Add New Class</button>
+<div class="class-list"></div>
+<div id="addClassModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Please enter the name of the new class:</p>
+        <input type="text" id="newClassName" placeholder="Class Name">
+        <button onclick="submitNewClass()">create class</button>
+    </div>
+</div>
 </body>
 </html>

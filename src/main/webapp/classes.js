@@ -75,6 +75,7 @@ function createClass(className) {
     newClassDiv.appendChild(addStudentButton);
 
     document.querySelector('.class-list').appendChild(newClassDiv);
+    updateClassVisibility();
 }
 
 function addStudentToNewClass(inputElement, listElement) {
@@ -89,4 +90,24 @@ function addStudentToNewClass(inputElement, listElement) {
         listElement.appendChild(newListElement);
         inputElement.value = ''; // Clear input field after adding
     }
+}
+
+
+function updateClassVisibility() {
+    var classes = document.querySelectorAll('.class');
+    var msg = document.getElementById('noClassesMsg');
+    if (classes.length > 0) {
+        msg.style.display = 'none'; // Hide message if classes exist
+    } else {
+        msg.style.display = 'block'; // Show message if no classes exist
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateClassVisibility();
+});
+
+function deleteClass(classElement) {
+    classElement.parentNode.removeChild(classElement);
+    updateClassVisibility(); // Call to update after deletion
 }

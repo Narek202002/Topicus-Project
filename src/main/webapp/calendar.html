@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button id="today">Today</button>
+        <button id="prev-week">&lt;</button>
+        <span id="current-month-year"></span>
+        <button id="next-week">&gt;</button>
+    </div>
+    <div class="calendar-body">
+        <div class="day-names">
+            <div></div>
+            <div>MON</div>
+            <div>TUE</div>
+            <div>WED</div>
+            <div>THU</div>
+            <div>FRI</div>
+            <div>SAT</div>
+            <div>SUN</div>
+        </div>
+        <div id="days" class="days-grid">
+
+        </div>
+    </div>
+</div>
+<script src="js/calendar.js"></script>
+</body>
+</html>

@@ -1,7 +1,56 @@
 package topicus5.somtoday.routes;
 
-import jakarta.ws.rs.Path;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
+import java.util.ArrayList;
+import topicus5.somtoday.dao.HomeworkDAO;
+import topicus5.somtoday.dao.UserDAO;
+import topicus5.somtoday.model.*;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Response;
+import topicus5.somtoday.service.AuthService;
+import topicus5.somtoday.service.SplitterService;
+
 
 @Path("/homework")
 public class HomeworkRoute {
+
+    private SplitterService splitterService;
+
+    @POST
+    @Path("/{id}/split")
+    public Response splitHomework(int id, int parts){
+        for(Homework homework: SplitterService.splitHomework(id, parts)){
+            HomeworkDAO.INSTANCE.addHomework(homework);
+        }
+
+        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
+
+
+        return Response.ok().build();
+    }
+
+    @GET
+    @Produces("application/json")
+    public Response getHomework(@Context HttpHeaders headers) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
+        ArrayList<Homework> homeworkList= HomeworkDAO.INSTANCE.getHomeworkForStudent(studentId);
+
+        String json = "";
+        try {
+            json = new ObjectMapper().writeValueAsString(homeworkList);
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+        return Response.ok(json).build();
+    }
+
 }

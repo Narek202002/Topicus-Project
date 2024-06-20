@@ -23,6 +23,14 @@ window.onload = function () {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
+fetch('http://localhost:8080/somtoday/api/homework', {
+    method : 'GET',
+    headers: {
+        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    }
+}).then(response => {
+    console.log(response);
+})
 document.addEventListener('DOMContentLoaded', function() {
     checkCheckboxes();
     sortAndFilterTable();

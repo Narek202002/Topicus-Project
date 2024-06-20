@@ -6,14 +6,13 @@ import topicus5.somtoday.dao.HomeworkDAO;
 import topicus5.somtoday.model.Homework;
 
 public class SplitterService {
-    private HomeworkDAO homeworkDAO = new HomeworkDAO();
 
     public Homework getHomeworkByID(int id){
-        return homeworkDAO.findHomeworkByID(id);
+        return HomeworkDAO.INSTANCE.findHomeworkByID(id);
     }
 
     public static List<Homework> splitHomework(int id, int parts){
-        Homework homework = homeworkDAO.findHomeworkByID(id);
+        Homework homework = HomeworkDAO.INSTANCE.findHomeworkByID(id);
 
         if(parts <= 0 || homework.getTime_indication() <= 0) {
             throw new IllegalArgumentException("Invalid parts or time indication");

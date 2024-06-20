@@ -7,7 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import topicus5.somtoday.model.Homework;
 import topicus5.somtoday.util.DatabaseUtil;
-public class HomeworkDAO {
+public enum HomeworkDAO {
+    INSTANCE;
 
 
     public Homework findHomeworkByID(int id){
@@ -70,6 +71,11 @@ public class HomeworkDAO {
         }
     }
 
+    /**
+     * Get all homework for a student
+     * @param student_id the id of the student
+     * @return a list of homework
+     */
     public ArrayList<Homework> getHomeworkForStudent(int student_id) {
         ArrayList<Homework> homeworkList = new ArrayList<>();
         try (Connection connection = DatabaseUtil.getConnection()) {

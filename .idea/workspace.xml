@@ -4,17 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d3a1bc7a-ea83-4b98-a259-7d1635f32e52" name="Changes" comment="classes updated">
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/js/calendar.js" afterDir="false" />
+    <list default="true" id="d3a1bc7a-ea83-4b98-a259-7d1635f32e52" name="Changes" comment="calendar">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/script.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/style.css" beforeDir="false" />
     </list>
     <list id="863cb7e7-b651-476a-949c-09ddf3b5fa5b" name="Changes by Steve Harvey" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -54,23 +48,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "teacher__front",
-    "last_opened_file_path": "C:/Uni/M4/Project/topicus5",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;teacher__front&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Uni/M4/Project/topicus5&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Uni\M4\Project\topicus5\src\main\webapp\js" />
@@ -94,7 +88,8 @@
       <option name="presentableId" value="Default" />
       <updated>1718808113745</updated>
       <workItem from="1718808129264" duration="7902000" />
-      <workItem from="1718819184814" duration="3964000" />
+      <workItem from="1718819184814" duration="4849000" />
+      <workItem from="1718874881414" duration="1849000" />
     </task>
     <task id="LOCAL-00002" summary="classes page as good as done">
       <option name="closed" value="true" />
@@ -112,7 +107,15 @@
       <option name="project" value="LOCAL" />
       <updated>1718820734271</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="calendar">
+      <option name="closed" value="true" />
+      <created>1718823259147</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1718823259147</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -148,6 +151,7 @@
     <MESSAGE value="?" />
     <MESSAGE value="dropdown student and teacher" />
     <MESSAGE value="classes updated" />
-    <option name="LAST_COMMIT_MESSAGE" value="classes updated" />
+    <MESSAGE value="calendar" />
+    <option name="LAST_COMMIT_MESSAGE" value="calendar" />
   </component>
 </project>

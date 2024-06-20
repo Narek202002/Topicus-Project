@@ -9,16 +9,48 @@ body {
     overflow: hidden;
 }
 
+.sidebar {
+    width: 100px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #5261FE;
+    color: white;
+    padding: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.sidebar-logo {
+    width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto 40px;
+}
+
+
 .calendar-container {
-    width: 90%;
-    max-width: 1200px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 109%;
+    margin-right: 1080px;
+    max-height: 100vh;
     background-color: white;
     border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    max-height: 90vh;
 }
 
 .calendar-header {

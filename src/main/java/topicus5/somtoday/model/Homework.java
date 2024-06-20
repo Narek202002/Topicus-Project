@@ -5,6 +5,16 @@ public class Homework {
     private int time_indication;
     private boolean is_cuttable;
 
+    public String getLesson() {
+        return lesson;
+    }
+
+    public void setLesson(String lesson) {
+        this.lesson = lesson;
+    }
+
+    private String lesson;
+
     public Homework(){}
     public Homework( String description, int time_indication, boolean is_cuttable){
         this.description = description;

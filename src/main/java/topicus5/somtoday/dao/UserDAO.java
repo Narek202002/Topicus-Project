@@ -30,4 +30,21 @@ public enum UserDAO {
         }
         return null;
     }
+
+    public int getId(String email) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT id FROM somtoday.person WHERE email = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, email);
+                try (ResultSet rs = statement.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getInt("id");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
 }

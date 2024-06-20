@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import topicus5.somtoday.model.Homework;
 import topicus5.somtoday.util.DatabaseUtil;
 public class HomeworkDAO {
@@ -67,6 +68,31 @@ public class HomeworkDAO {
         }catch (SQLException e){
             throw new RuntimeException(e);
         }
+    }
+
+    public ArrayList<Homework> getHomeworkForStudent(int student_id) {
+        ArrayList<Homework> homeworkList = new ArrayList<>();
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT * FROM somtoday.homework h, somtoday.lesson l, somtoday.class c, somtoday.student s, somtoday.classes_and_students cs " +
+                    "WHERE h.lesson = l.id AND l.class = cs.class AND cs.student_id = s.student_id AND s.student_id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, student_id);
+                try (ResultSet rs = statement.executeQuery()) {
+                    while (rs.next()) {
+                        Homework homework = new Homework();
+                        homework.setDescription(rs.getString("description"));
+                        homework.setTime_indication(
+                                Integer.parseInt(rs.getString("time_indication")));
+                        homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
+                        homework.setLesson(rs.getString("lesson"));
+                        homeworkList.add(homework);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return null;
     }
 
 }

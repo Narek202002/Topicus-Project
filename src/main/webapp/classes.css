@@ -1,0 +1,140 @@
+body, html {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.sidebar {
+    width: 100px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #5261FE;
+    color: white;
+    padding: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.sidebar-logo {
+    width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto 40px;
+}
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    margin-left: 220px;
+}
+
+.class-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* This will evenly space the classes and handle margins */
+}
+
+.class {
+    width: 300px; /* Fixed width */
+    height: 300px; /* Fixed height */
+    margin: 20px; /* Provides space between class boxes */
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden; /* Ensures no content spills outside */
+}
+
+.class ul {
+    overflow-y: auto; /* Enables vertical scroll if content overflows */
+    margin: 0;
+    padding: 0;
+    height: calc(100% - 60px); /* Adjust based on the space taken by other elements */
+}
+
+.class ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.delete-button {
+    cursor: pointer;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.add-student-form {
+    margin-top: 20px;
+}
+
+
+.add-new-class-button {
+    position: fixed; /* Keep the button fixed during scrolling */
+    right: 20px; /* Distance from the right edge of the viewport */
+    bottom: 20px; /* Distance from the bottom edge of the viewport */
+    width: 200px;
+    height: 50px;
+    background-color: #5261FE;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 30px;
+}
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 500px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}

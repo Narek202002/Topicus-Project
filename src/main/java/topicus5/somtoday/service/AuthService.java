@@ -1,29 +1,39 @@
 package topicus5.somtoday.service;
 
 import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 import topicus5.somtoday.dao.UserDAO;
 import topicus5.somtoday.model.User;
 
 public class AuthService {
 
-    private Map < String, String > tokens = new HashMap< >();
-    public boolean authenticate(String email, String password) throws SQLException {
-        User user = UserDAO.INSTANCE.findUserByEmail(email);
+    public boolean authenticate(String email, String password, String role) throws SQLException {
+        User user = UserDAO.INSTANCE.findUserByEmail(email, role);
         Hasher hasher = new Hasher();
         System.out.println("Comparing " + hasher.hash(password) + " to " + user.getPassword());
         return user != null && hasher.hash(password).equals(user.getPassword());
     }
 
-    public String generateToken(String email) {
-        String token = UUID.randomUUID().toString();
-        tokens.put(token, email);
+    public String generateToken(String email, String role) {
+        String token = email + ":" + UUID.randomUUID().toString() + ":" + role;
         return token;
     }
 
     public boolean validateToken(String token) {
-        return tokens.containsKey(token);
+        return token != null;
+    }
+
+    public String getRoleFromToken(String token) {
+        if (validateToken(token)) {
+            return token.split(":")[2];
+        }
+        return null;
+    }
+
+    public String getEmailFromToken(String token) {
+        if (validateToken(token)) {
+            return token.split(":")[0];
+        }
+        return null;
     }
 }

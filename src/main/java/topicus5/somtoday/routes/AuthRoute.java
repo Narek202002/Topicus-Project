@@ -1,6 +1,8 @@
 package topicus5.somtoday.routes;
 
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.sql.SQLException;
@@ -20,8 +22,8 @@ public class AuthRoute {
             if (user == null) {
                 return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing").build();
             }
-            if (authService.authenticate(user.getEmail(), user.getPassword())) {
-                String token = authService.generateToken(user.getEmail());
+            if (authService.authenticate(user.getEmail(), user.getPassword(), user.getRole())) {
+                String token = authService.generateToken(user.getEmail(), user.getRole());
                 return Response.ok().entity("{\"token\": \"" + token + "\"}").build();
             } else {
                 return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid credentials").build();
@@ -36,4 +38,21 @@ public class AuthRoute {
     public Response testEndpoint() {
         return Response.ok("Server is running and can handle requests.").build();
     }
+
+    @GET
+    @Path("/verify")
+    public Response verifyToken(@Context HttpHeaders headers) {
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+    if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+    token = token.substring("Bearer ".length()).trim();
+    String role = authService.getRoleFromToken(token);
+    String email = authService.getEmailFromToken(token);
+    if (role == null) {
+            return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid token").build();
+        }
+    return Response.ok().entity("{\"email\": \"" + email + "\",\"role\": \"" + role + "\"}").build();
+    }
+
 }

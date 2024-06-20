@@ -9,9 +9,11 @@ import topicus5.somtoday.util.DatabaseUtil;
 
 public enum UserDAO {
     INSTANCE;
-    public User findUserByEmail(String email) {
+    public User findUserByEmail(String email, String role) {
         try (Connection connection = DatabaseUtil.getConnection()) {
-            String query = "SELECT * FROM somtoday.person WHERE email = ?";
+            String query = "SELECT * FROM somtoday.person p, somtoday." +
+                    role + "  WHERE email = ? AND " + role + "." +
+                    role + "_id = p.id;";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, email);
                 try (ResultSet rs = statement.executeQuery()) {

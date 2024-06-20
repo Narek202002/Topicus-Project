@@ -17,20 +17,20 @@ import topicus5.somtoday.service.SplitterService;
 @Path("/homework")
 public class HomeworkRoute {
 
-    private SplitterService splitterService;
-
-    @POST
-    @Path("/{id}/split")
-    public Response splitHomework(int id, int parts){
-        for(Homework homework: SplitterService.splitHomework(id, parts)){
-            HomeworkDAO.INSTANCE.addHomework(homework);
-        }
-
-        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
-
-
-        return Response.ok().build();
-    }
+//    private SplitterService splitterService;
+//
+//    @POST
+//    @Path("/{id}/split")
+//    public Response splitHomework(int id, int parts){
+//        for(Homework homework: SplitterService.splitHomework(id, parts)){
+//            HomeworkDAO.INSTANCE.addHomework(homework);
+//        }
+//
+//        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
+//
+//
+//        return Response.ok().build();
+//    }
 
     @GET
     @Produces("application/json")

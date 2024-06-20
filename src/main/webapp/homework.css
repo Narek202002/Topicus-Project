@@ -4,6 +4,9 @@ body {
 }
 
 .sidebar {
+    display: flex;         /* Enable flexbox */
+    flex-direction: column; /* Stack children vertically */
+    justify-content: space-between; /* Distribute space between top content and logout */
     width: 100px;
     position: fixed;
     left: 0;
@@ -19,6 +22,9 @@ body {
     padding: 0;
 }
 
+.logout {
+    margin-top: auto;
+}
 
 .sidebar ul li a {
     color: white;

@@ -114,7 +114,7 @@ var btnCalendar = document.querySelectorAll('.button-img');
 // Add event listeners for modal open buttons
 btnDetails.forEach(button => {
     button.addEventListener('click', function() {
-        detailModal.style.display = "block";
+        detailModal.style.display = "block";x
     });
 });
 
@@ -130,3 +130,8 @@ window.onclick = function(event) {
         event.target.style.display = "none";
     }
 }
+
+document.getElementById('logout').addEventListener('click', function() {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+});

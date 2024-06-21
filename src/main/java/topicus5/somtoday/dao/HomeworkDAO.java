@@ -59,7 +59,7 @@ public enum HomeworkDAO {
     public void alterHomework(int id, int time_indication){
         try(Connection connection = DatabaseUtil.getConnection()){
 
-            String query = "UPDATE sometoday.homework SET time_indication = ? WHERE id = ?";
+            String query = "UPDATE somtoday.homework SET time_indication = ? WHERE id = ?";
             try(PreparedStatement statement = connection.prepareStatement(query)){
                 statement.setInt(1, time_indication);
                 statement.setInt(2, time_indication);
@@ -79,19 +79,38 @@ public enum HomeworkDAO {
     public ArrayList<Homework> getHomeworkForStudent(int student_id) {
         ArrayList<Homework> homeworkList = new ArrayList<>();
         try (Connection connection = DatabaseUtil.getConnection()) {
-            String query = "SELECT * FROM somtoday.homework h, somtoday.lesson l, somtoday.class c, somtoday.student s, somtoday.classes_and_students cs " +
+            String query = "SELECT DISTINCT h.* FROM somtoday.homework h, somtoday.lesson l, somtoday.class c, somtoday.student s, somtoday.classes_and_students cs " +
                     "WHERE h.lesson = l.id AND l.class = cs.class AND cs.student_id = s.student_id AND s.student_id = ?;";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setInt(1, student_id);
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
                         Homework homework = new Homework();
+                        homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));
                         homework.setTime_indication(
                                 Integer.parseInt(rs.getString("time_indication")));
                         homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
-                        homework.setLesson(rs.getString("lesson"));
+                        homework.setLesson(rs.getInt("lesson"));;
+                        homework.setSubject(getLessonNameForHomework(homework));
                         homeworkList.add(homework);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return homeworkList;
+    }
+
+    public String getLessonNameForHomework(Homework homework) {
+        try(Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT l.subject FROM somtoday.lesson l, somtoday.homework h WHERE h.lesson = l.id AND h.id = ?";
+            try(PreparedStatement statement = connection.prepareStatement(query)){
+                statement.setInt(1, homework.getId());
+                try(ResultSet rs = statement.executeQuery()){
+                    if(rs.next()){
+                        return rs.getString("subject");
                     }
                 }
             }

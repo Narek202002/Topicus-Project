@@ -19,7 +19,7 @@ public class HomeworkRoute {
 
 //    private SplitterService splitterService;
 //
-//    @POST
+//    @PUT
 //    @Path("/{id}/split")
 //    public Response splitHomework(int id, int parts){
 //        for(Homework homework: SplitterService.splitHomework(id, parts)){

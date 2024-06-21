@@ -1,3 +1,4 @@
+let homeworkItems = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
     fetch('http://localhost:8080/somtoday/api/auth/verify', {
@@ -28,9 +29,12 @@ fetch('http://localhost:8080/somtoday/api/homework', {
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
     }
-}).then(response => {
-    console.log(response);
-})
+}).then(response => response.json()).then(data => {
+    homeworkItems = data;
+    createHomeworkTable();
+}).catch(error => {
+    console.error('Error:', error);
+});
 document.addEventListener('DOMContentLoaded', function() {
     checkCheckboxes();
     sortAndFilterTable();
@@ -143,3 +147,23 @@ document.getElementById('logout').addEventListener('click', function() {
     sessionStorage.removeItem('token');
     window.location.href = 'http://localhost:8080/somtoday/login.html';
 });
+
+function createHomeworkTable() {
+    const tableParent = document.getElementById('homeworkBody');
+    tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join("\n")
+    || "no data";
+}
+
+function createHomeworkRow(homework) {
+    return `
+    <tr id=${homework.id}>
+    <td>${homework.subject}</td>
+    <td>01-01-2024</td>
+    <td><span class="status done">Done</span><input type="checkbox" class="status-toggle" name="done"></td>
+    <td>${homework.time_indication}h</td>
+    <td><button class="button-details">Details</button>
+                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            </td>`
+    
+    
+}

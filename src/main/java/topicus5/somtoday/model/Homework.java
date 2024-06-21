@@ -4,16 +4,37 @@ public class Homework {
     private String description;
     private int time_indication;
     private boolean is_cuttable;
+    private int id;
+    private int lesson;
+    private String subject;
 
-    public String getLesson() {
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject;
+    }
+
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+
+
+    public int getLesson() {
         return lesson;
     }
 
-    public void setLesson(String lesson) {
+    public void setLesson(int lesson) {
         this.lesson = lesson;
     }
 
-    private String lesson;
 
     public Homework(){}
     public Homework( String description, int time_indication, boolean is_cuttable){

@@ -158,8 +158,8 @@ function createHomeworkRow(homework) {
     return `
     <tr id=${homework.id}>
     <td>${homework.subject}</td>
-    <td>01-01-2024</td>
-    <td><span class="status done">Done</span><input type="checkbox" class="status-toggle" name="done"></td>
+    <td>${new Date(homework.due_date).toLocaleDateString()}</td>
+    <td><span class="status ${homework.status}">${homework.status}</span><input type="checkbox" class="status-toggle" name="${homework.status}"></td>
     <td>${homework.time_indication}h</td>
     <td><button class="button-details">Details</button>
                 <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>

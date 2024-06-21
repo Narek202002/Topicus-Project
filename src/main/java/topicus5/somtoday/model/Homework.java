@@ -1,5 +1,7 @@
 package topicus5.somtoday.model;
 
+import java.util.Date;
+
 public class Homework {
     private String description;
     private int time_indication;
@@ -7,6 +9,16 @@ public class Homework {
     private int id;
     private int lesson;
     private String subject;
+    private Date due_date;
+    private String status;
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     public String getSubject() {
         return subject;
@@ -24,7 +36,12 @@ public class Homework {
     public void setId(int id) {
         this.id = id;
     }
-
+    public Date getDue_date() {
+        return due_date;
+    }
+    public void setDue_date(Date due_date) {
+        this.due_date = due_date;
+    }
 
 
     public int getLesson() {

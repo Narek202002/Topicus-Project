@@ -53,4 +53,14 @@ public class HomeworkRoute {
         return Response.ok(json).build();
     }
 
+    @PUT
+    @Path("/{id}")
+    public Response completeHomework(@PathParam("id") int id, @Context HttpHeaders headers) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION).substring("Bearer ".length()).trim();
+        int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
+        Homework homework = HomeworkDAO.INSTANCE.findHomeworkByID(id);
+        HomeworkDAO.INSTANCE.updateHomeworkStatus(id, studentId, "done");
+        return Response.ok().build();
+    }
 }

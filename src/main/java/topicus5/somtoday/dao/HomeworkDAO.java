@@ -96,8 +96,8 @@ public enum HomeworkDAO {
         ArrayList<Homework> homeworkList = new ArrayList<>();
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query =
-                    "SELECT DISTINCT h.* FROM somtoday.homework h, somtoday.lesson l, somtoday.class c, somtoday.student s, somtoday.classes_and_students cs " +
-                            "WHERE h.lesson = l.id AND l.class = cs.class AND cs.student_id = s.student_id AND s.student_id = ?;";
+                    "SELECT DISTINCT h.*, sh.* FROM somtoday.homework h, somtoday.students_and_homework sh " +
+                            "WHERE h.id = sh.homework_id AND sh.student_id = ?";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setInt(1, student_id);
                 try (ResultSet rs = statement.executeQuery()) {
@@ -149,16 +149,19 @@ public enum HomeworkDAO {
 
     /**
      * Update the status of a homework
-     * @param id the id of the homework
+     * @param homework_id the id of the homework
+     * @param student_id the id of the student
      * @param status the new status
      */
-    public void updateHomeworkStatus(int id, String status) {
+    public void updateHomeworkStatus(int homework_id, int student_id, String status) {
         try (Connection connection = DatabaseUtil.getConnection()) {
-            String query = "UPDATE somtoday.homework SET status = ? WHERE id = ?";
+            String query = "UPDATE somtoday.students_and_homework sh SET status = ? WHERE " +
+                    "sh.homework_id = ? AND sh.student_id = ?";;
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, status);
-                statement.setInt(2, id);
-                statement.executeQuery(query);
+                statement.setInt(2, homework_id);
+                statement.setInt(3, student_id);
+                statement.executeUpdate();
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);

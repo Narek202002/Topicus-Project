@@ -159,11 +159,24 @@ function createHomeworkRow(homework) {
     <tr id=${homework.id}>
     <td>${homework.subject}</td>
     <td>${new Date(homework.due_date).toLocaleDateString()}</td>
-    <td><span class="status ${homework.status}">${homework.status}</span><input type="checkbox" class="status-toggle" name="${homework.status}"></td>
+    <td><span class="status ${homework.status}">${homework.status}</span>
+    <input onclick="completeHomework(${homework.id})" type="checkbox" class="status-toggle" name="${homework.status}"></td>
     <td>${homework.time_indication}h</td>
     <td><button class="button-details">Details</button>
                 <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
             </td>`
     
     
+}
+
+function completeHomework(id) {
+    fetch(`http://localhost:8080/somtoday/api/homework/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
+            'Content-Type': 'application/json'
+        }
+    }).catch(error => {
+        console.error('Error:', error);
+    })
 }

@@ -12,6 +12,9 @@ window.onload = function () {
             if (data.role === 'student') {
                 window.location.href = 'http://localhost:8080/somtoday/homework.html';
             }
+            if (data.role === 'teacher') {
+                window.location.href = 'http://localhost:8080/somtoday/classes.html';
+            }
         })
     }
 }

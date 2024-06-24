@@ -45,6 +45,9 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
         } else if (role === 'teacher') {
             window.location.href = 'http://localhost:8080/somtoday/teacher';
         }
+        else if (role === 'admin') {
+            window.location.href = 'http://localhost:8080/somtoday/admin.html';
+        }
     }).catch(error => {
         console.error('Error:', error);
         alert('Login failed: ' + error.message);

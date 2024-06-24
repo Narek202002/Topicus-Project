@@ -47,4 +47,25 @@ public enum UserDAO {
         }
         return -1;
     }
+
+    public void insertUser(String firstName, String lastName, String email, String password, String role) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "INSERT INTO somtoday.person (first_name, last_name, email, password) VALUES (?, ?, ?, ?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, firstName);
+                statement.setString(2, lastName);
+                statement.setString(3, email);
+                statement.setString(4, password);
+                statement.executeUpdate();
+            }
+            int id = getId(email);
+            query = "INSERT INTO somtoday." + role + " (" + role + "_id) VALUES (?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, id);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

@@ -55,4 +55,27 @@ public class AuthRoute {
     return Response.ok().entity("{\"email\": \"" + email + "\",\"role\": \"" + role + "\"}").build();
     }
 
+    @POST
+    @Path("/register")
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Response registerUser(@Context HttpHeaders headers, User user) {
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        String role = authService.getRoleFromToken(token);
+        if (role == null || !role.equals("admin")) {
+            return Response.status(Response.Status.UNAUTHORIZED).entity("Unauthorized access").build();
+        }
+        if (user == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing").build();
+        }
+        if (authService.registerUser(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword(), user.getRole())) {
+            return Response.ok().entity("{\"message\": \"User registered successfully\"}").build();
+        } else {
+            return Response.status(Response.Status.BAD_REQUEST).entity("User already exists").build();
+        }
+    }
+
 }

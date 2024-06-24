@@ -9,14 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="created an update status function">
-      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="calendar CSS but better">
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/js/admin.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/login.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,7 +46,7 @@
     </excluded-from-favorite>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="feature/teacher-classes" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -104,7 +99,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "Tomcat Server.Tomcat 10.1.23.executor": "Run",
-    "git-widget-placeholder": "feature/teacher-classes",
+    "git-widget-placeholder": "feature/admin",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js",
     "node.js.detected.package.eslint": "true",
@@ -461,12 +456,12 @@
     <MESSAGE value="added tokens to sessionstorage" />
     <MESSAGE value="added token authentication" />
     <MESSAGE value="fixed login" />
-    <MESSAGE value="calendar CSS but better" />
     <MESSAGE value="added student calendar" />
     <MESSAGE value="added function to retrieve homework list for a given student" />
     <MESSAGE value="display homework on the page" />
     <MESSAGE value="created an update status function" />
-    <option name="LAST_COMMIT_MESSAGE" value="created an update status function" />
+    <MESSAGE value="calendar CSS but better" />
+    <option name="LAST_COMMIT_MESSAGE" value="calendar CSS but better" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

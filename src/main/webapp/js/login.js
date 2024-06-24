@@ -15,6 +15,9 @@ window.onload = function () {
             if (data.role === 'teacher') {
                 window.location.href = 'http://localhost:8080/somtoday/classes.html';
             }
+            if (data.role === 'admin') {
+                window.location.href = 'http://localhost:8080/somtoday/admin.html';
+            }
         })
     }
 }

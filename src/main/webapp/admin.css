@@ -1,0 +1,110 @@
+body {
+    display: flex;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #5261FE;
+    color: white;
+    padding: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.logout {
+    margin-top: auto;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.sidebar-logo {
+    width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto 40px;
+}
+
+select {
+    width: 200px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 50px;
+}
+
+.content {
+    margin-left: 120px;
+    padding: 50px;
+    width: calc(100% - 140px);
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2em;
+    color: #333;
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    margin-top: 10px;
+    font-weight: 500;
+    color: #333;
+}
+
+form input, form select {
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+}
+
+form button {
+    background-color: #5261FE;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #414ec8;
+}

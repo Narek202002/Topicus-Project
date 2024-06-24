@@ -12,6 +12,11 @@ import topicus5.somtoday.util.DatabaseUtil;
 public enum ClassDAO {
     INSTANCE;
 
+    /**
+     * Get all classes for a teacher.
+     * @param teacherId the teacher id
+     * @return a list of classes
+     */
     public List<Class> getClassesForTeacher(int teacherId) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.class WHERE teacher = ?;";

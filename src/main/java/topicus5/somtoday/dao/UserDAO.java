@@ -9,6 +9,13 @@ import topicus5.somtoday.util.DatabaseUtil;
 
 public enum UserDAO {
     INSTANCE;
+
+    /**
+     * Find a user by email.
+     * @param email the email
+     * @param role the role
+     * @return the user
+     */
     public User findUserByEmail(String email, String role) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person p, somtoday." +
@@ -31,6 +38,11 @@ public enum UserDAO {
         return null;
     }
 
+    /**
+     * Get the id of a user by email.
+     * @param email the email
+     * @return the id
+     */
     public int getId(String email) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT id FROM somtoday.person WHERE email = ?;";
@@ -48,6 +60,14 @@ public enum UserDAO {
         return -1;
     }
 
+    /**
+     * Insert a user into the database.
+     * @param firstName the first name
+     * @param lastName the last name
+     * @param email the email
+     * @param password the password
+     * @param role the role
+     */
     public void insertUser(String firstName, String lastName, String email, String password, String role) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.person (first_name, last_name, email, password) VALUES (?, ?, ?, ?);";

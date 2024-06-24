@@ -9,8 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add javadoc">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add logout">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -283,7 +288,7 @@
       <workItem from="1718874805925" duration="7443000" />
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
-      <workItem from="1719249137329" duration="4134000" />
+      <workItem from="1719249137329" duration="8900000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -453,7 +458,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719254219184</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="add logout">
+      <option name="closed" value="true" />
+      <created>1719254375591</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1719254375591</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -490,7 +503,8 @@
     <MESSAGE value="added admin page" />
     <MESSAGE value="add api method to retrieve classes for a given teacher" />
     <MESSAGE value="add javadoc" />
-    <option name="LAST_COMMIT_MESSAGE" value="add javadoc" />
+    <MESSAGE value="add logout" />
+    <option name="LAST_COMMIT_MESSAGE" value="add logout" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

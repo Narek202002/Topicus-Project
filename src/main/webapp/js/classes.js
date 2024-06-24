@@ -1,4 +1,5 @@
-window.onload = function() {
+let classes = {};
+window.onload = function () {
     let token = sessionStorage.getItem('token');
     fetch('http://localhost:8080/somtoday/api/auth/verify', {
         method: 'GET',
@@ -23,6 +24,38 @@ window.onload = function() {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
+
+fetch('http://localhost:8080/somtoday/api/classes', {
+    method: 'GET',
+    headers: {
+        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    }
+}).then(response => response.json()).then(data => {
+    classes = data;
+    createClassesTable();
+}).catch(error => {
+    console.error('Error:', error);
+
+});
+function createClassRow(classInstance) {
+    return `
+    <div class="class" id="class-${classInstance.class_id}">
+        <h2>${classInstance.name}</h2>
+        <button id="delete-${classInstance.class_id}" class="delete-class-button" onclick="deleteClass(this.parentNode)">Delete Class</button>
+        <ul id="list-${classInstance.class_id}"></ul>
+        <form id="add-${classInstance.class_id}">
+        <input type="text" id="new-${classInstance.class_id}-student" placeholder="Add new student">
+        <button type="button">Add Student</button>
+        </form>
+    </div>
+        
+    `
+}
+function createClassesTable() {
+    const parent = document.getElementsByClassName('class-list')[0];
+    parent.innerHTML = classes.map(classInstance => createClassRow(classInstance)).join("\n") || "no data";
+}
+
 function addStudent(subject) {
     var inputId = 'new-' + subject + '-student';
     var listId = subject + '-students';
@@ -48,10 +81,10 @@ function deleteStudent(event) {
 // Open the add class modal
 function addClass() {
     document.getElementById('addClassModal').style.display = 'block';
-    document.getElementsByClassName('close')[0].onclick = function() {
+    document.getElementsByClassName('close')[0].onclick = function () {
         document.getElementById('addClassModal').style.display = 'none';
     }
-    window.onclick = function(event) {
+    window.onclick = function (event) {
         if (event.target == document.getElementById('addClassModal')) {
             document.getElementById('addClassModal').style.display = 'none';
         }
@@ -80,7 +113,7 @@ function createClass(className) {
     var deleteClassButton = document.createElement('button');
     deleteClassButton.textContent = 'Delete Class';
     deleteClassButton.className = 'delete-class-button';
-    deleteClassButton.onclick = function() {
+    deleteClassButton.onclick = function () {
         newClassDiv.parentNode.removeChild(newClassDiv);
     };
     newClassDiv.appendChild(deleteClassButton);
@@ -96,7 +129,9 @@ function createClass(className) {
 
     var addStudentButton = document.createElement('button');
     addStudentButton.textContent = 'Add Student';
-    addStudentButton.onclick = function() { addStudentToNewClass(newStudentInput, newStudentList); };
+    addStudentButton.onclick = function () {
+        addStudentToNewClass(newStudentInput, newStudentList);
+    };
     newClassDiv.appendChild(addStudentButton);
 
     document.querySelector('.class-list').appendChild(newClassDiv);
@@ -117,7 +152,7 @@ function addStudentToNewClass(inputElement, listElement) {
     }
 }
 
-
+// Show message if no classes exist or hide message if classes exist
 function updateClassVisibility() {
     var classes = document.querySelectorAll('.class');
     var msg = document.getElementById('noClassesMsg');
@@ -128,15 +163,18 @@ function updateClassVisibility() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+// Update visibility of classes on page load
+document.addEventListener('DOMContentLoaded', function () {
     updateClassVisibility();
 });
 
+// Delete class functionality
 function deleteClass(classElement) {
     classElement.parentNode.removeChild(classElement);
     updateClassVisibility(); // Call to update after deletion
 }
 
+// Logout functionality
 document.getElementById('logout').addEventListener('click', function (event) {
     sessionStorage.removeItem('token');
     window.location.href = 'http://localhost:8080/somtoday/login.html';

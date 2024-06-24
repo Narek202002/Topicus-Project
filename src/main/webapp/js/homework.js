@@ -2,7 +2,7 @@ let homeworkItems = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
     fetch('http://localhost:8080/somtoday/api/auth/verify', {
-        method : 'GET',
+        method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
         }
@@ -25,7 +25,7 @@ window.onload = function () {
     });
 }
 fetch('http://localhost:8080/somtoday/api/homework', {
-    method : 'GET',
+    method: 'GET',
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
     }
@@ -35,7 +35,7 @@ fetch('http://localhost:8080/somtoday/api/homework', {
 }).catch(error => {
     console.error('Error:', error);
 });
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     checkCheckboxes();
     sortAndFilterTable();
 });
@@ -59,7 +59,7 @@ function sortAndFilterTable() {
     var tableRows = Array.from(rows);
 
     // Sort rows by date
-    tableRows.sort(function(a, b) {
+    tableRows.sort(function (a, b) {
         var dateA = a.cells[1].textContent.trim().split('-');
         var dateB = b.cells[1].textContent.trim().split('-');
         dateA = new Date(dateA[2], dateA[1] - 1, dateA[0]);
@@ -90,7 +90,7 @@ function sortAndFilterTable() {
 
 
 document.querySelectorAll('.status-toggle').forEach(checkbox => {
-    checkbox.addEventListener('change', function() {
+    checkbox.addEventListener('change', function () {
         var statusSpan = this.closest('tr').querySelector('.status');
 
         if (this.checked) {
@@ -114,7 +114,7 @@ var spans = document.querySelectorAll(".close"); // Using a general class for al
 
 // Event listeners for modal close buttons
 spans.forEach(span => {
-    span.onclick = function() {
+    span.onclick = function () {
         span.closest('.modal').style.display = "none";
     }
 });
@@ -125,25 +125,26 @@ var btnCalendar = document.querySelectorAll('.button-img');
 
 // Add event listeners for modal open buttons
 btnDetails.forEach(button => {
-    button.addEventListener('click', function() {
-        detailModal.style.display = "block";x
+    button.addEventListener('click', function () {
+        detailModal.style.display = "block";
+        x
     });
 });
 
 btnCalendar.forEach(button => {
-    button.addEventListener('click', function() {
+    button.addEventListener('click', function () {
         calendarModal.style.display = "block";
     });
 });
 
 // Close modals by clicking outside
-window.onclick = function(event) {
+window.onclick = function (event) {
     if (event.target.classList.contains('modal')) {
         event.target.style.display = "none";
     }
 }
 
-document.getElementById('logout').addEventListener('click', function() {
+document.getElementById('logout').addEventListener('click', function () {
     sessionStorage.removeItem('token');
     window.location.href = 'http://localhost:8080/somtoday/login.html';
 });
@@ -151,7 +152,7 @@ document.getElementById('logout').addEventListener('click', function() {
 function createHomeworkTable() {
     const tableParent = document.getElementById('homeworkBody');
     tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join("\n")
-    || "no data";
+        || "no data";
 }
 
 function createHomeworkRow(homework) {
@@ -165,8 +166,8 @@ function createHomeworkRow(homework) {
     <td><button class="button-details">Details</button>
                 <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
             </td>`
-    
-    
+
+
 }
 
 function completeHomework(id) {

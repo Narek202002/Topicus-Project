@@ -3,6 +3,23 @@ package topicus5.somtoday.model;
 public class Class {
     private String name;
     private int teacher_id;
+    private int class_id;
+
+    /**
+     * Get the id of the class.
+     * @return The id of the class.
+     */
+    public int getId() {
+        return class_id;
+    }
+
+    /**
+     * Set the id of the class.
+     * @param class_id The id of the class.
+     */
+    public void setId(int class_id) {
+        this.class_id = class_id;
+    }
 
     /**
      * Get the name of the class.

@@ -2,33 +2,20 @@
 <project version="4">
   <component name="ArtifactsWorkspaceSettings">
     <artifacts-to-build>
-      <artifact name="topicus5:war" />
+      <artifact name="somtoday:war" />
     </artifacts-to-build>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="added admin page">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add functionality to register a user as an admin">
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/admin.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/admin.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/admin.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/admin.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar-student.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar-student.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/calendar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/classes.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/homework.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/admin.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/admin.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/styles.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,7 +32,7 @@
     </option>
   </component>
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="origin/feature/homework-split" />
+    <option name="BRANCH" value="origin/feature/admin" />
   </component>
   <component name="Git.Settings">
     <excluded-from-favorite>
@@ -93,49 +80,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.DatabaseUtil.executor": "Run",
-    "Application.Hasher.executor": "Run",
-    "DefaultHtmlFileTemplate": "HTML File",
-    "Downloaded.Files.Path.Enabled": "false",
-    "HTTP Request.generated-requests | #11.executor": "Run",
-    "HTTP Request.generated-requests | #2.executor": "Run",
-    "HTTP Request.generated-requests | #3.executor": "Run",
-    "HTTP Request.generated-requests | #4.executor": "Run",
-    "HTTP Request.generated-requests | #6.executor": "Run",
-    "HTTP Request.topicus5-endpoints | #1.executor": "Run",
-    "JavaScript Debug.homework.html.executor": "Run",
-    "JavaScript Debug.login.html.executor": "Run",
-    "Maven.Unnamed.executor": "Run",
-    "Maven.somtoday [clean,install,-DforkCount=0...].executor": "Debug",
-    "Maven.somtoday [clean,install].executor": "Run",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "Tomcat Server.Tomcat 10.1.23.executor": "Run",
-    "git-widget-placeholder": "feature/admin",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Artifacts",
-    "project.structure.proportion": "0.15820312",
-    "project.structure.side.proportion": "0.19863945",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.DatabaseUtil.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Hasher.executor&quot;: &quot;Run&quot;,
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;HTTP Request.generated-requests | #11.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #2.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #3.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #4.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #6.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.topicus5-endpoints | #1.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.homework.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.login.html.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.somtoday [clean,install,-DforkCount=0...].executor&quot;: &quot;Debug&quot;,
+    &quot;Maven.somtoday [clean,install].executor&quot;: &quot;Run&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Tomcat Server.Tomcat 10.1.23.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/teacher-classes&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15820312&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.19863945&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/webapp/js" />
@@ -168,7 +155,7 @@
     <configuration name="Tomcat 10.1.23" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.23" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
-        <artifact name="topicus5:war">
+        <artifact name="somtoday:war">
           <settings>
             <option name="CONTEXT_PATH" value="/somtoday" />
           </settings>
@@ -249,6 +236,7 @@
         <option name="Make" enabled="true" />
         <option name="BuildArtifacts" enabled="true">
           <artifact name="topicus5:war" />
+          <artifact name="somtoday:war" />
         </option>
       </method>
     </configuration>
@@ -273,9 +261,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-53826d6a" />
-        <option value="jdk-17.0.10-temurin-17.0.10-4caba194b151-a600c99e" />
-        <option value="jdk-20.0.2-corretto-20.0.2.1-3183f394aec4-ac9ee7ae" />
+        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.18034.62" />
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.18034.62" />
       </set>
     </attachedChunks>
   </component>
@@ -301,6 +288,7 @@
       <workItem from="1718874805925" duration="7443000" />
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
+      <workItem from="1719249137329" duration="3551000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -501,7 +489,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java</url>
-          <line>60</line>
+          <line>64</line>
           <properties class="topicus5.somtoday.routes.AuthRoute" method="registerUser">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />

@@ -11,7 +11,7 @@ import topicus5.somtoday.service.AuthService;
 
 @Path("/auth")
 public class AuthRoute {
-    private AuthService authService = new AuthService();
+    private final AuthService authService = new AuthService();
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -20,16 +20,19 @@ public class AuthRoute {
     public Response login(User user) {
         try {
             if (user == null) {
-                return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing").build();
+                return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing")
+                        .build();
             }
             if (authService.authenticate(user.getEmail(), user.getPassword(), user.getRole())) {
                 String token = authService.generateToken(user.getEmail(), user.getRole());
                 return Response.ok().entity("{\"token\": \"" + token + "\"}").build();
             } else {
-                return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid credentials").build();
+                return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid credentials")
+                        .build();
             }
         } catch (SQLException e) {
-            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage())
+                    .build();
         }
     }
 
@@ -43,16 +46,17 @@ public class AuthRoute {
     @Path("/verify")
     public Response verifyToken(@Context HttpHeaders headers) {
         String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
-    if (token == null) {
+        if (token == null) {
             return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
         }
-    token = token.substring("Bearer ".length()).trim();
-    String role = authService.getRoleFromToken(token);
-    String email = authService.getEmailFromToken(token);
-    if (role == null) {
+        token = token.substring("Bearer ".length()).trim();
+        String role = authService.getRoleFromToken(token);
+        String email = authService.getEmailFromToken(token);
+        if (role == null) {
             return Response.status(Response.Status.UNAUTHORIZED).entity("Invalid token").build();
         }
-    return Response.ok().entity("{\"email\": \"" + email + "\",\"role\": \"" + role + "\"}").build();
+        return Response.ok().entity("{\"email\": \"" + email + "\",\"role\": \"" + role + "\"}")
+                .build();
     }
 
     @POST
@@ -66,15 +70,19 @@ public class AuthRoute {
         token = token.substring("Bearer ".length()).trim();
         String role = authService.getRoleFromToken(token);
         if (role == null || !role.equals("admin")) {
-            return Response.status(Response.Status.UNAUTHORIZED).entity("Unauthorized access").build();
+            return Response.status(Response.Status.UNAUTHORIZED).entity("Unauthorized access")
+                    .build();
         }
         if (user == null) {
-            return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing").build();
+            return Response.status(Response.Status.BAD_REQUEST).entity("User data is missing")
+                    .build();
         }
-        if (authService.registerUser(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword(), user.getRole())) {
+        if (authService.registerUser(user.getFirstName(), user.getLastName(), user.getEmail(),
+                                     user.getPassword(), user.getRole())) {
             return Response.ok().entity("{\"message\": \"User registered successfully\"}").build();
         } else {
-            return Response.status(Response.Status.BAD_REQUEST).entity("User already exists").build();
+            return Response.status(Response.Status.BAD_REQUEST).entity("User already exists")
+                    .build();
         }
     }
 

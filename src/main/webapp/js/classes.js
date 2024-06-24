@@ -22,7 +22,6 @@ window.onload = function() {
         alert('Error: ' + error.message);
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
-
 }
 function addStudent(subject) {
     var inputId = 'new-' + subject + '-student';

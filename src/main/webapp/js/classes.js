@@ -136,3 +136,8 @@ function deleteClass(classElement) {
     classElement.parentNode.removeChild(classElement);
     updateClassVisibility(); // Call to update after deletion
 }
+
+document.getElementById('logout').addEventListener('click', function (event) {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+});

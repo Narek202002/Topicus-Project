@@ -9,13 +9,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add logout">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="classes page now displays all classes of the logged in teacher">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,6 +152,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Tomcat 10.1.23" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.23" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="OPEN_IN_BROWSER" value="false" />
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
         <artifact name="somtoday:war">
@@ -288,7 +288,7 @@
       <workItem from="1718874805925" duration="7443000" />
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
-      <workItem from="1719249137329" duration="8900000" />
+      <workItem from="1719249137329" duration="10342000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -466,7 +466,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719254375591</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="classes page now displays all classes of the logged in teacher">
+      <option name="closed" value="true" />
+      <created>1719268336424</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1719268336424</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -504,7 +512,8 @@
     <MESSAGE value="add api method to retrieve classes for a given teacher" />
     <MESSAGE value="add javadoc" />
     <MESSAGE value="add logout" />
-    <option name="LAST_COMMIT_MESSAGE" value="add logout" />
+    <MESSAGE value="classes page now displays all classes of the logged in teacher" />
+    <option name="LAST_COMMIT_MESSAGE" value="classes page now displays all classes of the logged in teacher" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

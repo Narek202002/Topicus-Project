@@ -42,7 +42,9 @@ function createClassRow(classInstance) {
     <div class="class" id="class-${classInstance.class_id}">
         <h2>${classInstance.name}</h2>
         <button id="delete-${classInstance.class_id}" class="delete-class-button" onclick="deleteClass(this.parentNode)">Delete Class</button>
-        <ul id="list-${classInstance.class_id}"></ul>
+        <ul id="list-${classInstance.class_id}">
+            ${createStudentList(classInstance)}
+        </ul>
         <form id="add-${classInstance.class_id}">
         <input type="text" id="new-${classInstance.class_id}-student" placeholder="Add new student">
         <button type="button">Add Student</button>
@@ -50,6 +52,17 @@ function createClassRow(classInstance) {
     </div>
         
     `
+}
+
+function createStudentList(classInstance) {
+    return classInstance.students.map(student => {
+        return `
+        <li>${student.firstName} ${student.lastName}
+            <button class="delete-button" onclick="deleteStudent(this.parentNode)">Delete</button>
+        </li>
+        `
+    }).join("\n") || "no data";
+
 }
 function createClassesTable() {
     const parent = document.getElementsByClassName('class-list')[0];

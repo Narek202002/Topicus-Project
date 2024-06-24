@@ -1,10 +1,25 @@
 package topicus5.somtoday.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Class {
     private String name;
     private int teacher_id;
     private int class_id;
+    private List<User> students;
 
+    public List<User> getStudents() {
+        return students;
+    }
+
+    public void setStudents(List<User> students) {
+        this.students = students;
+    }
+
+    public void addStudent(User student) {
+        students.add(student);
+    }
     /**
      * Get the id of the class.
      * @return The id of the class.

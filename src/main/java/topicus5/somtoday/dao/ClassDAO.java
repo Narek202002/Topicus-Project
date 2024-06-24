@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import topicus5.somtoday.model.Class;
+import topicus5.somtoday.model.User;
 import topicus5.somtoday.util.DatabaseUtil;
 
 public enum ClassDAO {
@@ -29,9 +30,34 @@ public enum ClassDAO {
                         c.setId(rs.getInt("class_id"));
                         c.setName(rs.getString("name"));
                         c.setTeacher_id(rs.getInt("teacher_id"));
+                        c.setStudents(getStudentsForClass(rs.getInt("class_id")));
                         classes.add(c);
                     }
                     return classes;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<User> getStudentsForClass(int classId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT * FROM somtoday.person p, somtoday.classes_and_students cs " +
+                    "WHERE class_id = ? AND p.id = cs.student_id";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, classId);
+                try (ResultSet rs = statement.executeQuery()) {
+                    List<User> users = new ArrayList<>();
+                    while (rs.next()) {
+                        User user = new User();
+                        user.setId(rs.getInt("id"));
+                        user.setFirstName(rs.getString("first_name"));
+                        user.setLastName(rs.getString("last_name"));
+                        user.setEmail(rs.getString("email"));
+                        users.add(user);
+                    }
+                    return users;
                 }
             }
         } catch (SQLException e) {

@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d3a1bc7a-ea83-4b98-a259-7d1635f32e52" name="Changes" comment="calendar CSS but better">
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/admin.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/admin.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/admin.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
     </list>
     <list id="863cb7e7-b651-476a-949c-09ddf3b5fa5b" name="Changes by Steve Harvey" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -19,8 +20,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTML File" />
-        <option value="CSS File" />
         <option value="JavaScript File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -88,7 +89,10 @@
       <updated>1718808113745</updated>
       <workItem from="1718808129264" duration="7902000" />
       <workItem from="1718819184814" duration="4849000" />
-      <workItem from="1718874881414" duration="7623000" />
+      <workItem from="1718874881414" duration="9921000" />
+      <workItem from="1719070550116" duration="592000" />
+      <workItem from="1719073480290" duration="300000" />
+      <workItem from="1719238479672" duration="1033000" />
     </task>
     <task id="LOCAL-00002" summary="classes page as good as done">
       <option name="closed" value="true" />
@@ -130,7 +134,23 @@
       <option name="project" value="LOCAL" />
       <updated>1718899300148</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="calendar CSS but better">
+      <option name="closed" value="true" />
+      <created>1718906749215</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1718906749215</updated>
+    </task>
+    <task id="LOCAL-00008" summary="calendar CSS but better">
+      <option name="closed" value="true" />
+      <created>1718907101228</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1718907101228</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

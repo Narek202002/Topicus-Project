@@ -42,7 +42,7 @@ function createClassRow(classInstance) {
     return `
     <div class="class" id="class-${classInstance.id}">
         <h2>${classInstance.name}</h2>
-        <button class="lessons-button-${classInstance.id}">Lessons</button>
+        <button onclick="navigateToLessons(${classInstance.id})" class="lessons-button-${classInstance.id}">Lessons</button>
         <button id="delete-${classInstance.id}" class="delete-class-button" onclick="deleteClass(${classInstance.id}, this.parentNode)">Delete Class</button>
         <ul id="list-${classInstance.id}">
             ${createStudentList(classInstance)}
@@ -54,6 +54,9 @@ function createClassRow(classInstance) {
     </div>
         
     `
+}
+function navigateToLessons(classId) {
+    window.location.href = 'lessons.html?classId=' + classId;
 }
 
 function createStudentList(classInstance) {

@@ -13,6 +13,11 @@ import topicus5.somtoday.service.AuthService;
 public class AuthRoute {
     private final AuthService authService = new AuthService();
 
+    /**
+     * Login a user.
+     * @param user the user
+     * @return a response with a token if the user is authenticated
+     */
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -35,13 +40,20 @@ public class AuthRoute {
                     .build();
         }
     }
-
+    /**
+     * Test endpoint.
+     * @return a response with a message that the server is running
+     */
     @GET
     @Produces(MediaType.TEXT_PLAIN)
     public Response testEndpoint() {
         return Response.ok("Server is running and can handle requests.").build();
     }
-
+    /**
+     * Verify a token.
+     * @param headers the headers to get the token
+     * @return a response with the email and role of the user
+     */
     @GET
     @Path("/verify")
     public Response verifyToken(@Context HttpHeaders headers) {
@@ -58,7 +70,12 @@ public class AuthRoute {
         return Response.ok().entity("{\"email\": \"" + email + "\",\"role\": \"" + role + "\"}")
                 .build();
     }
-
+    /**
+     * Register a user.
+     * @param headers the headers to get the token
+     * @param user the user to register
+     * @return a response with a message if the user is registered
+     */
     @POST
     @Path("/register")
     @Consumes(MediaType.APPLICATION_JSON)

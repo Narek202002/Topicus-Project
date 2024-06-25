@@ -111,6 +111,13 @@ public class ClassRoute {
         return Response.ok(json).build();
     }
 
+    /**
+     * Remove a student from a class.
+     * @param headers the headers to get the token
+     * @param id the class id
+     * @param studentId the student id
+     * @return a response with a message if the student is removed
+     */
     @DELETE
     @Path("/{id}/students/{studentId}")
     public Response removeStudentFromClass(@Context HttpHeaders headers, @PathParam("id") int id, @PathParam("studentId") int studentId) {

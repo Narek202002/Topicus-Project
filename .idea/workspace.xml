@@ -9,12 +9,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add functionality to remove classes">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="teacher can now add and remove students">
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -289,7 +291,7 @@
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
       <workItem from="1719249137329" duration="18657000" />
-      <workItem from="1719316092408" duration="11157000" />
+      <workItem from="1719316092408" duration="11691000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -491,7 +493,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719317920299</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="teacher can now add and remove students">
+      <option name="closed" value="true" />
+      <created>1719346306000</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1719346306000</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -532,7 +542,8 @@
     <MESSAGE value="classes page now displays all classes of the logged in teacher" />
     <MESSAGE value="each class now displays its students" />
     <MESSAGE value="add functionality to remove classes" />
-    <option name="LAST_COMMIT_MESSAGE" value="add functionality to remove classes" />
+    <MESSAGE value="teacher can now add and remove students" />
+    <option name="LAST_COMMIT_MESSAGE" value="teacher can now add and remove students" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

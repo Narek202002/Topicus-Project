@@ -89,6 +89,12 @@ public enum UserDAO {
         }
     }
 
+    /**
+     * Get a user from a name.
+     * @param firstName the first name
+     * @param lastName the last name
+     * @return the user
+     */
     public User getUserFromName(String firstName, String lastName) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person WHERE first_name = ? AND last_name = ?;";

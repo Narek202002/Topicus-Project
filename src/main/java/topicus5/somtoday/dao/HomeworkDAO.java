@@ -10,7 +10,11 @@ import topicus5.somtoday.util.DatabaseUtil;
 public enum HomeworkDAO {
     INSTANCE;
 
-
+    /**
+     * Find a homework by id.
+     * @param id the id
+     * @return the homework
+     */
     public Homework findHomeworkByID(int id) {
 
         try (Connection connection = DatabaseUtil.getConnection()) {
@@ -41,7 +45,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Add a homework to the database
+     * Add a homework to the database.
      *
      * @param homework the homework object
      */
@@ -66,7 +70,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Alter the time indication of a homework
+     * Alter the time indication of a homework.
      *
      * @param id              the id of the homework
      * @param time_indication the new time indication
@@ -87,7 +91,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Get all homework for a student
+     * Get all homework for a student.
      *
      * @param student_id the id of the student
      * @return a list of homework
@@ -124,7 +128,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Get the lesson name for a homework
+     * Get the lesson name for a homework.
      *
      * @param homework the homework object
      * @return the name of the lesson
@@ -148,7 +152,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Update the status of a homework
+     * Update the status of a homework.
      * @param homework_id the id of the homework
      * @param student_id the id of the student
      * @param status the new status

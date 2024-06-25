@@ -9,14 +9,26 @@ public class Class {
     private int class_id;
     private List<User> students;
 
+    /**
+     * get the students of the class.
+     * @return The students of the class.
+     */
     public List<User> getStudents() {
         return students;
     }
 
+    /**
+     * Set the students of the class.
+     * @param students The students of the class.
+     */
     public void setStudents(List<User> students) {
         this.students = students;
     }
 
+    /**
+     * Add a student to the class.
+     * @param student The student to add.
+     */
     public void addStudent(User student) {
         students.add(student);
     }

@@ -42,6 +42,12 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Get all students for a class.
+     *
+     * @param classId the class id
+     * @return a list of students
+     */
     public List<User> getStudentsForClass(int classId) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person p, somtoday.classes_and_students cs " +
@@ -66,6 +72,12 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Create a class.
+     *
+     * @param c the class
+     * @return the class
+     */
     public Class createClass(Class c) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.class (name, teacher_id) VALUES (?, ?);";
@@ -80,6 +92,11 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Delete a class.
+     *
+     * @param id the class id
+     */
     public void deleteClass(int id) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.class WHERE class_id = ?;";
@@ -92,6 +109,12 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Get a class from an id.
+     *
+     * @param id the class id
+     * @return the class
+     */
     public Class getClassFromId(int id) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.class WHERE class_id = ?;";
@@ -114,6 +137,12 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Add a student to a class.
+     *
+     * @param classId the class id
+     * @param studentId the student id
+     */
     public void addStudentToClass(int classId, int studentId) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.classes_and_students (class_id, student_id) VALUES (?, ?);";
@@ -127,6 +156,12 @@ public enum ClassDAO {
         }
     }
 
+    /**
+     * Remove a student from a class.
+     *
+     * @param classId the class id
+     * @param studentId the student id
+     */
     public void removeStudentFromClass(int classId, int studentId) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.classes_and_students WHERE class_id = ? AND student_id = ?;";

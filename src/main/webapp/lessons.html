@@ -21,30 +21,34 @@
         <li ><a id="logout" href="#">Logout</a></li>
     </ul>
 </div>
-
 <div class="content">
     <header>
         <h1>Lessons</h1>
+        <button onclick="showAddLessonModal()">Add Lesson</button>
     </header>
-    <table>
+    <table id="lessonsTable">
         <thead>
         <tr>
-            <th>Date</th>
+            <th>Date and Time</th>
             <th>Homework</th>
         </tr>
+        </thead>
+        <tbody>
+        </tbody>
     </table>
 </div>
-<!-- The Modal for details -->
-<!-- Details Modal -->
-<div id="detailsModal" class="modal">
+
+<!-- Add Lesson Modal -->
+<div id="addLessonModal" class="modal">
     <div class="modal-content">
-        <span class="close close-detail">&times;</span>
-        <h2>Details</h2>
-        <p>Here are the details of the selected item.</p>
+        <span class="close" onclick="closeModal('addLessonModal')">&times;</span>
+        <h2>Add New Lesson</h2>
+        <input type="date" id="lessonDate" placeholder="Date">
+        <input type="time" id="lessonTime" placeholder="Time">
+        <textarea id="lessonHomework" placeholder="Homework"></textarea>
+        <button onclick="addLesson()">Save Lesson</button>
     </div>
 </div>
-
-
 <script src="js/lessons.js"></script>
 </body>
 

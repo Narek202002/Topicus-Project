@@ -9,13 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="each class now displays its students">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
-    </list>
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="each class now displays its students" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

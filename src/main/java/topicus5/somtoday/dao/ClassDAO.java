@@ -15,6 +15,7 @@ public enum ClassDAO {
 
     /**
      * Get all classes for a teacher.
+     *
      * @param teacherId the teacher id
      * @return a list of classes
      */
@@ -58,6 +59,54 @@ public enum ClassDAO {
                         users.add(user);
                     }
                     return users;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Class createClass(Class c) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "INSERT INTO somtoday.class (name, teacher_id) VALUES (?, ?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, c.getName());
+                statement.setInt(2, c.getTeacher_id());
+                statement.executeUpdate();
+                return c;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void deleteClass(int id) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.class WHERE class_id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, id);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Class getClassFromId(int id) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT * FROM somtoday.class WHERE class_id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, id);
+                try (ResultSet rs = statement.executeQuery()) {
+                    Class c = new Class();
+                    if (rs.next()) {
+                        c.setId(rs.getInt("class_id"));
+                        c.setName(rs.getString("name"));
+                        c.setTeacher_id(rs.getInt("teacher_id"));
+                        c.setStudents(getStudentsForClass(rs.getInt("class_id")));
+                        return c;
+                    }
+                    return null;
                 }
             }
         } catch (SQLException e) {

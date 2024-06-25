@@ -37,16 +37,17 @@ fetch('http://localhost:8080/somtoday/api/classes', {
     console.error('Error:', error);
 
 });
+
 function createClassRow(classInstance) {
     return `
-    <div class="class" id="class-${classInstance.class_id}">
+    <div class="class" id="class-${classInstance.id}">
         <h2>${classInstance.name}</h2>
-        <button id="delete-${classInstance.class_id}" class="delete-class-button" onclick="deleteClass(this.parentNode)">Delete Class</button>
-        <ul id="list-${classInstance.class_id}">
+        <button id="delete-${classInstance.id}" class="delete-class-button" onclick="deleteClass(${classInstance.id}, this.parentNode)">Delete Class</button>
+        <ul id="list-${classInstance.id}">
             ${createStudentList(classInstance)}
         </ul>
-        <form id="add-${classInstance.class_id}">
-        <input type="text" id="new-${classInstance.class_id}-student" placeholder="Add new student">
+        <form id="add-${classInstance.id}">
+        <input type="text" id="new-${classInstance.id}-student" placeholder="Add new student">
         <button type="button">Add Student</button>
         </form>
     </div>
@@ -55,15 +56,20 @@ function createClassRow(classInstance) {
 }
 
 function createStudentList(classInstance) {
-    return classInstance.students.map(student => {
-        return `
+    if (!classInstance.students) {
+        return 'no data';
+    } else {
+        return classInstance.students.map(student => {
+            return `
         <li>${student.firstName} ${student.lastName}
             <button class="delete-button" onclick="deleteStudent(this.parentNode)">Delete</button>
         </li>
         `
-    }).join("\n") || "no data";
+        }).join("\n") || "no data";
+    }
 
 }
+
 function createClassesTable() {
     const parent = document.getElementsByClassName('class-list')[0];
     parent.innerHTML = classes.map(classInstance => createClassRow(classInstance)).join("\n") || "no data";
@@ -105,50 +111,35 @@ function addClass() {
 }
 
 // Handle the submission of the new class name
-function submitNewClass() {
-    var className = document.getElementById('newClassName').value.trim();
-    if (className !== '') {
-        createClass(className);
-        document.getElementById('addClassModal').style.display = 'none';
-        document.getElementById('newClassName').value = ''; // Clear the input for next use
-    } else {
-        alert('Please enter a valid class name.'); // Consider in-modal feedback instead of alert
-    }
-}
+// function submitNewClass() {
+//     var className = document.getElementById('newClassName').value.trim();
+//     if (className !== '') {
+//         createClass(className);
+//         document.getElementById('addClassModal').style.display = 'none';
+//         document.getElementById('newClassName').value = ''; // Clear the input for next use
+//     } else {
+//         alert('Please enter a valid class name.'); // Consider in-modal feedback instead of alert
+//     }
+// }
 
 function createClass(className) {
-    var newClassDiv = document.createElement('div');
-    newClassDiv.className = 'class';
-    var newClassHeader = document.createElement('h2');
-    newClassHeader.textContent = className;
-    newClassDiv.appendChild(newClassHeader);
-
-    var deleteClassButton = document.createElement('button');
-    deleteClassButton.textContent = 'Delete Class';
-    deleteClassButton.className = 'delete-class-button';
-    deleteClassButton.onclick = function () {
-        newClassDiv.parentNode.removeChild(newClassDiv);
-    };
-    newClassDiv.appendChild(deleteClassButton);
-
-    var newStudentList = document.createElement('ul');
-    newStudentList.id = className.toLowerCase().replace(/\s+/g, '-') + '-students';
-    newClassDiv.appendChild(newStudentList);
-
-    var newStudentInput = document.createElement('input');
-    newStudentInput.type = 'text';
-    newStudentInput.placeholder = 'Add new student';
-    newClassDiv.appendChild(newStudentInput);
-
-    var addStudentButton = document.createElement('button');
-    addStudentButton.textContent = 'Add Student';
-    addStudentButton.onclick = function () {
-        addStudentToNewClass(newStudentInput, newStudentList);
-    };
-    newClassDiv.appendChild(addStudentButton);
-
-    document.querySelector('.class-list').appendChild(newClassDiv);
-    updateClassVisibility();
+    fetch('http://localhost:8080/somtoday/api/classes', {
+        method: 'POST',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({name: className})
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            alert('Class could not be added');
+        }
+    }).then(data => {
+        classes.push(data);
+        createClassesTable();
+    })
 }
 
 function addStudentToNewClass(inputElement, listElement) {
@@ -182,9 +173,27 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Delete class functionality
-function deleteClass(classElement) {
-    classElement.parentNode.removeChild(classElement);
-    updateClassVisibility(); // Call to update after deletion
+function deleteClass(id, classElement) {
+    fetch('http://localhost:8080/somtoday/api/classes/' + id, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            return response;
+        } else {
+            alert('Class could not be deleted');
+        }
+    }).then(data => {
+        const index = classes.findIndex(classInstance => classInstance.id === id);
+        if (index !== -1) {
+            classes.splice(index, 1);
+        }
+        classElement.remove();
+        createClassesTable() // Call to update after deletion
+    })
+
 }
 
 // Logout functionality
@@ -192,3 +201,8 @@ document.getElementById('logout').addEventListener('click', function (event) {
     sessionStorage.removeItem('token');
     window.location.href = 'http://localhost:8080/somtoday/login.html';
 });
+
+document.getElementById('newClassForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    createClass(document.getElementById('newClassName').value);
+})

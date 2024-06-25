@@ -26,16 +26,19 @@
         <p id="noClassesMsg" style="text-align:center;">No existing classes</p>
     </section>
 </main>
-<script src="js/classes.js"></script>
+
 <button onclick="addClass()" class="add-new-class-button">Add New Class</button>
 <div class="class-list"></div>
 <div id="addClassModal" class="modal">
     <div class="modal-content">
         <span class="close">&times;</span>
         <p>Please enter the name of the new class:</p>
-        <input type="text" id="newClassName" placeholder="Class Name">
-        <button onclick="submitNewClass()">create class</button>
+        <form id="newClassForm">
+            <input name="name" type="text" id="newClassName" placeholder="Class Name">
+            <button type="submit">create class</button>
+        </form>
     </div>
 </div>
+<script src="js/classes.js"></script>
 </body>
 </html>

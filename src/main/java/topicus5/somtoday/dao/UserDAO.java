@@ -88,4 +88,26 @@ public enum UserDAO {
             throw new RuntimeException(e);
         }
     }
+
+    public User getUserFromName(String firstName, String lastName) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT * FROM somtoday.person WHERE first_name = ? AND last_name = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, firstName);
+                statement.setString(2, lastName);
+                try (ResultSet rs = statement.executeQuery()) {
+                    if (rs.next()) {
+                        User user = new User();
+                        user.setId(rs.getInt("id"));
+                        user.setFirstName(rs.getString("first_name"));
+                        user.setLastName(rs.getString("last_name"));
+                        user.setEmail(rs.getString("email"));                        return user;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
 }

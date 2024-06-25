@@ -113,4 +113,30 @@ public enum ClassDAO {
             throw new RuntimeException(e);
         }
     }
+
+    public void addStudentToClass(int classId, int studentId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "INSERT INTO somtoday.classes_and_students (class_id, student_id) VALUES (?, ?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, classId);
+                statement.setInt(2, studentId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void removeStudentFromClass(int classId, int studentId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.classes_and_students WHERE class_id = ? AND student_id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, classId);
+                statement.setInt(2, studentId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

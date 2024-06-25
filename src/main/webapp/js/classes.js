@@ -42,13 +42,14 @@ function createClassRow(classInstance) {
     return `
     <div class="class" id="class-${classInstance.id}">
         <h2>${classInstance.name}</h2>
+        <button class="lessons-button-${classInstance.id}">Lessons</button>
         <button id="delete-${classInstance.id}" class="delete-class-button" onclick="deleteClass(${classInstance.id}, this.parentNode)">Delete Class</button>
         <ul id="list-${classInstance.id}">
             ${createStudentList(classInstance)}
         </ul>
         <form id="add-${classInstance.id}">
         <input type="text" id="new-${classInstance.id}-student" placeholder="Add new student">
-        <button type="button">Add Student</button>
+        <button type="button" onclick="addStudent(${classInstance.id})">Add Student</button>
         </form>
     </div>
         
@@ -62,7 +63,7 @@ function createStudentList(classInstance) {
         return classInstance.students.map(student => {
             return `
         <li>${student.firstName} ${student.lastName}
-            <button class="delete-button" onclick="deleteStudent(this.parentNode)">Delete</button>
+            <button class="delete-button" onclick="deleteStudent(${classInstance.id}, ${student.id})">Delete</button>
         </li>
         `
         }).join("\n") || "no data";
@@ -75,26 +76,42 @@ function createClassesTable() {
     parent.innerHTML = classes.map(classInstance => createClassRow(classInstance)).join("\n") || "no data";
 }
 
-function addStudent(subject) {
-    var inputId = 'new-' + subject + '-student';
-    var listId = subject + '-students';
-    var inputElement = document.getElementById(inputId);
-    var newListElement = document.createElement('li');
-    newListElement.textContent = inputElement.value;
-    if (inputElement.value.trim() !== '') {
-        var deleteBtn = document.createElement('button');
-        deleteBtn.textContent = 'Delete';
-        deleteBtn.className = 'delete-button';
-        deleteBtn.onclick = deleteStudent;
-        newListElement.appendChild(deleteBtn);
-        document.getElementById(listId).appendChild(newListElement);
-        inputElement.value = ''; // Clear input field after adding
-    }
+function addStudent(id) {
+    const studentName = document.getElementById('new-' + id + '-student').value;
+    const firstName = studentName.split(' ')[0];
+    const lastName = studentName.split(' ')[1];
+    fetch('http://localhost:8080/somtoday/api/classes/' + id + '/students', {
+        method: 'POST',
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({firstName: firstName, lastName: lastName})
+        }).then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                alert('Student could not be added');
+            }
+        }).then(data => {
+            location.reload();
+    });
 }
 
-function deleteStudent(event) {
-    const studentItem = event.target.parentNode;
-    studentItem.parentNode.removeChild(studentItem);
+function deleteStudent(classId, studentId) {
+    fetch('http://localhost:8080/somtoday/api/classes/' + classId + '/students/' + studentId, {
+        method: 'DELETE',
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+        },
+    }).then(response => {
+        if (response.ok) {
+            location.reload();
+            return response;
+        } else {
+            alert('Student could not be deleted');
+        }
+    });
 }
 
 // Open the add class modal
@@ -206,3 +223,4 @@ document.getElementById('newClassForm').addEventListener('submit', function (eve
     event.preventDefault();
     createClass(document.getElementById('newClassName').value);
 })
+

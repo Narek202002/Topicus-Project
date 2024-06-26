@@ -150,9 +150,22 @@ document.getElementById('logout').addEventListener('click', function () {
 
 function createHomeworkTable() {
     const tableParent = document.getElementById('homeworkBody');
-    tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join("\n")
-        || "no data";
+    if (homeworkItems && homeworkItems.length > 0) {
+        tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join('');
+        addEventListenersToDetailsButtons(); // Call the function here after rows are created
+    } else {
+        tableParent.innerHTML = '<tr><td colspan="5" style="text-align: center;">No homework</td></tr>';
+    }
 }
+
+function addEventListenersToDetailsButtons() {
+    document.querySelectorAll('.button-details').forEach(button => {
+        button.addEventListener('click', function () {
+            detailModal.style.display = "block";
+        });
+    });
+}
+
 
 function createHomeworkRow(homework) {
     return `
@@ -182,8 +195,16 @@ function completeHomework(id) {
         location.reload();
     });
 }
+
 function showDetails(details) {
     let modal = document.getElementById('detailsModal');
-    modal.innerHTML = details;
+    let modalContent = document.getElementById('detailsContent');
+    modalContent.innerHTML = `<h2>Details</h2><p>${details}</p>`; // Check if `details` is correct
     modal.style.display = 'block';
 }
+
+btnDetails.forEach(button => {
+    button.addEventListener('click', function () {
+        detailModal.style.display = "block";
+    });
+});

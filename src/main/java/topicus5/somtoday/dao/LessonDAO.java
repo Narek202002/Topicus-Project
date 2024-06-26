@@ -80,4 +80,35 @@ public enum LessonDAO {
             throw new RuntimeException(e);
         }
     }
+
+    public List<Lesson> getLessonsForStudent(int studentId) {
+        List<Lesson> lessons = new ArrayList<>();
+        try(Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT l.*, c.name AS class_name " + "FROM somtoday.lesson l " +
+                    "JOIN somtoday.class c ON l.class_id = c.class_id " +
+                    "WHERE l.class_id IN (SELECT cs.class_id " +
+                    "FROM somtoday.classes_and_students cs " +
+                    "WHERE cs.student_id = ?);";
+            try(PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, studentId);
+                try(ResultSet rs = statement.executeQuery()) {
+                    while(rs.next()) {
+                        Lesson l = new Lesson();
+                        l.setId(rs.getInt("id"));
+                        l.setClassName(rs.getString("class_name"));
+                        l.setClass_id(rs.getInt("class_id"));
+                        l.setDate(rs.getDate("date"));
+                        l.setStart_time(rs.getTime("start_time"));
+                        l.setDuration(rs.getInt("duration"));
+                        lessons.add(l);
+                    }
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        } catch(SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return lessons;
+    }
 }

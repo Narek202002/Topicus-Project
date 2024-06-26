@@ -58,6 +58,7 @@ function addLesson() {
     }
 }
 
+
 // Add event listeners for modal close behavior
 window.onclick = function(event) {
     if (event.target.className === 'modal') {

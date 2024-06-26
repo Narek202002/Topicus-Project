@@ -130,11 +130,25 @@ btnDetails.forEach(button => {
     });
 });
 
-btnCalendar.forEach(button => {
-    button.addEventListener('click', function () {
-        calendarModal.style.display = "block";
+// btnCalendar.forEach(button => {
+//     button.addEventListener('click', function () {
+//         calendarModal.style.display = "block";
+//     });
+// });
+
+function addToCalendar(id) {
+    calendarModal.style.display = "block";
+    document.getElementById('calendarForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+        let day = document.getElementById('calendarDay').value;
+        let time = document.getElementById('calendarTime').value;
+        console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
+        // Close the modal after submission
+        document.getElementById('calendarModal').style.display = "none";
+        alert('Event added to Calendar!');
     });
-});
+
+}
 
 // Close modals by clicking outside
 window.onclick = function (event) {
@@ -157,17 +171,14 @@ function createHomeworkTable() {
 function createHomeworkRow(homework) {
     return `
     <tr id=${homework.id}>
-        <td>${homework.class_name}</td>
-        <td>${homework.description}</td>
-        <td>${new Date(homework.due_date).toLocaleDateString()}</td>
-        <td>${homework.time_indication}h</td>
-        <td><span class="status ${homework.status}">${homework.status}</span>
-            <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
-        <td>
-            <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            <button class="cut-button">Cut</button>
-        </td>
-    </tr>`;
+    <td>${homework.class_name}</td>
+    <td>${homework.description}</td>
+    <td>${new Date(homework.due_date).toLocaleDateString()}</td>
+    <td>${homework.time_indication}h</td>
+    <td><span class="status ${homework.status}">${homework.status}</span>
+    <input onclick="completeHomework(${homework.id})" type="checkbox" class="status-toggle" name="${homework.status}"></td>
+    <td><button onclick="addToCalendar(${homework.id})" class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+    </td>`
 }
 
 function completeHomework(id) {
@@ -190,16 +201,16 @@ function showDetails(details) {
     detailsText.innerHTML = details; // Update the text inside the modal
     modal.style.display = 'block'; // Display the modal
 }
-
-document.getElementById('calendarForm').addEventListener('submit', function(event) {
-    event.preventDefault(); // Prevent the default form submission
-    let day = document.getElementById('calendarDay').value;
-    let time = document.getElementById('calendarTime').value;
-    console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
-    // Close the modal after submission
-    document.getElementById('calendarModal').style.display = "none";
-    alert('Event added to Calendar!');
-});
+//Calendar form
+// document.getElementById('calendarForm').addEventListener('submit', function(event) {
+//     event.preventDefault(); // Prevent the default form submission
+//     let day = document.getElementById('calendarDay').value;
+//     let time = document.getElementById('calendarTime').value;
+//     console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
+//     // Close the modal after submission
+//     document.getElementById('calendarModal').style.display = "none";
+//     alert('Event added to Calendar!');
+// });
 
 document.addEventListener('click', function(event) {
     if (event.target.classList.contains('button-details')) {
@@ -207,8 +218,6 @@ document.addEventListener('click', function(event) {
         showDetails(details);
     } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
         document.getElementById('calendarModal').style.display = 'block';
-    } else if (event.target.classList.contains('cut-button')) {
-        document.getElementById('cutModal').style.display = 'block';
     }
 });
 

@@ -9,8 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="homework details button fixed">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add lessons to student calendar">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -29,6 +30,13 @@
   </component>
   <component name="Git.Merge.Settings">
     <option name="BRANCH" value="origin/feature/admin" />
+  </component>
+  <component name="Git.Pull.Settings">
+    <option name="OPTIONS">
+      <set>
+        <option value="REBASE" />
+      </set>
+    </option>
   </component>
   <component name="Git.Settings">
     <excluded-from-favorite>
@@ -496,21 +504,21 @@
       <option name="project" value="LOCAL" />
       <updated>1719346306000</updated>
     </task>
-    <task id="LOCAL-00027" summary="teacher homework details">
+    <task id="LOCAL-00027" summary="add homework button to classes">
       <option name="closed" value="true" />
-      <created>1719426745536</created>
+      <created>1719426704565</created>
       <option name="number" value="00027" />
       <option name="presentableId" value="LOCAL-00027" />
       <option name="project" value="LOCAL" />
-      <updated>1719426745536</updated>
+      <updated>1719426704565</updated>
     </task>
-    <task id="LOCAL-00028" summary="homework details button fixed">
+    <task id="LOCAL-00028" summary="add lessons to student calendar">
       <option name="closed" value="true" />
-      <created>1719439837644</created>
+      <created>1719442041383</created>
       <option name="number" value="00028" />
       <option name="presentableId" value="LOCAL-00028" />
       <option name="project" value="LOCAL" />
-      <updated>1719439837644</updated>
+      <updated>1719442041383</updated>
     </task>
     <option name="localTasksCounter" value="29" />
     <servers />
@@ -553,8 +561,19 @@
     <MESSAGE value="each class now displays its students" />
     <MESSAGE value="add functionality to remove classes" />
     <MESSAGE value="teacher can now add and remove students" />
-    <MESSAGE value="teacher homework details" />
-    <MESSAGE value="homework details button fixed" />
-    <option name="LAST_COMMIT_MESSAGE" value="homework details button fixed" />
+    <MESSAGE value="add homework button to classes" />
+    <MESSAGE value="add lessons to student calendar" />
+    <option name="LAST_COMMIT_MESSAGE" value="add lessons to student calendar" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/main/webapp/js/homework.js</url>
+          <line>42</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

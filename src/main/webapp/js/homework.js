@@ -127,7 +127,6 @@ var btnCalendar = document.querySelectorAll('.button-img');
 btnDetails.forEach(button => {
     button.addEventListener('click', function () {
         detailModal.style.display = "block";
-        x
     });
 });
 
@@ -158,7 +157,7 @@ function createHomeworkTable() {
 function createHomeworkRow(homework) {
     return `
     <tr id=${homework.id}>
-    <td>${homework.subject}</td>
+    <td>${homework.class_name}</td>
     <td>${new Date(homework.due_date).toLocaleDateString()}</td>
     <td><span class="status ${homework.status}">${homework.status}</span>
     <input onclick="completeHomework(${homework.id})" type="checkbox" class="status-toggle" name="${homework.status}"></td>

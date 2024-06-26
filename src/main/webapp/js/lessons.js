@@ -1,3 +1,4 @@
+let lessons = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
     fetch('http://localhost:8080/somtoday/api/auth/verify', {
@@ -23,6 +24,23 @@ window.onload = function () {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
+classId = new URLSearchParams(window.location.search).get('classId');
+// Fetch lessons from the server
+fetch('http://localhost:8080/somtoday/api/lessons/' + classId, {
+    method: 'GET',
+    headers: {
+        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    }
+}).then(response => {
+    if (response.ok) {
+        return response.json();
+    } else {
+        console.log('Error fetching lessons');
+    }
+}).then(data => {
+    lessons = data;
+    createLessonTable();
+})
 // Show the Add Lesson modal
 function showAddLessonModal() {
     document.getElementById('addLessonModal').style.display = 'block';
@@ -31,6 +49,21 @@ function showAddLessonModal() {
 // Close modal general function
 function closeModal(modalId) {
     document.getElementById(modalId).style.display = 'none';
+}
+
+function createLessonTable() {
+const table = document.getElementById('lessonBody');
+table.innerHTML = lessons.map(lesson => createLessonRow(lesson)).join('\n') || 'No lessons found';
+}
+
+function createLessonRow(lesson) {
+    return `
+    <tr>
+    <td>${new Date(lesson.date).toLocaleDateString()}</td>
+    <td>${lesson.start_time}</td>
+    <td>${lesson.duration}</td>
+    </tr>
+    `
 }
 
 // Add a new lesson to the table

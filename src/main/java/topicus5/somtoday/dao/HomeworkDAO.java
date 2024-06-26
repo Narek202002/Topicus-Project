@@ -56,7 +56,7 @@ public enum HomeworkDAO {
             boolean is_cuttable = homework.getIs_cuttable();
 
             String query =
-                    "INSERT INTO somtoday.homework (lesson, description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
+                    "INSERT INTO somtoday.homework ( description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, description);
                 statement.setInt(2, time_indication);
@@ -114,9 +114,7 @@ public enum HomeworkDAO {
                         homework.setTime_indication(
                                 Integer.parseInt(rs.getString("time_indication")));
                         homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
-                        homework.setLesson(rs.getInt("lesson"));
-                        ;
-                        homework.setSubject(getLessonNameForHomework(homework));
+                        homework.setClass_name(getClassNameForHomework(homework));
                         homeworkList.add(homework);
                     }
                 }
@@ -133,15 +131,15 @@ public enum HomeworkDAO {
      * @param homework the homework object
      * @return the name of the lesson
      */
-    public String getLessonNameForHomework(Homework homework) {
+    public String getClassNameForHomework(Homework homework) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query =
-                    "SELECT l.subject FROM somtoday.lesson l, somtoday.homework h WHERE h.lesson = l.id AND h.id = ?";
+                    "SELECT c.name FROM somtoday.class c, somtoday.homework h WHERE h.class_id = c.class_id AND h.id = ?";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setInt(1, homework.getId());
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
-                        return rs.getString("subject");
+                        return rs.getString("name");
                     }
                 }
             }

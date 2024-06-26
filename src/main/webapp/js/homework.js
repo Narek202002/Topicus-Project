@@ -171,14 +171,17 @@ function createHomeworkTable() {
 function createHomeworkRow(homework) {
     return `
     <tr id=${homework.id}>
-    <td>${homework.class_name}</td>
-    <td>${homework.description}</td>
-    <td>${new Date(homework.due_date).toLocaleDateString()}</td>
-    <td>${homework.time_indication}h</td>
-    <td><span class="status ${homework.status}">${homework.status}</span>
-    <input onclick="completeHomework(${homework.id})" type="checkbox" class="status-toggle" name="${homework.status}"></td>
-    <td><button onclick="addToCalendar(${homework.id})" class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-    </td>`
+        <td>${homework.class_name}</td>
+        <td>${homework.description}</td>
+        <td>${new Date(homework.due_date).toLocaleDateString()}</td>
+        <td>${homework.time_indication}h</td>
+        <td><span class="status ${homework.status}">${homework.status}</span>
+            <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
+        <td>
+            <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            <button class="cut-button">Cut</button>
+        </td>
+    </tr>`;
 }
 
 function completeHomework(id) {
@@ -218,6 +221,8 @@ document.addEventListener('click', function(event) {
         showDetails(details);
     } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
         document.getElementById('calendarModal').style.display = 'block';
+    } else if (event.target.classList.contains('cut-button')) {
+        document.getElementById('cutModal').style.display = 'block';
     }
 });
 

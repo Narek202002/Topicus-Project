@@ -150,22 +150,9 @@ document.getElementById('logout').addEventListener('click', function () {
 
 function createHomeworkTable() {
     const tableParent = document.getElementById('homeworkBody');
-    if (homeworkItems && homeworkItems.length > 0) {
-        tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join('');
-        addEventListenersToDetailsButtons(); // Call the function here after rows are created
-    } else {
-        tableParent.innerHTML = '<tr><td colspan="5" style="text-align: center;">No homework</td></tr>';
-    }
+    tableParent.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join("\n")
+        || "no data";
 }
-
-function addEventListenersToDetailsButtons() {
-    document.querySelectorAll('.button-details').forEach(button => {
-        button.addEventListener('click', function () {
-            detailModal.style.display = "block";
-        });
-    });
-}
-
 
 function createHomeworkRow(homework) {
     return `
@@ -178,8 +165,6 @@ function createHomeworkRow(homework) {
     <td><button class="button-details" onclick='showDetails("${homework.description}")'>Details</button>
                 <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
             </td>`
-
-
 }
 
 function completeHomework(id) {
@@ -198,13 +183,39 @@ function completeHomework(id) {
 
 function showDetails(details) {
     let modal = document.getElementById('detailsModal');
-    let modalContent = document.getElementById('detailsContent');
-    modalContent.innerHTML = `<h2>Details</h2><p>${details}</p>`; // Check if `details` is correct
-    modal.style.display = 'block';
+    let detailsText = document.getElementById('detailsText');
+    detailsText.innerHTML = details; // Update the text inside the modal
+    modal.style.display = 'block'; // Display the modal
 }
 
-btnDetails.forEach(button => {
-    button.addEventListener('click', function () {
-        detailModal.style.display = "block";
+document.getElementById('calendarForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent the default form submission
+    let day = document.getElementById('calendarDay').value;
+    let time = document.getElementById('calendarTime').value;
+    console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
+    // Close the modal after submission
+    document.getElementById('calendarModal').style.display = "none";
+    alert('Event added to Calendar!');
+});
+
+document.addEventListener('click', function(event) {
+    if (event.target.classList.contains('button-details')) {
+        let details = event.target.getAttribute('data-details');
+        showDetails(details);
+    } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
+        document.getElementById('calendarModal').style.display = 'block';
+    }
+});
+
+document.querySelectorAll('.close').forEach(span => {
+    span.addEventListener('click', function() {
+        this.closest('.modal').style.display = "none";
     });
 });
+
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+    }
+}
+

@@ -24,7 +24,6 @@ window.onclick = function(event) {
     }
 }
 
-// Handle form submission
 document.getElementById("addHomeworkForm").onsubmit = function(event) {
     event.preventDefault(); // Prevent the form from submitting normally
 
@@ -39,10 +38,12 @@ document.getElementById("addHomeworkForm").onsubmit = function(event) {
     let cell1 = row.insertCell(0);
     let cell2 = row.insertCell(1);
     let cell3 = row.insertCell(2);
+    let cell4 = row.insertCell(3);
 
     cell1.textContent = dueDate;
     cell2.textContent = duration;
     cell3.textContent = description;
+    cell4.innerHTML = '<input type="checkbox" name="cuttable">'; // Add this line
 
     // Clear the form for next input
     document.getElementById("addHomeworkForm").reset();

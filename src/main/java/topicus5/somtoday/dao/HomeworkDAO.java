@@ -25,7 +25,6 @@ public enum HomeworkDAO {
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
                         Homework homework = new Homework();
-                        homework.setStatus(rs.getString("status"));
                         homework.setDue_date(rs.getDate("due_date"));
                         homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));

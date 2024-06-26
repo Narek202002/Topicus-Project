@@ -37,7 +37,7 @@
     <table>
         <thead>
         <tr>
-            <th>Subject</th>
+            <th>Class</th>
             <th>Due</th>
             <th>Status</th>
             <th>Duration</th>
@@ -45,61 +45,18 @@
         </tr>
         </thead>
         <tbody id="homeworkBody">
-        <tr>
-            <td>Mathematics</td>
-            <td>29-07-2024</td>
-            <td><span class="status done">Done</span><input type="checkbox" class="status-toggle" name="done"></td>
-            <td>2h</td>
-            <td><button class="button-details">Details</button>
-                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            </td>
-        </tr>
-        <tr>
-            <td>Chemistry</td>
-            <td>29-05-2024</td>
-            <td><span class="status pending">Pending</span> <input type="checkbox" class="status-toggle" name="done"></td>
-            <td>1h</td>
-            <td><button class="button-details">Details</button>
-                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            </td>
-        </tr>
-        <tr>
-            <td>Biology</td>
-            <td>02-05-2024</td>
-            <td><span class="status overdue">Overdue</span> <input type="checkbox" class="status-toggle" name="done"></td>
-            <td>1h</td>
-            <td><button class="button-details">Details</button>
-                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            </td>
-        </tr>
-        <tr>
-            <td>Mathematics</td>
-            <td>22-06-2024</td>
-            <td><span class="status pending">Pending</span> <input type="checkbox" class="status-toggle" name="done"></td>
-            <td>12h</td>
-            <td><button class="button-details">Details</button>
-                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            </td>
-        </tr>
-        <tr>
-            <td>PE</td>
-            <td>20-05-2024</td>
-            <td><span class="status done">Done</span> <input type="checkbox" class="status-toggle" name="done"></td>
-            <td>1h</td>
-            <td><button class="button-details">Details</button>
-                <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
-            </td>
-        </tr>
+        No homework
         </tbody>
     </table>
 </div>
 <!-- The Modal for details -->
 <!-- Details Modal -->
 <div id="detailsModal" class="modal">
-    <div class="modal-content">
+    <div id="detailsContent" class="modal-content">
         <span class="close close-detail">&times;</span>
         <h2>Details</h2>
         <p>Here are the details of the selected item.</p>
+
     </div>
 </div>
 
@@ -111,6 +68,9 @@
         <p>Here you can add or view calendar entries.</p>
     </div>
 </div>
+
+<!-- The Modal for details -->
+
 <script src="js/homework.js"></script>
 </body>
 

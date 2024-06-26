@@ -45,18 +45,16 @@
         </tr>
         </thead>
         <tbody id="homeworkBody">
-
         </tbody>
     </table>
 </div>
 <!-- The Modal for details -->
 <!-- Details Modal -->
 <div id="detailsModal" class="modal">
-    <div id="detailsContent" class="modal-content">
+    <div class="modal-content">
         <span class="close close-detail">&times;</span>
         <h2>Details</h2>
-        <p>Here are the details of the selected item.</p>
-
+        <p id="detailsText">Here are the details of the selected item.</p>
     </div>
 </div>
 
@@ -65,7 +63,13 @@
     <div class="modal-content">
         <span class="close close-calendar">&times;</span>
         <h2>Add to Calendar</h2>
-        <p>Here you can add or view calendar entries.</p>
+        <form id="calendarForm">
+            <label for="calendarDay">Day:</label>
+            <input type="date" id="calendarDay" required>
+            <label for="calendarTime">Time:</label>
+            <input type="time" id="calendarTime" required>
+            <button type="submit">Add to Calendar</button>
+        </form>
     </div>
 </div>
 

@@ -68,18 +68,41 @@ function createLessonRow(lesson) {
 
 // Add a new lesson to the table
 function addLesson() {
+
+}
+
+document.getElementById('addLesson').addEventListener('submit', function (event) {
+    event.preventDefault();
     const date = document.getElementById('lessonDate').value;
     const time = document.getElementById('lessonTime').value;
-    const homework = document.getElementById('lessonHomework').value; // Can be empty
+    const duration = document.getElementById('lessonDuration').value;
 
-    if (date && time) {  // Check if date and time are provided
+    if (date && time && duration) {
+        fetch('http://localhost:8080/somtoday/api/lessons', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + sessionStorage.getItem('token')
+            }, body : JSON.stringify(({class_id : classId, date : date, start_time : time + ":00", duration : duration}))
+        }).then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                alert('Lesson could not be added');
+            }
+        }).then(data => {
+            lessons.add(data);
+            location.reload();
+        })
         const table = document.getElementById('lessonsTable').getElementsByTagName('tbody')[0];
         const newRow = table.insertRow(table.rows.length);
         const cell1 = newRow.insertCell(0);
         const cell2 = newRow.insertCell(1);
+        const cell3 = newRow.insertCell(2);
 
-        cell1.textContent = `${date} at ${time}`;
-        cell2.textContent = homework || 'No homework assigned'; // Display 'No homework assigned' if empty
+        cell1.textContent = `${date}`;
+        cell2.textContent = `${time}`;
+        cell3.textContent = `${duration}`;
 
         closeModal('addLessonModal'); // Close the modal after adding
         // Clear the input fields
@@ -89,7 +112,7 @@ function addLesson() {
     } else {
         alert("Please fill in both the date and time fields.");
     }
-}
+})
 
 // Add event listeners for modal close behavior
 window.onclick = function(event) {

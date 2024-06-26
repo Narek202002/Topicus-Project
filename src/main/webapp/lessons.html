@@ -29,11 +29,13 @@
     <table id="lessonsTable">
         <thead>
         <tr>
-            <th>Date and Time</th>
-            <th>Homework</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Duration</th>
+            <th>Actions</th>
         </tr>
         </thead>
-        <tbody>
+        <tbody id="lessonBody">
         </tbody>
     </table>
 </div>
@@ -43,10 +45,21 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal('addLessonModal')">&times;</span>
         <h2>Add New Lesson</h2>
-        <input type="date" id="lessonDate" placeholder="Date">
-        <input type="time" id="lessonTime" placeholder="Time">
-        <textarea id="lessonHomework" placeholder="Homework"></textarea>
-        <button onclick="addLesson()">Save Lesson</button>
+        <form id="addLesson">
+            <input type="date" id="lessonDate" placeholder="Date">
+            <input type="time" id="lessonTime" placeholder="Time">
+            <select id="lessonDuration">
+                <option value="1">1 hour</option>
+                <option value="2">2 hours</option>
+                <option value="3">3 hours</option>
+                <option value="4">4 hours</option>
+                <option value="5">5 hours</option>
+                <option value="6">6 hours</option>
+                <option value="7">7 hours</option>
+                <option value="8">8 hours</option>
+            </select>
+            <button type="submit" onclick="addLesson()">Save Lesson</button>
+        </form>
     </div>
 </div>
 <script src="js/lessons.js"></script>

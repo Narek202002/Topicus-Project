@@ -7,8 +7,8 @@ public class Homework {
     private int time_indication;
     private boolean is_cuttable;
     private int id;
-    private int lesson;
-    private String subject;
+    private int class_id;
+    private String class_name;
     private Date due_date;
     private String status;
 
@@ -29,19 +29,19 @@ public class Homework {
     }
 
     /**
-     * Get the subject of the homework.
-     * @return The subject of the homework.
+     * Get the class_name of the homework.
+     * @return The class_name of the homework.
      */
-    public String getSubject() {
-        return subject;
+    public String getClass_name() {
+        return class_name;
     }
 
     /**
-     * Set the subject of the homework.
-     * @param subject The subject of the homework.
+     * Set the class_name of the homework.
+     * @param class_name The class_name of the homework.
      */
-    public void setSubject(String subject) {
-        this.subject = subject;
+    public void setClass_name(String class_name) {
+        this.class_name = class_name;
     }
 
     /**
@@ -74,18 +74,18 @@ public class Homework {
     }
 
     /**
-     * Get the lesson of the homework.
-     * @return The lesson of the homework.
+     * Get the class id of the homework.
+     * @return The class id of the homework.
      */
-    public int getLesson() {
-        return lesson;
+    public int getClass_id() {
+        return class_id;
     }
     /**
-     * Set the lesson of the homework.
-     * @param lesson The lesson of the homework.
+     * Set the class id of the homework.
+     * @param classId The lesson of the homework.
      */
-    public void setLesson(int lesson) {
-        this.lesson = lesson;
+    public void setClass_id(int classId) {
+        this.class_id = classId;
     }
 
     public Homework(){}

@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import topicus5.somtoday.model.Lesson;
 import topicus5.somtoday.util.DatabaseUtil;
-
+import java.sql.Date;
+import java.sql.Time;
 public enum LessonDAO {
     INSTANCE;
     /**
@@ -41,5 +42,42 @@ public enum LessonDAO {
             throw new RuntimeException(e);
         }
         return lessons;
+    }
+
+    /**
+     * Add a lesson to the database.
+     *
+     * @param lesson the lesson object
+     */
+    public void addLesson(Lesson lesson) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            int class_id = lesson.getClass_id();
+            Date date = lesson.getDate();
+            Time start_time = lesson.getStart_time();
+            int duration = lesson.getDuration();
+            String query =
+                    "INSERT INTO somtoday.lesson (class_id, date, start_time, duration) VALUES (?, ?, ?, ?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, class_id);
+                statement.setDate(2, date);
+                statement.setTime(3, start_time);
+                statement.setInt(4, duration);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void deleteLesson(int lessonId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.lesson WHERE id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, lessonId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -9,10 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="teacher homework">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="teacher can now add and remove students">
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Lesson.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,10 +25,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
-        <option value="JavaScript File" />
-        <option value="CSS File" />
         <option value="HTML File" />
+        <option value="JavaScript File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -101,11 +103,9 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;Tomcat Server.Tomcat 10.1.23.executor&quot;: &quot;Run&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;feature/teacher-classes&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -290,10 +290,7 @@
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
       <workItem from="1719249137329" duration="18657000" />
-      <workItem from="1719316092408" duration="11157000" />
-      <workItem from="1719408841401" duration="322000" />
-      <workItem from="1719409182857" duration="6669000" />
-      <workItem from="1719423090822" duration="1697000" />
+      <workItem from="1719316092408" duration="11691000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -495,23 +492,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719317920299</updated>
     </task>
-    <task id="LOCAL-00026" summary="lessons">
+    <task id="LOCAL-00026" summary="teacher can now add and remove students">
       <option name="closed" value="true" />
-      <created>1719347196985</created>
+      <created>1719346306000</created>
       <option name="number" value="00026" />
       <option name="presentableId" value="LOCAL-00026" />
       <option name="project" value="LOCAL" />
-      <updated>1719347196985</updated>
+      <updated>1719346306000</updated>
     </task>
-    <task id="LOCAL-00027" summary="teacher homework">
-      <option name="closed" value="true" />
-      <created>1719415287636</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1719415287636</updated>
-    </task>
-    <option name="localTasksCounter" value="28" />
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -552,9 +541,8 @@
     <MESSAGE value="classes page now displays all classes of the logged in teacher" />
     <MESSAGE value="each class now displays its students" />
     <MESSAGE value="add functionality to remove classes" />
-    <MESSAGE value="lessons" />
-    <MESSAGE value="teacher homework" />
-    <option name="LAST_COMMIT_MESSAGE" value="teacher homework" />
+    <MESSAGE value="teacher can now add and remove students" />
+    <option name="LAST_COMMIT_MESSAGE" value="teacher can now add and remove students" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

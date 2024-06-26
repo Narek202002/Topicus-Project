@@ -62,6 +62,7 @@ function createLessonRow(lesson) {
     <td>${new Date(lesson.date).toLocaleDateString()}</td>
     <td>${lesson.start_time}</td>
     <td>${lesson.duration}</td>
+    <td><button class="delete" onclick="deleteLesson(${lesson.id})">Delete</button></td>
     </tr>
     `
 }
@@ -120,3 +121,22 @@ window.onclick = function(event) {
         event.target.style.display = 'none';
     }
 }
+document.getElementById('logout').addEventListener('click', function (event) {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+});
+
+function deleteLesson(lessonId) {
+    fetch('http://localhost:8080/somtoday/api/lessons/' + lessonId, {
+        method: 'DELETE',
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+        }}).then(response => {
+            if (response.ok) {
+                location.reload();
+                return response;
+            } else {
+                alert('Lesson could not be deleted');
+            }
+        });
+    }

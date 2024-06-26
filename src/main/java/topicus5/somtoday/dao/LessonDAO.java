@@ -68,4 +68,16 @@ public enum LessonDAO {
             throw new RuntimeException(e);
         }
     }
+
+    public void deleteLesson(int lessonId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.lesson WHERE id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, lessonId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

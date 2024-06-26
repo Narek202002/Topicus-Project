@@ -9,10 +9,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="fixed homework after db changes">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="Teacher can now add lessons to classes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/lessons.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/lessons.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/lessons.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/lessons.html" afterDir="false" />
     </list>
@@ -291,7 +293,7 @@
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
       <workItem from="1719392707619" duration="3572000" />
-      <workItem from="1719408333497" duration="10074000" />
+      <workItem from="1719408333497" duration="12948000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -525,7 +527,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719415267199</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="Teacher can now add lessons to classes">
+      <option name="closed" value="true" />
+      <created>1719418760667</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1719418760668</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -543,7 +553,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added web.xml" />
     <MESSAGE value="created applicationpath" />
     <MESSAGE value="Added database utility class" />
     <MESSAGE value="Added userDAO, usermodel, auth, authservice, and adjusted the hasher" />
@@ -568,7 +577,8 @@
     <MESSAGE value="teacher can now add and remove students" />
     <MESSAGE value="add LessonDAO, Lesson.java, and LessonRoute. Add method to recieive lessons for a given class." />
     <MESSAGE value="fixed homework after db changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed homework after db changes" />
+    <MESSAGE value="Teacher can now add lessons to classes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Teacher can now add lessons to classes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

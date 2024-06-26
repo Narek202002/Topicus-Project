@@ -58,4 +58,22 @@ public class LessonRoute {
             }
             return Response.ok(json).build();
         }
+
+        @DELETE
+        @Path("/{id}")
+        public Response deleteLesson(@Context HttpHeaders headers, @PathParam("id") int id) {
+            AuthService authService = new AuthService();
+            String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+            if (token == null) {
+                return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+            }
+            token = token.substring("Bearer ".length()).trim();
+            String role = authService.getRoleFromToken(token);
+            if (!role.equals("teacher")) {
+                return Response.status(Response.Status.FORBIDDEN)
+                        .entity("You are not the teacher of this class").build();
+            }
+            LessonDAO.INSTANCE.deleteLesson(id);
+            return Response.ok().build();
+        }
 }

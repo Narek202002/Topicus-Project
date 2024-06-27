@@ -9,10 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="only display cut button if homework is cuttable">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="pop up to cut">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/homework.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,6 +108,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "Tomcat Server.Tomcat 10.1.23.executor": "Run",
+    "WebServerToolWindowFactoryState": "false",
     "git-widget-placeholder": "feature/homework-splitting",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js",
@@ -298,6 +299,7 @@
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
       <workItem from="1719482069928" duration="19791000" />
+      <workItem from="1719514461704" duration="1035000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -579,15 +581,31 @@
       <option name="project" value="LOCAL" />
       <updated>1719504529441</updated>
     </task>
-    <task id="LOCAL-00036" summary="only display cut button if homework is cuttable">
+    <task id="LOCAL-00036" summary="pop up to cut">
       <option name="closed" value="true" />
-      <created>1719508802315</created>
+      <created>1719509625362</created>
       <option name="number" value="00036" />
       <option name="presentableId" value="LOCAL-00036" />
       <option name="project" value="LOCAL" />
-      <updated>1719508802315</updated>
+      <updated>1719509625362</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="pop up to cut">
+      <option name="closed" value="true" />
+      <created>1719511917403</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1719511917403</updated>
+    </task>
+    <task id="LOCAL-00038" summary="pop up to cut">
+      <option name="closed" value="true" />
+      <created>1719512032430</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1719512032430</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -629,7 +647,7 @@
     <MESSAGE value="teacher can now add homework for a class" />
     <MESSAGE value="display homework items for teachers" />
     <MESSAGE value="minor bugfix" />
-    <MESSAGE value="only display cut button if homework is cuttable" />
-    <option name="LAST_COMMIT_MESSAGE" value="only display cut button if homework is cuttable" />
+    <MESSAGE value="pop up to cut" />
+    <option name="LAST_COMMIT_MESSAGE" value="pop up to cut" />
   </component>
 </project>

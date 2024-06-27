@@ -112,14 +112,13 @@ th, td {
 }
 
 .modal-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: relative;
     background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
     padding: 20px;
     border: 1px solid #888;
     width: 80%; /* Could be more or less, depending on screen size */
+    text-align: left;
 }
 
 .close {
@@ -137,6 +136,4 @@ th, td {
     cursor: pointer;
 }
 
-.cut-label {
-    text-align: left;
-}
+

@@ -107,9 +107,9 @@ document.querySelectorAll('.status-toggle').forEach(checkbox => {
 });
 
 // Retrieve modals
-var detailModal = document.getElementById("detailsModal");
-var calendarModal = document.getElementById('calendarModal');
-
+const detailModal = document.getElementById("detailsModal");
+const calendarModal = document.getElementById('calendarModal');
+const cutModal = document.getElementById('cutModal');
 // Retrieve close buttons
 var spans = document.querySelectorAll(".close"); // Using a general class for all close buttons
 
@@ -272,3 +272,6 @@ window.onclick = function(event) {
 }
 
 // Cut homework
+function cutHomework(HomeworkId){
+    cutModal.style.display = "block";
+}

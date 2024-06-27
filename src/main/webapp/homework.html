@@ -79,8 +79,19 @@
     <div class="modal-content">
         <span class="close close-cut">&times;</span>
         <h2>Cut Homework</h2>
-        <p>Are you sure you want to cut this homework?</p>
-        <button id="confirmCut">Yes, cut it</button>
+        <form id="cutForm">
+            <label for="cutSelect">How many partitions would you like to cut it into?</label>
+            <select id="cutSelect" name="cutSelect">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <button type="submit" id="confirmCut">Yes, cut it</button>
+        </form>
+
+
     </div>
 </div>
 

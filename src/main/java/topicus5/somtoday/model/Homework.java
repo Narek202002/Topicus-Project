@@ -102,10 +102,11 @@ public class Homework {
     }
     /**
      * Get the due date of the homework.
+     *
      * @return The due date of the homework.
      */
-    public Date getDue_date() {
-        return due_date;
+    public java.sql.Date getDue_date() {
+        return (java.sql.Date) due_date;
     }
     /**
      * Set the due date of the homework.

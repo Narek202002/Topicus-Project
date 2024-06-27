@@ -18,12 +18,19 @@ public enum HomeworkDAO {
      * @param id the id
      * @return the homework
      */
+
+    Connection connection;
+
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
+
     public Homework findHomeworkByID(int id) {
 
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
 
             String query = "SELECT * FROM somtoday.homework WHERE id = ?";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, id);
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
@@ -52,18 +59,18 @@ public enum HomeworkDAO {
      * @param homework the homework object
      */
     public void addHomework(Homework homework) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String description = homework.getDescription();
             int time_indication = homework.getTime_indication();
             boolean is_cuttable = homework.getIs_cuttable();
 
             String query =
                     "INSERT INTO somtoday.homework ( description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, description);
                 statement.setInt(2, time_indication);
                 statement.setBoolean(3, is_cuttable);
-                statement.executeQuery(query);
+                statement.executeUpdate();
             }
 
         } catch (SQLException e) {
@@ -78,13 +85,13 @@ public enum HomeworkDAO {
      * @param time_indication the new time indication
      */
     public void alterHomework(int id, int time_indication) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
 
             String query = "UPDATE somtoday.homework SET time_indication = ? WHERE id = ?";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, time_indication);
-                statement.setInt(2, time_indication);
-                statement.executeQuery(query);
+                statement.setInt(2, id);
+                statement.executeUpdate();
             }
 
         } catch (SQLException e) {
@@ -100,11 +107,11 @@ public enum HomeworkDAO {
      */
     public ArrayList<Homework> getHomeworkForStudent(int student_id) {
         ArrayList<Homework> homeworkList = new ArrayList<>();
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query =
                     "SELECT DISTINCT h.*, sh.* FROM somtoday.homework h, somtoday.students_and_homework sh " +
                             "WHERE h.id = sh.homework_id AND sh.student_id = ?";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, student_id);
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
@@ -134,10 +141,10 @@ public enum HomeworkDAO {
      * @return the name of the lesson
      */
     public String getClassNameForHomework(Homework homework) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query =
                     "SELECT c.name FROM somtoday.class c, somtoday.homework h WHERE h.class_id = c.class_id AND h.id = ?";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, homework.getId());
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
@@ -159,11 +166,11 @@ public enum HomeworkDAO {
      * @param status      the new status
      */
     public void updateHomeworkStatus(int homework_id, int student_id, String status) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "UPDATE somtoday.students_and_homework sh SET status = ? WHERE " +
                     "sh.homework_id = ? AND sh.student_id = ?";
             ;
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, status);
                 statement.setInt(2, homework_id);
                 statement.setInt(3, student_id);
@@ -181,11 +188,11 @@ public enum HomeworkDAO {
      * @param student_id the id of the student
      */
     public void addToCalendar(Homework homework, int student_id) throws SQLException {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query =
                     "UPDATE somtoday.students_and_homework SET time = ?, date = ?, added_to_calendar = ? " +
                             "WHERE student_id = ? AND homework_id = ?";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setTime(1, homework.getTime());
                 statement.setDate(2, homework.getDate());
                 statement.setBoolean(3, true);
@@ -206,12 +213,12 @@ public enum HomeworkDAO {
      */
     public List<Homework> getHomeworkAddedToCalendar(int student_id) {
         List<Homework> homeworkList = new ArrayList<>();
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query =
                     "SELECT sh.*, h.description, h.time_indication " + "FROM somtoday.students_and_homework sh " +
                             "JOIN somtoday.homework h ON sh.homework_id = h.id " +
                             "WHERE sh.student_id = ? AND sh.added_to_calendar = true;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, student_id);
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {

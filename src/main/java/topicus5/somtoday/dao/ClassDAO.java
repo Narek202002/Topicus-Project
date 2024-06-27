@@ -19,10 +19,17 @@ public enum ClassDAO {
      * @param teacherId the teacher id
      * @return a list of classes
      */
+
+    private Connection connection;
+
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
+
     public List<Class> getClassesForTeacher(int teacherId) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.class WHERE teacher_id = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, teacherId);
                 try (ResultSet rs = statement.executeQuery()) {
                     List<Class> classes = new ArrayList<>();
@@ -49,10 +56,10 @@ public enum ClassDAO {
      * @return a list of students
      */
     public List<User> getStudentsForClass(int classId) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person p, somtoday.classes_and_students cs " +
                     "WHERE class_id = ? AND p.id = cs.student_id";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, classId);
                 try (ResultSet rs = statement.executeQuery()) {
                     List<User> users = new ArrayList<>();
@@ -79,9 +86,9 @@ public enum ClassDAO {
      * @return the class
      */
     public Class createClass(Class c) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.class (name, teacher_id) VALUES (?, ?);";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, c.getName());
                 statement.setInt(2, c.getTeacher_id());
                 statement.executeUpdate();
@@ -98,9 +105,9 @@ public enum ClassDAO {
      * @param id the class id
      */
     public void deleteClass(int id) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.class WHERE class_id = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, id);
                 statement.executeUpdate();
             }
@@ -116,9 +123,9 @@ public enum ClassDAO {
      * @return the class
      */
     public Class getClassFromId(int id) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.class WHERE class_id = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, id);
                 try (ResultSet rs = statement.executeQuery()) {
                     Class c = new Class();
@@ -144,9 +151,9 @@ public enum ClassDAO {
      * @param studentId the student id
      */
     public void addStudentToClass(int classId, int studentId) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.classes_and_students (class_id, student_id) VALUES (?, ?);";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, classId);
                 statement.setInt(2, studentId);
                 statement.executeUpdate();
@@ -163,9 +170,9 @@ public enum ClassDAO {
      * @param studentId the student id
      */
     public void removeStudentFromClass(int classId, int studentId) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.classes_and_students WHERE class_id = ? AND student_id = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, classId);
                 statement.setInt(2, studentId);
                 statement.executeUpdate();

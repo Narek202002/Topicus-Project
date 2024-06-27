@@ -1,6 +1,7 @@
 package topicus5.somtoday.model;
 
-import java.util.Date;
+import java.sql.Time;
+import java.sql.Date;
 
 public class Homework {
     private String description;
@@ -11,6 +12,47 @@ public class Homework {
     private String class_name;
     private Date due_date;
     private String status;
+    private Date date;
+    private Time time;
+    /**
+     * Get the date of the homework.
+     * @return The date of the homework.
+     */
+    public Date getDate() {
+        return date;
+    }
+    /**
+     * Set the date of the homework.
+     * @param date The date of the homework.
+     */
+    public void setDate(java.sql.Date date) {
+        this.date = date;
+    }
+    /**
+     * Get the time of the homework.
+     * @return The time of the homework.
+     */
+    public Time getTime() {
+        return time;
+    }
+    /**
+     * Set the time of the homework.
+     * @param time The time of the homework.
+     */
+    public void setTime(Time time) {
+        this.time = time;
+    }
+
+
+    /**
+     * Get the cuttable status of the homework.
+     * @return The cuttable status of the homework.
+     */
+    public boolean Iscuttable() {
+        return is_cuttable;
+    }
+
+
 
     /**
      * Get the status of the homework.

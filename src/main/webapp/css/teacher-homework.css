@@ -139,3 +139,10 @@ button {
 button:hover {
     background-color: #414FB7;
 }
+
+.modal-content label {
+    display: inline-block; /* or use 'flex' */
+    margin-right: 10px; /* Spacing between labels, adjust as needed */
+    align-items: center; /* Vertical alignment if using flex */
+    margin-bottom: 10px; /* Spacing below each label */
+}

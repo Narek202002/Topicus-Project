@@ -38,25 +38,24 @@
         <thead>
         <tr>
             <th>Class</th>
+            <th>Goals</th>
             <th>Due</th>
-            <th>Status</th>
             <th>Duration</th>
+            <th>Status</th>
             <th>Actions</th>
         </tr>
         </thead>
         <tbody id="homeworkBody">
-        No homework
         </tbody>
     </table>
 </div>
 <!-- The Modal for details -->
 <!-- Details Modal -->
 <div id="detailsModal" class="modal">
-    <div id="detailsContent" class="modal-content">
+    <div class="modal-content">
         <span class="close close-detail">&times;</span>
         <h2>Details</h2>
-        <p>Here are the details of the selected item.</p>
-
+        <p id="detailsText">Here are the details of the selected item.</p>
     </div>
 </div>
 
@@ -65,11 +64,25 @@
     <div class="modal-content">
         <span class="close close-calendar">&times;</span>
         <h2>Add to Calendar</h2>
-        <p>Here you can add or view calendar entries.</p>
+        <form id="calendarForm">
+            <label for="calendarDay">Day:</label>
+            <input type="date" id="calendarDay" required>
+            <label for="calendarTime">Time:</label>
+            <input type="time" id="calendarTime" required>
+            <button type="submit">Add to Calendar</button>
+        </form>
     </div>
 </div>
 
-<!-- The Modal for details -->
+<!-- Cut Modal -->
+<div id="cutModal" class="modal">
+    <div class="modal-content">
+        <span class="close close-cut">&times;</span>
+        <h2>Cut Homework</h2>
+        <p>Are you sure you want to cut this homework?</p>
+        <button id="confirmCut">Yes, cut it</button>
+    </div>
+</div>
 
 <script src="js/homework.js"></script>
 </body>

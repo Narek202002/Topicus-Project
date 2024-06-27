@@ -24,7 +24,7 @@ window.onload = function () {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
-classId = new URLSearchParams(window.location.search).get('classId');
+const classId = new URLSearchParams(window.location.search).get('classId');
 // Fetch lessons from the server
 fetch('http://localhost:8080/somtoday/api/lessons/' + classId, {
     method: 'GET',

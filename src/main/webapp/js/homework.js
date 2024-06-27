@@ -149,7 +149,7 @@ function addToCalendar(id) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                homeworkId: id,
+                id: id,
                 date: day,
                 time: time + ":00"
             })

@@ -6,8 +6,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import topicus5.somtoday.model.Homework;
 import topicus5.somtoday.util.DatabaseUtil;
+
+import static java.lang.Math.abs;
 
 public enum HomeworkDAO {
     INSTANCE;
@@ -52,20 +55,44 @@ public enum HomeworkDAO {
      * @param homework the homework object
      */
     public void addHomework(Homework homework) {
+        homework.setId(generateHomeworkId());
         try (Connection connection = DatabaseUtil.getConnection()) {
-            String description = homework.getDescription();
-            int time_indication = homework.getTime_indication();
-            boolean is_cuttable = homework.getIs_cuttable();
-
             String query =
-                    "INSERT INTO somtoday.homework ( description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
+                    "INSERT INTO somtoday.homework ( description, time_indication, is_cuttable, due_date, class_id, id) VALUES (?, ?, ?, ?, ?, ?)";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
-                statement.setString(1, description);
-                statement.setInt(2, time_indication);
-                statement.setBoolean(3, is_cuttable);
-                statement.executeQuery(query);
+                statement.setString(1, homework.getDescription());
+                statement.setInt(2, homework.getTime_indication());
+                statement.setBoolean(3, homework.Iscuttable());
+                statement.setDate(4, homework.getDue_date());
+                statement.setInt(5, homework.getClass_id());
+                statement.setInt(6, homework.getId());
+                statement.executeUpdate();
+                assignHomeworkToStudents(homework);
             }
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void assignHomeworkToStudents(Homework homework) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT student_id FROM somtoday.classes_and_students WHERE class_id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, homework.getClass_id());
+                try (ResultSet rs = statement.executeQuery()) {
+                    while (rs.next()) {
+                        int student_id = rs.getInt("student_id");
+                        String query2 = "INSERT INTO somtoday.students_and_homework (student_id, homework_id, duration) VALUES (?, ?, ?)";
+                        try (PreparedStatement statement2 = connection.prepareStatement(query2)) {
+                            statement2.setInt(1, student_id);
+                            statement2.setInt(2, homework.getId());
+                            statement2.setInt(3, homework.getTime_indication());
+                            statement2.executeUpdate();
+                        }
+                    }
+                }
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -113,8 +140,7 @@ public enum HomeworkDAO {
                         homework.setDue_date(rs.getDate("due_date"));
                         homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));
-                        homework.setTime_indication(
-                                Integer.parseInt(rs.getString("time_indication")));
+                        homework.setTime_indication(Integer.parseInt(rs.getString("duration")));
                         homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
                         homework.setClass_name(getClassNameForHomework(homework));
                         homeworkList.add(homework);
@@ -219,7 +245,7 @@ public enum HomeworkDAO {
                         homework.setId(rs.getInt("homework_id"));
                         homework.setDate(rs.getDate("date"));
                         homework.setTime(rs.getTime("time"));
-                        homework.setTime_indication(rs.getInt("time_indication"));
+                        homework.setTime_indication(rs.getInt("duration"));
                         homework.setClass_name(getClassNameForHomework(homework));
                         homework.setDescription(rs.getString("description"));
                         homeworkList.add(homework);
@@ -230,5 +256,10 @@ public enum HomeworkDAO {
             throw new RuntimeException(e);
         }
         return homeworkList;
+    }
+
+    private int generateHomeworkId() {
+        UUID uuid = UUID.randomUUID();
+        return abs((int) uuid.getLeastSignificantBits());
     }
 }

@@ -176,14 +176,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (response.ok) {
             return response.json();
         } else {
-            alert('Error fetching lessons');
+            console.log("no lessons")
         }
     }).then(data => {
         lessons = data;
+        if (lessons) {
         lessons.forEach(lesson => {
             addEvent(new Date(lesson.date), parseInt(lesson.start_time.split(":")[0])+1, lesson.duration, lesson.className, "", "#4f94d4");
-
-        });
+        })}
         fetch('http://localhost:8080/somtoday/api/homework/calendar', {
             method: 'GET',
             headers: {
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (response.ok) {
                     return response.json();
                 } else {
-                    alert('Error fetching homework');
+                    console.log("no homework")
                 }
             }).then(data => {
                 calendarHomework = data;

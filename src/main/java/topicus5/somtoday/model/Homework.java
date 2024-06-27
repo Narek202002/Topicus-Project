@@ -1,7 +1,7 @@
 package topicus5.somtoday.model;
 
 import java.sql.Time;
-import java.util.Date;
+import java.sql.Date;
 
 public class Homework {
     private String description;
@@ -12,13 +12,13 @@ public class Homework {
     private String class_name;
     private Date due_date;
     private String status;
-    private java.sql.Date date;
+    private Date date;
     private Time time;
     /**
      * Get the date of the homework.
      * @return The date of the homework.
      */
-    public java.sql.Date getDate() {
+    public Date getDate() {
         return date;
     }
     /**

@@ -7,6 +7,7 @@ import jakarta.ws.rs.core.HttpHeaders;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import topicus5.somtoday.dao.HomeworkDAO;
 import topicus5.somtoday.dao.UserDAO;
 import topicus5.somtoday.model.*;
@@ -100,5 +101,24 @@ public class HomeworkRoute {
             e.printStackTrace();
         }
         return Response.ok(json).build();
+    }
+
+    @POST
+    @Path("/add")
+    @Consumes("application/json")
+    @Produces("application/json")
+    public Response addHomework(@Context HttpHeaders headers, Homework homework) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        if (!Objects.equals(authService.getRoleFromToken(token), "teacher")) {
+            return Response.status(Response.Status.FORBIDDEN).entity("You are not allowed to add homework").build();
+        }
+
+        HomeworkDAO.INSTANCE.addHomework(homework);
+        return Response.ok().build();
     }
 }

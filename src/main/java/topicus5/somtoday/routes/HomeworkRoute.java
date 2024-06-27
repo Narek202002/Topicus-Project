@@ -81,6 +81,13 @@ public class HomeworkRoute {
         return Response.ok().build();
     }
 
+    @DELETE
+    @Path("/calendar/{id}")
+    public Response removeFromCalendar(@PathParam("id") int studentHomeworkId, @Context HttpHeaders headers) {
+        HomeworkDAO.INSTANCE.removeFromCalendar(studentHomeworkId);
+        return Response.ok().build();
+    }
+
     @GET
     @Path("/calendar")
     @Produces("application/json")

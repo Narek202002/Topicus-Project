@@ -136,6 +136,7 @@ public enum HomeworkDAO {
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
                         Homework homework = new Homework();
+                        homework.setAddedToCalendar(rs.getBoolean("added_to_calendar"));
                         homework.setStudentHomeworkId(rs.getInt("student_homework_id"));
                         homework.setStatus(rs.getString("status"));
                         homework.setDue_date(rs.getDate("due_date"));
@@ -219,6 +220,18 @@ public enum HomeworkDAO {
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }
+        }
+    }
+
+    public void removeFromCalendar(int studentHomeworkId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "UPDATE somtoday.students_and_homework SET time = null, date = null, added_to_calendar = false WHERE student_homework_id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, studentHomeworkId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 

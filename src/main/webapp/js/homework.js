@@ -139,7 +139,7 @@ btnDetails.forEach(button => {
 
 function addToCalendar(id, studentHomeworkId) {
     calendarModal.style.display = "block";
-    document.getElementById('calendarForm').addEventListener('submit', function(event) {
+    document.getElementById('calendarForm').addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent the default form submission
         let day = document.getElementById('calendarDay').value;
         let time = document.getElementById('calendarTime').value;
@@ -150,7 +150,7 @@ function addToCalendar(id, studentHomeworkId) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                studentHomeworkId : studentHomeworkId,
+                studentHomeworkId: studentHomeworkId,
                 id: id,
                 date: day,
                 time: time + ":00"
@@ -171,6 +171,27 @@ function addToCalendar(id, studentHomeworkId) {
 
     });
 
+}
+
+function removeFromCalendar(studentHomeworkId) {
+    fetch(`http://localhost:8080/somtoday/api/homework/calendar/${studentHomeworkId}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            alert('Homework removed from Calendar!');
+            location.reload();
+            return response.json();
+        } else {
+            alert('Something went wrong. Please try again.')
+        }
+    }).catch(
+        error => {
+            console.error('Error:', error);
+        }
+    )
 }
 
 // Close modals by clicking outside
@@ -202,12 +223,19 @@ function createHomeworkRow(homework) {
             ${displayCheckbox(homework.status, homework.studentHomeworkId)}
             </td>
         <td>
-            <button onclick="addToCalendar(${homework.id}, ${homework.studentHomeworkId})" >Add to Calendar</button>
+            ${CalendarButton(homework.id, homework.addedToCalendar, homework.studentHomeworkId)}
+            
             ${cutButton(homework.is_cuttable, homework.id, homework.time_indication)}
         </td>
     </tr>`;
 }
-
+function CalendarButton(id, addedToCalendar, studentHomeworkId) {
+    if (addedToCalendar) {
+        return `<button onclick="removeFromCalendar(${studentHomeworkId})" class="calendar-button">Remove from Calendar</button>`;
+    } else {
+        return `<button onclick="addToCalendar(${id}, ${studentHomeworkId})" >Add to Calendar</button>`;
+    }
+}
 function displayCheckbox(status, studentHomeworkId) {
     if (status.toLowerCase() === 'done') {
         return ``;
@@ -247,12 +275,12 @@ function showDetails(details) {
 }
 
 document.querySelectorAll('.close').forEach(span => {
-    span.addEventListener('click', function() {
+    span.addEventListener('click', function () {
         this.closest('.modal').style.display = "none";
     });
 });
 
-window.onclick = function(event) {
+window.onclick = function (event) {
     if (event.target.classList.contains('modal')) {
         event.target.style.display = "none";
     }
@@ -261,7 +289,7 @@ window.onclick = function(event) {
 // Cut homework
 function cutHomework(HomeworkId, time_indication) {
     cutModal.style.display = "block";
-    document.getElementById('cutForm').addEventListener('submit', function(event) {
+    document.getElementById('cutForm').addEventListener('submit', function (event) {
         event.preventDefault();
         let partitions = parseInt(document.getElementById('cutSelect').value);
         if (partitions > time_indication) {
@@ -279,16 +307,17 @@ function cutHomework(HomeworkId, time_indication) {
                 partitions: partitions
             })
         }).then(response => {
-                if (response.ok) {
-                    alert('Homework cut successfully!');
-                    location.reload();
-                    return response.json();
-                } else {
-                    alert('Something went wrong. Please try again.')
-                }
-            }).catch(
-                error => {
-                    console.error('Error:', error);
-                }
-            )});
-    }
+            if (response.ok) {
+                alert('Homework cut successfully!');
+                location.reload();
+                return response.json();
+            } else {
+                alert('Something went wrong. Please try again.')
+            }
+        }).catch(
+            error => {
+                console.error('Error:', error);
+            }
+        )
+    });
+}

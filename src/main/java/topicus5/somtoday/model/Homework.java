@@ -16,7 +16,23 @@ public class Homework {
     private Time time;
     private int partitions;
     private int studentHomeworkId;
+    private boolean addedToCalendar;
 
+    /**
+     * Get the addedToCalendar status of the homework.
+     * @return The addedToCalendar status of the homework.
+     */
+    public boolean isAddedToCalendar() {
+        return addedToCalendar;
+    }
+
+    /**
+     * Set the addedToCalendar status of the homework.
+     * @param addedToCalendar The addedToCalendar status of the homework.
+     */
+    public void setAddedToCalendar(boolean addedToCalendar) {
+        this.addedToCalendar = addedToCalendar;
+    }
     /**
      * Get the studentHomeworkId of the homework.
      * @return The studentHomeworkId of the homework.
@@ -24,7 +40,6 @@ public class Homework {
     public int getStudentHomeworkId() {
         return studentHomeworkId;
     }
-
     /**
      * Set the studentHomeworkId of the homework.
      * @param studentHomeworkId The studentHomeworkId of the homework.
@@ -32,7 +47,6 @@ public class Homework {
     public void setStudentHomeworkId(int studentHomeworkId) {
         this.studentHomeworkId = studentHomeworkId;
     }
-
     /**
      * Get the partitions of the homework.
      * @return The partitions of the homework.
@@ -40,7 +54,6 @@ public class Homework {
     public int getPartitions() {
         return partitions;
     }
-
     /**
      * Set the partitions of the homework.
      * @param partitions The partitions of the homework.
@@ -73,10 +86,10 @@ public class Homework {
      * Set the time of the homework.
      * @param time The time of the homework.
      */
+
     public void setTime(Time time) {
         this.time = time;
     }
-
 
     /**
      * Get the cuttable status of the homework.
@@ -85,8 +98,6 @@ public class Homework {
     public boolean Iscuttable() {
         return is_cuttable;
     }
-
-
 
     /**
      * Get the status of the homework.

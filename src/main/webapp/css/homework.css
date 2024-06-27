@@ -112,14 +112,39 @@ th, td {
 }
 
 .modal-content {
+    padding: 20px;
+    text-align: left;
     position: relative;
     background-color: #fefefe;
-    margin: 15% auto; /* 15% from the top and centered */
-    padding: 20px;
+    margin: 5% auto; /* 15% from the top and centered */
     border: 1px solid #888;
     width: 80%; /* Could be more or less, depending on screen size */
-    text-align: left;
 }
+
+
+.form-group {
+    display: flex; /* Utilizes Flexbox for layout */
+    justify-content: flex-end; /* Aligns children (label + input) to the right */
+    align-items: center; /* Centers items vertically */
+    margin-bottom: 10px; /* Space between each form group */
+}
+
+.form-group label,
+.form-group input,
+button {
+    display: block; /* Ensures each element takes up the full line */
+    width: 50%; /* Maximizes the width of each element within the modal-content */
+    margin-bottom: 10px; /* Adds space below each element */
+}
+
+input[type="date"],
+input[type="time"],
+button {
+    padding: 8px; /* Padding for inputs and button */
+    border: 1px solid #ccc; /* Border for inputs */
+    border-radius: 4px; /* Rounded corners for aesthetics */
+}
+
 
 .close {
     color: #aaa;
@@ -136,4 +161,21 @@ th, td {
     cursor: pointer;
 }
 
+.form-row {
+    display: block; /* Default block display stacks elements vertically */
+    text-align: center; /* Center-aligns the content if desired */
+}
 
+#cutSelect, #confirmCut {
+    width: 100px; /* Adjust width as necessary, or set to 100% to fill the container */
+    margin-bottom: 10px; /* Adds spacing below each element */
+    display: block; /* Ensures each element takes a full line */
+}
+
+button {
+    width: 100px;
+}
+
+#addCalendarButton {
+    width: 100px;
+}

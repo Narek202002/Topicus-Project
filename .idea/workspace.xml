@@ -9,10 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="pop up to cut but better">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="pop up add homework but better">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/homework.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -299,7 +299,7 @@
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
       <workItem from="1719482069928" duration="19791000" />
-      <workItem from="1719514461704" duration="2261000" />
+      <workItem from="1719514461704" duration="4195000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -613,7 +613,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719515691417</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="pop up add homework but better">
+      <option name="closed" value="true" />
+      <created>1719516916196</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1719516916196</updated>
+    </task>
+    <option name="localTasksCounter" value="41" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -631,7 +639,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added student calendar" />
     <MESSAGE value="added function to retrieve homework list for a given student" />
     <MESSAGE value="display homework on the page" />
     <MESSAGE value="created an update status function" />
@@ -656,6 +663,7 @@
     <MESSAGE value="minor bugfix" />
     <MESSAGE value="pop up to cut" />
     <MESSAGE value="pop up to cut but better" />
-    <option name="LAST_COMMIT_MESSAGE" value="pop up to cut but better" />
+    <MESSAGE value="pop up add homework but better" />
+    <option name="LAST_COMMIT_MESSAGE" value="pop up add homework but better" />
   </component>
 </project>

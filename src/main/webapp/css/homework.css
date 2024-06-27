@@ -134,3 +134,7 @@ th, td {
     text-decoration: none;
     cursor: pointer;
 }
+
+.cut-label {
+    text-align: left;
+}

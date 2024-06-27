@@ -52,19 +52,19 @@
 
 
 <!-- Calendar Modal -->
-<!--<div id="calendarModal" class="modal">-->
-<!--    <div class="modal-content">-->
-<!--        <span class="close close-calendar">&times;</span>-->
-<!--        <h2>Add to Calendar</h2>-->
-<!--        <form id="calendarForm">-->
-<!--            <label for="calendarDay">Day:</label>-->
-<!--            <input type="date" id="calendarDay" required>-->
-<!--            <label for="calendarTime">Time:</label>-->
-<!--            <input type="time" id="calendarTime" required>-->
-<!--            <button type="submit">Add to Calendar</button>-->
-<!--        </form>-->
-<!--    </div>-->
-<!--</div>-->
+<div id="calendarModal" class="modal">
+    <div class="modal-content">
+        <span class="close close-calendar">&times;</span>
+        <h2>Add to Calendar</h2>
+        <form id="calendarForm">
+            <label for="calendarDay">Day:</label>
+            <input type="date" id="calendarDay" required>
+            <label for="calendarTime">Time:</label>
+            <input type="time" id="calendarTime" required>
+            <button type="submit">Add to Calendar</button>
+        </form>
+    </div>
+</div>
 
 
 <!-- Cut Modal -->
@@ -73,20 +73,21 @@
         <span class="close close-cut">&times;</span>
         <h2>Cut Homework</h2>
         <form id="cutForm">
-            <label for="cutSelect">How many partitions would you like to cut it into?</label>
-            <select id="cutSelect" name="cutSelect">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select>
-            <button type="submit" id="confirmCut">Yes, cut it</button>
+            <label for="cutSelect" class="cut-label">How many partitions would you like to cut it into?</label>
+            <div class="form-row">
+                <select id="cutSelect" name="cutSelect">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <button type="submit" id="confirmCut">Cut</button>
+            </div>
         </form>
-
-
     </div>
 </div>
+
 
 <script src="js/homework.js"></script>
 </body>

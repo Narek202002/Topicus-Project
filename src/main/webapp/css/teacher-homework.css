@@ -139,3 +139,18 @@ button {
 button:hover {
     background-color: #414FB7;
 }
+
+.modal-content label {
+    display: flex;
+    align-items: center; /* Centers the label text and checkbox vertically */
+    margin-bottom: 10px; /* Adjust spacing as needed */
+}
+
+.modal-content input[type="checkbox"] {
+    margin-left: 5px; /* Space between the label text and the checkbox */
+    width: auto; /* Override any width settings that may affect checkboxes */
+}
+
+.modal-content button {
+    align-self: center;
+}

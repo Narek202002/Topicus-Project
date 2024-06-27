@@ -15,6 +15,23 @@ public class Homework {
     private Date date;
     private Time time;
     private int partitions;
+    private int studentHomeworkId;
+
+    /**
+     * Get the studentHomeworkId of the homework.
+     * @return The studentHomeworkId of the homework.
+     */
+    public int getStudentHomeworkId() {
+        return studentHomeworkId;
+    }
+
+    /**
+     * Set the studentHomeworkId of the homework.
+     * @param studentHomeworkId The studentHomeworkId of the homework.
+     */
+    public void setStudentHomeworkId(int studentHomeworkId) {
+        this.studentHomeworkId = studentHomeworkId;
+    }
 
     /**
      * Get the partitions of the homework.

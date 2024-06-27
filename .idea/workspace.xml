@@ -9,11 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="made modal">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="added splitting functionality">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -302,7 +301,7 @@
       <workItem from="1719482069928" duration="19791000" />
       <workItem from="1719513887026" duration="222000" />
       <workItem from="1719521687599" duration="1502000" />
-      <workItem from="1719523199897" duration="1640000" />
+      <workItem from="1719523199897" duration="3705000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -600,7 +599,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719510038363</updated>
     </task>
-    <option name="localTasksCounter" value="38" />
+    <task id="LOCAL-00038" summary="added splitting functionality">
+      <option name="closed" value="true" />
+      <created>1719524862002</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1719524862002</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -618,7 +625,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added student calendar" />
     <MESSAGE value="added function to retrieve homework list for a given student" />
     <MESSAGE value="display homework on the page" />
     <MESSAGE value="created an update status function" />
@@ -643,6 +649,7 @@
     <MESSAGE value="minor bugfix" />
     <MESSAGE value="only display cut button if homework is cuttable" />
     <MESSAGE value="made modal" />
-    <option name="LAST_COMMIT_MESSAGE" value="made modal" />
+    <MESSAGE value="added splitting functionality" />
+    <option name="LAST_COMMIT_MESSAGE" value="added splitting functionality" />
   </component>
 </project>

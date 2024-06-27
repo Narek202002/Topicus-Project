@@ -137,7 +137,7 @@ btnDetails.forEach(button => {
 //     });
 // });
 
-function addToCalendar(id) {
+function addToCalendar(id, studentHomeworkId) {
     calendarModal.style.display = "block";
     document.getElementById('calendarForm').addEventListener('submit', function(event) {
         event.preventDefault(); // Prevent the default form submission
@@ -150,6 +150,7 @@ function addToCalendar(id) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
+                studentHomeworkId : studentHomeworkId,
                 id: id,
                 date: day,
                 time: time + ":00"
@@ -200,7 +201,7 @@ function createHomeworkRow(homework) {
         <td><span class="status ${homework.status}">${homework.status}</span>
             <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
         <td>
-            <button onclick="addToCalendar(${homework.id})" >Add to Calendar</button>
+            <button onclick="addToCalendar(${homework.id}, ${homework.studentHomeworkId})" >Add to Calendar</button>
             ${cutButton(homework.is_cuttable, homework.id, homework.time_indication)}
         </td>
     </tr>`;

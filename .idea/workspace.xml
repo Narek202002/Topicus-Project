@@ -9,8 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="display homework items for teachers">
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" afterDir="false" />
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="minor bugfix">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/calendar.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/calendar.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -295,7 +298,7 @@
       <workItem from="1718923655007" duration="121000" />
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
-      <workItem from="1719482069928" duration="18375000" />
+      <workItem from="1719482069928" duration="19791000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -569,7 +572,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719504330403</updated>
     </task>
-    <option name="localTasksCounter" value="35" />
+    <task id="LOCAL-00035" summary="minor bugfix">
+      <option name="closed" value="true" />
+      <created>1719504529441</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1719504529441</updated>
+    </task>
+    <option name="localTasksCounter" value="36" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -587,7 +598,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added tokens to sessionstorage" />
     <MESSAGE value="added token authentication" />
     <MESSAGE value="fixed login" />
     <MESSAGE value="added student calendar" />
@@ -612,6 +622,7 @@
     <MESSAGE value="added method to add Homework in HomeworkRoute" />
     <MESSAGE value="teacher can now add homework for a class" />
     <MESSAGE value="display homework items for teachers" />
-    <option name="LAST_COMMIT_MESSAGE" value="display homework items for teachers" />
+    <MESSAGE value="minor bugfix" />
+    <option name="LAST_COMMIT_MESSAGE" value="minor bugfix" />
   </component>
 </project>

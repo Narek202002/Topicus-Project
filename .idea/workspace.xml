@@ -2,18 +2,20 @@
 <project version="4">
   <component name="ArtifactsWorkspaceSettings">
     <artifacts-to-build>
-      <artifact name="topicus5:war" />
+      <artifact name="somtoday:war" />
     </artifacts-to-build>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="created an update status function">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="teacher can now add and remove students">
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Lesson.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/classes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/classes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +32,7 @@
     </option>
   </component>
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="origin/feature/homework-split" />
+    <option name="BRANCH" value="origin/feature/admin" />
   </component>
   <component name="Git.Settings">
     <excluded-from-favorite>
@@ -48,7 +50,7 @@
     </excluded-from-favorite>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="feature/teacher-classes" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -101,7 +103,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;Tomcat Server.Tomcat 10.1.23.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/homework__list&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/teacher-classes&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -109,7 +111,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15820312&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.19863945&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
@@ -127,6 +129,8 @@
       <recent name="$PROJECT_DIR$/src/main/webapp" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/webapp/js" />
+      <recent name="$PROJECT_DIR$/src/main/webapp/css" />
       <recent name="$PROJECT_DIR$/src/main/webapp" />
       <recent name="$PROJECT_DIR$/src/main/java/topicus5/somtoday" />
       <recent name="$PROJECT_DIR$/src/main/webapp/sidebars" />
@@ -149,9 +153,10 @@
       <method v="2" />
     </configuration>
     <configuration name="Tomcat 10.1.23" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.23" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="OPEN_IN_BROWSER" value="false" />
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
-        <artifact name="topicus5:war">
+        <artifact name="somtoday:war">
           <settings>
             <option name="CONTEXT_PATH" value="/somtoday" />
           </settings>
@@ -232,6 +237,7 @@
         <option name="Make" enabled="true" />
         <option name="BuildArtifacts" enabled="true">
           <artifact name="topicus5:war" />
+          <artifact name="somtoday:war" />
         </option>
       </method>
     </configuration>
@@ -256,9 +262,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-53826d6a" />
-        <option value="jdk-17.0.10-temurin-17.0.10-4caba194b151-a600c99e" />
-        <option value="jdk-20.0.2-corretto-20.0.2.1-3183f394aec4-ac9ee7ae" />
+        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.18034.62" />
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.18034.62" />
       </set>
     </attachedChunks>
   </component>
@@ -284,6 +289,8 @@
       <workItem from="1718874805925" duration="7443000" />
       <workItem from="1718907331695" duration="1273000" />
       <workItem from="1718923655007" duration="121000" />
+      <workItem from="1719249137329" duration="18657000" />
+      <workItem from="1719316092408" duration="11691000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -429,7 +436,71 @@
       <option name="project" value="LOCAL" />
       <updated>1718974639476</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="added admin page">
+      <option name="closed" value="true" />
+      <created>1719243025660</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1719243025660</updated>
+    </task>
+    <task id="LOCAL-00020" summary="add api method to retrieve classes for a given teacher">
+      <option name="closed" value="true" />
+      <created>1719254053155</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1719254053155</updated>
+    </task>
+    <task id="LOCAL-00021" summary="add javadoc">
+      <option name="closed" value="true" />
+      <created>1719254219184</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1719254219184</updated>
+    </task>
+    <task id="LOCAL-00022" summary="add logout">
+      <option name="closed" value="true" />
+      <created>1719254375591</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1719254375591</updated>
+    </task>
+    <task id="LOCAL-00023" summary="classes page now displays all classes of the logged in teacher">
+      <option name="closed" value="true" />
+      <created>1719268336424</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1719268336424</updated>
+    </task>
+    <task id="LOCAL-00024" summary="each class now displays its students">
+      <option name="closed" value="true" />
+      <created>1719269639843</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1719269639843</updated>
+    </task>
+    <task id="LOCAL-00025" summary="add functionality to remove classes">
+      <option name="closed" value="true" />
+      <created>1719317920299</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1719317920299</updated>
+    </task>
+    <task id="LOCAL-00026" summary="teacher can now add and remove students">
+      <option name="closed" value="true" />
+      <created>1719346306000</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1719346306000</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -458,12 +529,20 @@
     <MESSAGE value="added tokens to sessionstorage" />
     <MESSAGE value="added token authentication" />
     <MESSAGE value="fixed login" />
-    <MESSAGE value="calendar CSS but better" />
     <MESSAGE value="added student calendar" />
     <MESSAGE value="added function to retrieve homework list for a given student" />
     <MESSAGE value="display homework on the page" />
     <MESSAGE value="created an update status function" />
-    <option name="LAST_COMMIT_MESSAGE" value="created an update status function" />
+    <MESSAGE value="calendar CSS but better" />
+    <MESSAGE value="added admin page" />
+    <MESSAGE value="add api method to retrieve classes for a given teacher" />
+    <MESSAGE value="add javadoc" />
+    <MESSAGE value="add logout" />
+    <MESSAGE value="classes page now displays all classes of the logged in teacher" />
+    <MESSAGE value="each class now displays its students" />
+    <MESSAGE value="add functionality to remove classes" />
+    <MESSAGE value="teacher can now add and remove students" />
+    <option name="LAST_COMMIT_MESSAGE" value="teacher can now add and remove students" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -471,7 +550,6 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/src/main/webapp/js/homework.js</url>
           <line>42</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="1" />
         </line-breakpoint>
       </breakpoints>

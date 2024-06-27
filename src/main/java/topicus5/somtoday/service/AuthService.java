@@ -36,4 +36,14 @@ public class AuthService {
         }
         return null;
     }
+
+    public boolean registerUser(String firstName, String lastName, String email, String password, String role) {
+        try {
+            Hasher hasher = new Hasher();
+            UserDAO.INSTANCE.insertUser(firstName, lastName, email, hasher.hash(password), role);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

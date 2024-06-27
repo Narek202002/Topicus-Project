@@ -1,0 +1,79 @@
+package topicus5.somtoday.routes;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import java.util.List;
+import topicus5.somtoday.dao.ClassDAO;
+import topicus5.somtoday.dao.LessonDAO;
+import topicus5.somtoday.dao.UserDAO;
+import topicus5.somtoday.model.Lesson;
+import topicus5.somtoday.service.AuthService;
+
+@Path("/lessons")
+public class LessonRoute {
+
+        @GET
+        @Path("/{id}")
+        @Produces(MediaType.APPLICATION_JSON)
+        public Response getLesson(@PathParam("id") int id) {
+            List<Lesson> lessons = LessonDAO.INSTANCE.getLessonsForClass(id);
+            if (lessons.isEmpty()) {
+                return Response.status(Response.Status.NOT_FOUND).entity("No lessons found").build();
+            }
+            String json = "";
+            try {
+                json = new ObjectMapper().writeValueAsString(lessons);
+            } catch (JsonProcessingException e) {
+                e.printStackTrace();
+            }
+            return Response.ok(json).build();
+        }
+
+        @POST
+        @Consumes(MediaType.APPLICATION_JSON)
+        @Produces(MediaType.APPLICATION_JSON)
+        public Response addLesson(@Context HttpHeaders headers, Lesson lesson) {
+            AuthService authService = new AuthService();
+            String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+            if (token == null) {
+                return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+            }
+            token = token.substring("Bearer ".length()).trim();
+            String role = authService.getRoleFromToken(token);
+            if (!role.equals("teacher")) {
+                return Response.status(Response.Status.FORBIDDEN)
+                        .entity("You are not the teacher of this class").build();
+            }
+            LessonDAO.INSTANCE.addLesson(lesson);
+            String json = "";
+            try {
+                json = new ObjectMapper().writeValueAsString(lesson);
+            } catch (JsonProcessingException e) {
+                e.printStackTrace();
+            }
+            return Response.ok(json).build();
+        }
+
+        @DELETE
+        @Path("/{id}")
+        public Response deleteLesson(@Context HttpHeaders headers, @PathParam("id") int id) {
+            AuthService authService = new AuthService();
+            String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+            if (token == null) {
+                return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+            }
+            token = token.substring("Bearer ".length()).trim();
+            String role = authService.getRoleFromToken(token);
+            if (!role.equals("teacher")) {
+                return Response.status(Response.Status.FORBIDDEN)
+                        .entity("You are not the teacher of this class").build();
+            }
+            LessonDAO.INSTANCE.deleteLesson(id);
+            return Response.ok().build();
+        }
+}

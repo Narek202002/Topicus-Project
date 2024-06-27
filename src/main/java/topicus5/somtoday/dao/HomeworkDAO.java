@@ -10,7 +10,11 @@ import topicus5.somtoday.util.DatabaseUtil;
 public enum HomeworkDAO {
     INSTANCE;
 
-
+    /**
+     * Find a homework by id.
+     * @param id the id
+     * @return the homework
+     */
     public Homework findHomeworkByID(int id) {
 
         try (Connection connection = DatabaseUtil.getConnection()) {
@@ -21,7 +25,6 @@ public enum HomeworkDAO {
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
                         Homework homework = new Homework();
-                        homework.setStatus(rs.getString("status"));
                         homework.setDue_date(rs.getDate("due_date"));
                         homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));
@@ -41,7 +44,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Add a homework to the database
+     * Add a homework to the database.
      *
      * @param homework the homework object
      */
@@ -52,7 +55,7 @@ public enum HomeworkDAO {
             boolean is_cuttable = homework.getIs_cuttable();
 
             String query =
-                    "INSERT INTO somtoday.homework (lesson, description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
+                    "INSERT INTO somtoday.homework ( description, time_indication, is_cuttable) VALUES (1, ?, ?, ?)";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, description);
                 statement.setInt(2, time_indication);
@@ -66,7 +69,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Alter the time indication of a homework
+     * Alter the time indication of a homework.
      *
      * @param id              the id of the homework
      * @param time_indication the new time indication
@@ -87,7 +90,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Get all homework for a student
+     * Get all homework for a student.
      *
      * @param student_id the id of the student
      * @return a list of homework
@@ -110,9 +113,7 @@ public enum HomeworkDAO {
                         homework.setTime_indication(
                                 Integer.parseInt(rs.getString("time_indication")));
                         homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
-                        homework.setLesson(rs.getInt("lesson"));
-                        ;
-                        homework.setSubject(getLessonNameForHomework(homework));
+                        homework.setClass_name(getClassNameForHomework(homework));
                         homeworkList.add(homework);
                     }
                 }
@@ -124,20 +125,20 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Get the lesson name for a homework
+     * Get the lesson name for a homework.
      *
      * @param homework the homework object
      * @return the name of the lesson
      */
-    public String getLessonNameForHomework(Homework homework) {
+    public String getClassNameForHomework(Homework homework) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query =
-                    "SELECT l.subject FROM somtoday.lesson l, somtoday.homework h WHERE h.lesson = l.id AND h.id = ?";
+                    "SELECT c.name FROM somtoday.class c, somtoday.homework h WHERE h.class_id = c.class_id AND h.id = ?";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setInt(1, homework.getId());
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
-                        return rs.getString("subject");
+                        return rs.getString("name");
                     }
                 }
             }
@@ -148,7 +149,7 @@ public enum HomeworkDAO {
     }
 
     /**
-     * Update the status of a homework
+     * Update the status of a homework.
      * @param homework_id the id of the homework
      * @param student_id the id of the student
      * @param status the new status

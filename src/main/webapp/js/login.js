@@ -15,6 +15,9 @@ window.onload = function () {
             if (data.role === 'teacher') {
                 window.location.href = 'http://localhost:8080/somtoday/classes.html';
             }
+            if (data.role === 'admin') {
+                window.location.href = 'http://localhost:8080/somtoday/admin.html';
+            }
         })
     }
 }
@@ -40,7 +43,10 @@ document.getElementById("LoginForm").addEventListener("submit", function (event)
         if (role === 'student') {
             window.location.href = 'http://localhost:8080/somtoday/homework.html';
         } else if (role === 'teacher') {
-            window.location.href = 'http://localhost:8080/somtoday/teacher';
+            window.location.href = 'http://localhost:8080/somtoday/classes.html';
+        }
+        else if (role === 'admin') {
+            window.location.href = 'http://localhost:8080/somtoday/admin.html';
         }
     }).catch(error => {
         console.error('Error:', error);

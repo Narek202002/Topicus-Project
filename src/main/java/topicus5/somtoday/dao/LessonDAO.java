@@ -1,0 +1,83 @@
+package topicus5.somtoday.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import topicus5.somtoday.model.Lesson;
+import topicus5.somtoday.util.DatabaseUtil;
+import java.sql.Date;
+import java.sql.Time;
+public enum LessonDAO {
+    INSTANCE;
+    /**
+     * Get all lessons for a class.
+     *
+     * @param class_id the class id
+     * @return a list of lessons
+     */
+    public List<Lesson> getLessonsForClass(int class_id) {
+        List<Lesson> lessons = new ArrayList<>();
+        try(Connection connection = DatabaseUtil.getConnection()) {
+            String query = "SELECT * FROM somtoday.lesson WHERE class_id = ?;";
+            try(PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, class_id);
+                try(ResultSet rs = statement.executeQuery()) {
+                    while(rs.next()) {
+                        Lesson l = new Lesson();
+                        l.setId(rs.getInt("id"));
+                        l.setClass_id(rs.getInt("class_id"));
+                        l.setDate(rs.getDate("date"));
+                        l.setStart_time(rs.getTime("start_time"));
+                        l.setDuration(rs.getInt("duration"));
+                        lessons.add(l);
+                    }
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        } catch(SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return lessons;
+    }
+
+    /**
+     * Add a lesson to the database.
+     *
+     * @param lesson the lesson object
+     */
+    public void addLesson(Lesson lesson) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            int class_id = lesson.getClass_id();
+            Date date = lesson.getDate();
+            Time start_time = lesson.getStart_time();
+            int duration = lesson.getDuration();
+            String query =
+                    "INSERT INTO somtoday.lesson (class_id, date, start_time, duration) VALUES (?, ?, ?, ?);";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, class_id);
+                statement.setDate(2, date);
+                statement.setTime(3, start_time);
+                statement.setInt(4, duration);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void deleteLesson(int lessonId) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.lesson WHERE id = ?;";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, lessonId);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}

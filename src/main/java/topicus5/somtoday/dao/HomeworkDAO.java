@@ -36,7 +36,7 @@ public enum HomeworkDAO {
                         homework.setDescription(rs.getString("description"));
                         homework.setTime_indication(
                                 Integer.parseInt(rs.getString("time_indication")));
-                        homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
+                        homework.setIs_cuttable(rs.getBoolean("is_cuttable"));
                         return homework;
 
                     }
@@ -141,7 +141,7 @@ public enum HomeworkDAO {
                         homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));
                         homework.setTime_indication(Integer.parseInt(rs.getString("duration")));
-                        homework.setIs_cuttable(Boolean.parseBoolean(rs.getString("is_cuttable")));
+                        homework.setIs_cuttable(rs.getBoolean("is_cuttable"));
                         homework.setClass_name(getClassNameForHomework(homework));
                         homeworkList.add(homework);
                     }

@@ -201,9 +201,20 @@ function createHomeworkRow(homework) {
             <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
         <td>
             <button onclick="addToCalendar(${homework.id})" >Add to Calendar</button>
-            <button class="cut-button">Cut</button>
+            ${cutButton(homework.is_cuttable, homework.id)}
         </td>
     </tr>`;
+}
+
+
+
+function cutButton(isCuttable, id) {
+    console.log(isCuttable)
+    if (isCuttable) {
+        return `<button onclick="cutHomework(${id})" class="cut-button">Cut</button>`;
+    } else {
+        return ``;
+    }
 }
 
 function completeHomework(id) {
@@ -259,3 +270,5 @@ window.onclick = function(event) {
         event.target.style.display = "none";
     }
 }
+
+// Cut homework

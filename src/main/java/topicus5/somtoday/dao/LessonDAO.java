@@ -118,7 +118,7 @@ public enum LessonDAO {
             String query = "SELECT l.*, c.name AS class_name " + "FROM somtoday.lesson l " +
                     "JOIN somtoday.class c ON l.class_id = c.class_id " +
                     "WHERE c.teacher_id = ?;";
-            try(PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setInt(1, teacherId);
                 try(ResultSet rs = statement.executeQuery()) {
                     while(rs.next()) {

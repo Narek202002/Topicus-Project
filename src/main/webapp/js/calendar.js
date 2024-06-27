@@ -170,3 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     renderWeek(currentWeekStart);
 });
+document.getElementById('logout').addEventListener('click', function() {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+})

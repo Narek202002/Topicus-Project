@@ -51,3 +51,7 @@ document.getElementById("addHomeworkForm").onsubmit = function(event) {
     // Close the modal
     modal.style.display = "none";
 };
+document.getElementById('logout').addEventListener('click', function() {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+});

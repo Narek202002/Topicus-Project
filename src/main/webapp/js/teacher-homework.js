@@ -1,4 +1,5 @@
 // Get the modal
+let homeworkItems = {};
 var modal = document.getElementById("addHomeworkModal");
 
 // Get the button that opens the modal
@@ -8,6 +9,49 @@ var btn = document.getElementById("addHomeworkBtn");
 var span = document.getElementsByClassName("close")[0];
 const classId = new URLSearchParams(window.location.search).get('classId');
 
+// Verify the user is a teacher
+window.onload = function () {
+    let token = sessionStorage.getItem('token');
+    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+        method : 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + token
+        }
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            console.log('Unauthorized user, redirecting to login page');
+            window.location.href = 'http://localhost:8080/somtoday/login.html';
+        }
+    }).then(data => {
+        if (data.role !== 'teacher') {
+            console.log('Unauthorized user, redirecting to login page');
+            window.location.href = 'http://localhost:8080/somtoday/login.html';
+        }
+    }).catch(error => {
+        console.error('Error:', error);
+        alert('Error: ' + error.message);
+        window.location.href = 'http://localhost:8080/somtoday/login.html'
+    });
+}
+
+// Fetch homework items from the server
+fetch('http://localhost:8080/somtoday/api/homework/' + classId, {
+    method: 'GET',
+    headers: {
+        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    }
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            console.log('Error fetching homework items');
+        }
+    }).then(data => {
+        homeworkItems = data;
+        createHomeworkTable();
+    })
 // When the user clicks the button, open the modal
 btn.onclick = function() {
     modal.style.display = "block";
@@ -25,39 +69,27 @@ window.onclick = function(event) {
     }
 }
 
-// document.getElementById("addHomeworkForm").onsubmit = function(event) {
-//     event.preventDefault(); // Prevent the form from submitting normally
-//
-//     // Get form values
-//     let dueDate = document.getElementById("dueDate").value;
-//     let duration = document.getElementById("duration").value;
-//     let description = document.getElementById("description").value;
-//
-//     // Append the new homework to the table
-//     let table = document.getElementById("homeworkBody");
-//     let row = table.insertRow(-1);
-//     let cell1 = row.insertCell(0);
-//     let cell2 = row.insertCell(1);
-//     let cell3 = row.insertCell(2);
-//     let cell4 = row.insertCell(3);
-//
-//     cell1.textContent = dueDate;
-//     cell2.textContent = duration;
-//     cell3.textContent = description;
-//     cell4.innerHTML = '<input type="checkbox" name="cuttable">'; // Add this line
-//
-//     // Clear the form for next input
-//     document.getElementById("addHomeworkForm").reset();
-//
-//     // Close the modal
-//     modal.style.display = "none";
-// };
+function createHomeworkTable() {
+    const table = document.getElementById('homeworkBody');
+    table.innerHTML = homeworkItems.map(homework => createHomeworkRow(homework)).join('\n') || 'No homework found';
+}
+
+function createHomeworkRow(homework) {
+    return `
+    <tr id=${homework.id}>
+        <td>${new Date(homework.due_date).toLocaleDateString()}</td>
+        <td>${homework.time_indication}h</td>
+        <td>${homework.description}</td>
+    </tr>
+    `;
+}
 // Add event listener for the new add Homework form submission
 document.getElementById('addHomeworkForm').addEventListener('submit', function(event) {
     event.preventDefault();
     let dueDate = document.getElementById('dueDate').value;
     let duration = document.getElementById('duration').value;
     let description = document.getElementById('description').value;
+    let is_cuttable = document.getElementById('cuttable').checked;
     console.log(dueDate, duration, description);
     //Call to API to add the homework to the database
     fetch('http://localhost:8080/somtoday/api/homework/add', {
@@ -70,7 +102,8 @@ document.getElementById('addHomeworkForm').addEventListener('submit', function(e
             class_id : classId,
             due_date: new Date(dueDate),
             time_indication: duration,
-            description: description
+            description: description,
+            is_cuttable: is_cuttable
         })
     })
     .then(response => {

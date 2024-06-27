@@ -257,7 +257,37 @@ public enum HomeworkDAO {
         }
         return homeworkList;
     }
+    public List<Homework> getHomeworkForClass(int classId) {
+        List<Homework> homeworkList = new ArrayList<>();
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query =
+                    "SELECT * FROM somtoday.homework WHERE class_id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, classId);
+                try (ResultSet rs = statement.executeQuery()) {
+                    while (rs.next()) {
+                        Homework homework = new Homework();
+                        homework.setId(rs.getInt("id"));
+                        homework.setDescription(rs.getString("description"));
+                        homework.setTime_indication(rs.getInt("time_indication"));
+                        homework.setIs_cuttable(rs.getBoolean("is_cuttable"));
+                        homework.setDue_date(rs.getDate("due_date"));
+                        homework.setClass_id(rs.getInt("class_id"));
+                        homeworkList.add(homework);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return homeworkList;
+    }
 
+    /**
+     * Generate a random homework id.
+     *
+     * @return the homework id
+     */
     private int generateHomeworkId() {
         UUID uuid = UUID.randomUUID();
         return abs((int) uuid.getLeastSignificantBits());

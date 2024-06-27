@@ -121,4 +121,21 @@ public class HomeworkRoute {
         HomeworkDAO.INSTANCE.addHomework(homework);
         return Response.ok().build();
     }
+
+    @GET
+    @Path("/{classId}")
+    @Produces("application/json")
+    public Response getHomeworkForClass(@PathParam("classId") int classId) {
+        List<Homework> homeworkList = HomeworkDAO.INSTANCE.getHomeworkForClass(classId);
+        String json = "";
+        try {
+            json = new ObjectMapper().writeValueAsString(homeworkList);
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+        if (homeworkList.isEmpty()) {
+            return Response.status(Response.Status.NOT_FOUND).entity("No homework found for this class").build();
+        }
+        return Response.ok(json).build();
+    }
 }

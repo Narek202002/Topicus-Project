@@ -146,3 +146,18 @@ button:hover {
     align-items: center; /* Vertical alignment if using flex */
     margin-bottom: 10px; /* Spacing below each label */
 }
+
+#addHomeworkForm label {
+     display: block; /* Ensures each label is on a new line */
+     margin-bottom: 10px; /* Space between form items */
+ }
+
+#addHomeworkForm label.checkbox-inline {
+    display: flex; /* Aligns the label text and checkbox inline */
+    align-items: center; /* Vertically centers the text and checkbox */
+    margin-bottom: 20px; /* Provides more space below checkbox row */
+}
+
+#addHomeworkForm label.checkbox-inline input[type="checkbox"] {
+    margin-left: 10px; /* Space between label text and checkbox */
+}

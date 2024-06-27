@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }).then(data => {
                 calendarHomework = data;
                 calendarHomework.forEach(homework => {
-                    addEvent(new Date(homework.date), homework.time.split(":")[0], homework.duration, homework.className, homework.description, "#68de7c");
+                    addEvent(new Date(homework.date), parseInt(homework.time.split(":")[0])+1, homework.time_indication, homework.className, homework.description, "#68de7c");
                 });
             renderWeek(currentWeekStart);
             }).catch(error => {

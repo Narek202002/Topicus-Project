@@ -9,14 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="add lessons to student calendar">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="fixed calendar">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/calendar.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/calendar.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/js/student-calendar.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/student-calendar.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -526,7 +521,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719442041383</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="fixed calendar">
+      <option name="closed" value="true" />
+      <created>1719451438432</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1719451438432</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -544,7 +547,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="created applicationpath" />
     <MESSAGE value="Added database utility class" />
     <MESSAGE value="Added userDAO, usermodel, auth, authservice, and adjusted the hasher" />
     <MESSAGE value="sstuff" />
@@ -569,7 +571,8 @@
     <MESSAGE value="add homework button to classes" />
     <MESSAGE value="add lessons to student calendar" />
     <MESSAGE value="fixed narek's idiotic button" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed narek's idiotic button" />
+    <MESSAGE value="fixed calendar" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed calendar" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

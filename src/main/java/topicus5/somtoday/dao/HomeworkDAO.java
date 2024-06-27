@@ -208,7 +208,7 @@ public enum HomeworkDAO {
         List<Homework> homeworkList = new ArrayList<>();
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query =
-                    "SELECT sh.*, h.description " + "FROM somtoday.students_and_homework sh " +
+                    "SELECT sh.*, h.description, h.time_indication " + "FROM somtoday.students_and_homework sh " +
                             "JOIN somtoday.homework h ON sh.homework_id = h.id " +
                             "WHERE sh.student_id = ? AND sh.added_to_calendar = true;";
             try (PreparedStatement statement = connection.prepareStatement(query)) {
@@ -219,6 +219,7 @@ public enum HomeworkDAO {
                         homework.setId(rs.getInt("homework_id"));
                         homework.setDate(rs.getDate("date"));
                         homework.setTime(rs.getTime("time"));
+                        homework.setTime_indication(rs.getInt("time_indication"));
                         homework.setClass_name(getClassNameForHomework(homework));
                         homework.setDescription(rs.getString("description"));
                         homeworkList.add(homework);

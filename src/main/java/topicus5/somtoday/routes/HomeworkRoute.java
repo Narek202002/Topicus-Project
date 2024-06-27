@@ -4,7 +4,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.HttpHeaders;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 import topicus5.somtoday.dao.HomeworkDAO;
 import topicus5.somtoday.dao.UserDAO;
 import topicus5.somtoday.model.*;
@@ -17,20 +19,20 @@ import topicus5.somtoday.service.SplitterService;
 @Path("/homework")
 public class HomeworkRoute {
 
-//    private SplitterService splitterService;
-//
-//    @PUT
-//    @Path("/{id}/split")
-//    public Response splitHomework(int id, int parts){
-//        for(Homework homework: SplitterService.splitHomework(id, parts)){
-//            HomeworkDAO.INSTANCE.addHomework(homework);
-//        }
-//
-//        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
-//
-//
-//        return Response.ok().build();
-//    }
+    //    private SplitterService splitterService;
+    //
+    //    @PUT
+    //    @Path("/{id}/split")
+    //    public Response splitHomework(int id, int parts){
+    //        for(Homework homework: SplitterService.splitHomework(id, parts)){
+    //            HomeworkDAO.INSTANCE.addHomework(homework);
+    //        }
+    //
+    //        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
+    //
+    //
+    //        return Response.ok().build();
+    //    }
 
     @GET
     @Produces("application/json")
@@ -42,7 +44,7 @@ public class HomeworkRoute {
         }
         token = token.substring("Bearer ".length()).trim();
         int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
-        ArrayList<Homework> homeworkList= HomeworkDAO.INSTANCE.getHomeworkForStudent(studentId);
+        ArrayList<Homework> homeworkList = HomeworkDAO.INSTANCE.getHomeworkForStudent(studentId);
 
         String json = "";
         try {
@@ -57,10 +59,46 @@ public class HomeworkRoute {
     @Path("/{id}")
     public Response completeHomework(@PathParam("id") int id, @Context HttpHeaders headers) {
         AuthService authService = new AuthService();
-        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION).substring("Bearer ".length()).trim();
+        String token =
+                headers.getHeaderString(HttpHeaders.AUTHORIZATION).substring("Bearer ".length())
+                        .trim();
         int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
         Homework homework = HomeworkDAO.INSTANCE.findHomeworkByID(id);
         HomeworkDAO.INSTANCE.updateHomeworkStatus(id, studentId, "done");
         return Response.ok().build();
+    }
+
+    @PUT
+    @Path("/calendar")
+    public Response addToCalendar(@Context HttpHeaders headers, Homework homework)
+            throws SQLException {
+        AuthService authService = new AuthService();
+        String token =
+                headers.getHeaderString(HttpHeaders.AUTHORIZATION).substring("Bearer ".length())
+                        .trim();
+        int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
+        HomeworkDAO.INSTANCE.addToCalendar(homework, studentId);
+        return Response.ok().build();
+    }
+
+    @GET
+    @Path("/calendar")
+    @Produces("application/json")
+    public Response getHomeworkAddedToCalendar(@Context HttpHeaders headers) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        int studentId = UserDAO.INSTANCE.getId(authService.getEmailFromToken(token));
+        List<Homework> homeworkList = HomeworkDAO.INSTANCE.getHomeworkAddedToCalendar(studentId);
+        String json = "";
+        try {
+            json = new ObjectMapper().writeValueAsString(homeworkList);
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+        return Response.ok(json).build();
     }
 }

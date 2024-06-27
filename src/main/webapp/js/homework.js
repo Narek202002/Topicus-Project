@@ -142,10 +142,31 @@ function addToCalendar(id) {
         event.preventDefault(); // Prevent the default form submission
         let day = document.getElementById('calendarDay').value;
         let time = document.getElementById('calendarTime').value;
-        console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
+        fetch(`http://localhost:8080/somtoday/api/homework/calendar`, {
+            method: 'PUT',
+            headers: {
+                Authorization: 'Bearer ' + sessionStorage.getItem('token'),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                homeworkId: id,
+                date: day,
+                time: time + ":00"
+            })
+        }).then(response => {
+            if (response.ok) {
+                document.getElementById('calendarModal').style.display = "none";
+                alert('Homework added to Calendar!');
+                return response.json();
+            } else {
+                alert('Something went wrong. Please try again.')
+            }
+
+        })
+        console.log('Day:', day, 'Time:', time);// For debugging: log to console or send to server
         // Close the modal after submission
         document.getElementById('calendarModal').style.display = "none";
-        alert('Event added to Calendar!');
+
     });
 
 }
@@ -178,7 +199,7 @@ function createHomeworkRow(homework) {
         <td><span class="status ${homework.status}">${homework.status}</span>
             <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
         <td>
-            <button class="button-img"><img src="elements.svg" alt="add to calendar" class="calendar-icon"></button>
+            <button onclick="addToCalendar(${homework.id})" >Add to Calendar</button>
             <button class="cut-button">Cut</button>
         </td>
     </tr>`;
@@ -215,16 +236,16 @@ function showDetails(details) {
 //     alert('Event added to Calendar!');
 // });
 
-document.addEventListener('click', function(event) {
-    if (event.target.classList.contains('button-details')) {
-        let details = event.target.getAttribute('data-details');
-        showDetails(details);
-    } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
-        document.getElementById('calendarModal').style.display = 'block';
-    } else if (event.target.classList.contains('cut-button')) {
-        document.getElementById('cutModal').style.display = 'block';
-    }
-});
+// document.addEventListener('click', function(event) {
+//     if (event.target.classList.contains('button-details')) {
+//         let details = event.target.getAttribute('data-details');
+//         showDetails(details);
+//     } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
+//         document.getElementById('calendarModal').style.display = 'block';
+//     } else if (event.target.classList.contains('cut-button')) {
+//         document.getElementById('cutModal').style.display = 'block';
+//     }
+// });
 
 document.querySelectorAll('.close').forEach(span => {
     span.addEventListener('click', function() {

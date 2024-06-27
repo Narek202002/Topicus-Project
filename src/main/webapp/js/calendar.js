@@ -14,7 +14,7 @@ window.onload = function () {
             window.location.href = 'http://localhost:8080/somtoday/login.html';
         }
     }).then(data => {
-        if (data.role !== 'admin') {
+        if (data.role !== 'teacher') {
             console.log('Unauthorized user, redirecting to login page');
             window.location.href = 'http://localhost:8080/somtoday/login.html';
         }

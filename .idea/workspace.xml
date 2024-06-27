@@ -9,13 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="fix logout button on calendar">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="added method to add Homework in HomeworkRoute">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/student-calendar.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/student-calendar.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -300,7 +296,7 @@
       <workItem from="1718923655007" duration="121000" />
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
-      <workItem from="1719482069928" duration="13966000" />
+      <workItem from="1719482069928" duration="15610000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -550,7 +546,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719488864549</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="added method to add Homework in HomeworkRoute">
+      <option name="closed" value="true" />
+      <created>1719499039300</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1719499039300</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -568,7 +572,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="sstuff" />
     <MESSAGE value="added endpoint test to auth route" />
     <MESSAGE value="FIXED THE API FINALLY" />
     <MESSAGE value="added tokens to sessionstorage" />
@@ -593,6 +596,7 @@
     <MESSAGE value="fixed calendar" />
     <MESSAGE value="fixed calendar again" />
     <MESSAGE value="fix logout button on calendar" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix logout button on calendar" />
+    <MESSAGE value="added method to add Homework in HomeworkRoute" />
+    <option name="LAST_COMMIT_MESSAGE" value="added method to add Homework in HomeworkRoute" />
   </component>
 </project>

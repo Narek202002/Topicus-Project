@@ -330,6 +330,23 @@ public enum HomeworkDAO {
         }
     }
 
+    public void deleteHomework(int id) {
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "DELETE FROM somtoday.students_and_homework WHERE homework_id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, id);
+                statement.executeUpdate();
+            }
+            String query2 = "DELETE FROM somtoday.homework WHERE id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query2)) {
+                statement.setInt(1, id);
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * Generate a random homework id.
      *

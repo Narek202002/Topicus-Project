@@ -160,4 +160,20 @@ public class HomeworkRoute {
         HomeworkDAO.INSTANCE.splitHomework(homework, UserDAO.INSTANCE.getId(authService.getEmailFromToken(token)));
         return Response.ok().build();
     }
+
+    @DELETE
+    @Path("/{id}")
+    public Response deleteHomework(@PathParam("id") int id, @Context HttpHeaders headers) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        if (!Objects.equals(authService.getRoleFromToken(token), "teacher")) {
+            return Response.status(Response.Status.FORBIDDEN).entity("You are not allowed to delete homework").build();
+        }
+        HomeworkDAO.INSTANCE.deleteHomework(id);
+        return Response.ok().build();
+    }
 }

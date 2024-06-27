@@ -80,8 +80,27 @@ function createHomeworkRow(homework) {
         <td>${new Date(homework.due_date).toLocaleDateString()}</td>
         <td>${homework.time_indication}h</td>
         <td>${homework.description}</td>
+        <td><button class="delete" onclick="deleteHomework(${homework.id})">Delete</button></td>
     </tr>
     `;
+}
+
+function deleteHomework(id) {
+    fetch(`http://localhost:8080/somtoday/api/homework/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            alert('Homework deleted successfully');
+            location.reload();
+        } else {
+            alert('Homework could not be deleted');
+        }
+    }).catch(error => {
+        console.error('Error:', error);
+    });
 }
 // Add event listener for the new add Homework form submission
 document.getElementById('addHomeworkForm').addEventListener('submit', function(event) {

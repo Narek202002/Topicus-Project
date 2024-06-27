@@ -9,12 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="the status of split items can now be set to done">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="student can now remove items from the calendar">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/homework.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -302,7 +303,7 @@
       <workItem from="1719482069928" duration="19791000" />
       <workItem from="1719513887026" duration="222000" />
       <workItem from="1719521687599" duration="1502000" />
-      <workItem from="1719523199897" duration="5775000" />
+      <workItem from="1719523199897" duration="7480000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -624,7 +625,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719527780797</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="student can now remove items from the calendar">
+      <option name="closed" value="true" />
+      <created>1719529097537</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1719529097537</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -642,7 +651,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="created an update status function" />
     <MESSAGE value="calendar CSS but better" />
     <MESSAGE value="added admin page" />
     <MESSAGE value="add api method to retrieve classes for a given teacher" />
@@ -667,6 +675,7 @@
     <MESSAGE value="added splitting functionality" />
     <MESSAGE value="fix bug where split items could not be added to the calendar" />
     <MESSAGE value="the status of split items can now be set to done" />
-    <option name="LAST_COMMIT_MESSAGE" value="the status of split items can now be set to done" />
+    <MESSAGE value="student can now remove items from the calendar" />
+    <option name="LAST_COMMIT_MESSAGE" value="student can now remove items from the calendar" />
   </component>
 </project>

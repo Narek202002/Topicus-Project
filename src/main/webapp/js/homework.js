@@ -199,7 +199,8 @@ function createHomeworkRow(homework) {
         <td>${new Date(homework.due_date).toLocaleDateString()}</td>
         <td>${homework.time_indication}h</td>
         <td><span class="status ${homework.status}">${homework.status}</span>
-            <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
+            ${displayCheckbox(homework.status, homework.studentHomeworkId)}
+            </td>
         <td>
             <button onclick="addToCalendar(${homework.id}, ${homework.studentHomeworkId})" >Add to Calendar</button>
             ${cutButton(homework.is_cuttable, homework.id, homework.time_indication)}
@@ -207,7 +208,13 @@ function createHomeworkRow(homework) {
     </tr>`;
 }
 
-
+function displayCheckbox(status, studentHomeworkId) {
+    if (status.toLowerCase() === 'done') {
+        return ``;
+    } else {
+        return `<input type="checkbox" onclick="completeHomework(${studentHomeworkId})" class="status-toggle" name="${status}">`
+    }
+}
 
 function cutButton(isCuttable, id, time_indication) {
     console.log(isCuttable)

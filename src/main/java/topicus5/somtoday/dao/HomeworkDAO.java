@@ -181,19 +181,17 @@ public enum HomeworkDAO {
     /**
      * Update the status of a homework.
      *
-     * @param homework_id the id of the homework
-     * @param student_id  the id of the student
-     * @param status      the new status
+     * @param studentHomeworkId the id of the student homework
+     * @param status            the new status
      */
-    public void updateHomeworkStatus(int homework_id, int student_id, String status) {
+    public void updateHomeworkStatus(int studentHomeworkId, String status) {
         try (Connection connection = DatabaseUtil.getConnection()) {
             String query = "UPDATE somtoday.students_and_homework sh SET status = ? WHERE " +
-                    "sh.homework_id = ? AND sh.student_id = ?";
+                    "sh.student_homework_id = ?";
             ;
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, status);
-                statement.setInt(2, homework_id);
-                statement.setInt(3, student_id);
+                statement.setInt(2, studentHomeworkId);
                 statement.executeUpdate();
             }
         } catch (SQLException e) {

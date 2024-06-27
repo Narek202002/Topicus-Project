@@ -10,6 +10,11 @@ import topicus5.somtoday.util.DatabaseUtil;
 public enum UserDAO {
     INSTANCE;
 
+    Connection connection;
+
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
     /**
      * Find a user by email.
      * @param email the email
@@ -17,11 +22,11 @@ public enum UserDAO {
      * @return the user
      */
     public User findUserByEmail(String email, String role) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person p, somtoday." +
                     role + "  WHERE email = ? AND " + role + "." +
                     role + "_id = p.id;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, email);
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
@@ -44,9 +49,9 @@ public enum UserDAO {
      * @return the id
      */
     public int getId(String email) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT id FROM somtoday.person WHERE email = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, email);
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
@@ -69,9 +74,9 @@ public enum UserDAO {
      * @param role the role
      */
     public void insertUser(String firstName, String lastName, String email, String password, String role) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "INSERT INTO somtoday.person (first_name, last_name, email, password) VALUES (?, ?, ?, ?);";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, firstName);
                 statement.setString(2, lastName);
                 statement.setString(3, email);
@@ -80,7 +85,7 @@ public enum UserDAO {
             }
             int id = getId(email);
             query = "INSERT INTO somtoday." + role + " (" + role + "_id) VALUES (?);";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, id);
                 statement.executeUpdate();
             }
@@ -96,9 +101,9 @@ public enum UserDAO {
      * @return the user
      */
     public User getUserFromName(String firstName, String lastName) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.person WHERE first_name = ? AND last_name = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, firstName);
                 statement.setString(2, lastName);
                 try (ResultSet rs = statement.executeQuery()) {
@@ -107,7 +112,8 @@ public enum UserDAO {
                         user.setId(rs.getInt("id"));
                         user.setFirstName(rs.getString("first_name"));
                         user.setLastName(rs.getString("last_name"));
-                        user.setEmail(rs.getString("email"));                        return user;
+                        user.setEmail(rs.getString("email"));
+                        return user;
                     }
                 }
             }

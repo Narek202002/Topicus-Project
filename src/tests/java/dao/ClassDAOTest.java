@@ -1,3 +1,5 @@
+package dao;
+
 import topicus5.somtoday.dao.ClassDAO;
 import topicus5.somtoday.model.*;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,3 +1,5 @@
+package dao;
+
 import static org.mockito.Mockito.*;
 import static org.junit.Assert.*;
 

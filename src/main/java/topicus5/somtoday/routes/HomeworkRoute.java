@@ -138,4 +138,20 @@ public class HomeworkRoute {
         }
         return Response.ok(json).build();
     }
+
+    @POST
+    @Path("/split")
+    @Consumes("application/json")
+    @Produces("application/json")
+    public Response splitHomework(@Context HttpHeaders headers, Homework homework) {
+        AuthService authService = new AuthService();
+        String token = headers.getHeaderString(HttpHeaders.AUTHORIZATION);
+        homework.setTime_indication(HomeworkDAO.INSTANCE.findHomeworkByID(homework.getId()).getTime_indication());
+        if (token == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Token is missing").build();
+        }
+        token = token.substring("Bearer ".length()).trim();
+        HomeworkDAO.INSTANCE.splitHomework(homework, UserDAO.INSTANCE.getId(authService.getEmailFromToken(token)));
+        return Response.ok().build();
+    }
 }

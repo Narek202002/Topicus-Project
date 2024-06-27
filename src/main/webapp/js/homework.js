@@ -201,17 +201,17 @@ function createHomeworkRow(homework) {
             <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
         <td>
             <button onclick="addToCalendar(${homework.id})" >Add to Calendar</button>
-            ${cutButton(homework.is_cuttable, homework.id)}
+            ${cutButton(homework.is_cuttable, homework.id, homework.time_indication)}
         </td>
     </tr>`;
 }
 
 
 
-function cutButton(isCuttable, id) {
+function cutButton(isCuttable, id, time_indication) {
     console.log(isCuttable)
     if (isCuttable) {
-        return `<button onclick="cutHomework(${id})" class="cut-button">Cut</button>`;
+        return `<button onclick="cutHomework(${id}, ${time_indication})" class="cut-button">Cut</button>`;
     } else {
         return ``;
     }
@@ -237,27 +237,6 @@ function showDetails(details) {
     detailsText.innerHTML = details; // Update the text inside the modal
     modal.style.display = 'block'; // Display the modal
 }
-//Calendar form
-// document.getElementById('calendarForm').addEventListener('submit', function(event) {
-//     event.preventDefault(); // Prevent the default form submission
-//     let day = document.getElementById('calendarDay').value;
-//     let time = document.getElementById('calendarTime').value;
-//     console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
-//     // Close the modal after submission
-//     document.getElementById('calendarModal').style.display = "none";
-//     alert('Event added to Calendar!');
-// });
-
-// document.addEventListener('click', function(event) {
-//     if (event.target.classList.contains('button-details')) {
-//         let details = event.target.getAttribute('data-details');
-//         showDetails(details);
-//     } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
-//         document.getElementById('calendarModal').style.display = 'block';
-//     } else if (event.target.classList.contains('cut-button')) {
-//         document.getElementById('cutModal').style.display = 'block';
-//     }
-// });
 
 document.querySelectorAll('.close').forEach(span => {
     span.addEventListener('click', function() {
@@ -272,6 +251,36 @@ window.onclick = function(event) {
 }
 
 // Cut homework
-function cutHomework(HomeworkId){
+function cutHomework(HomeworkId, time_indication) {
     cutModal.style.display = "block";
-}
+    document.getElementById('cutForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        let partitions = parseInt(document.getElementById('cutSelect').value);
+        if (partitions > time_indication) {
+            alert('The number of partitions must be at least 2 and greater than the time indication of the homework. Please try again.');
+            return;
+        }
+        fetch(`http://localhost:8080/somtoday/api/homework/split`, {
+            method: 'POST',
+            headers: {
+                Authorization: 'Bearer ' + sessionStorage.getItem('token'),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id: HomeworkId,
+                partitions: partitions
+            })
+        }).then(response => {
+                if (response.ok) {
+                    alert('Homework cut successfully!');
+                    location.reload();
+                    return response.json();
+                } else {
+                    alert('Something went wrong. Please try again.')
+                }
+            }).catch(
+                error => {
+                    console.error('Error:', error);
+                }
+            )});
+    }

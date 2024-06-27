@@ -14,6 +14,23 @@ public class Homework {
     private String status;
     private Date date;
     private Time time;
+    private int partitions;
+
+    /**
+     * Get the partitions of the homework.
+     * @return The partitions of the homework.
+     */
+    public int getPartitions() {
+        return partitions;
+    }
+
+    /**
+     * Set the partitions of the homework.
+     * @param partitions The partitions of the homework.
+     */
+    public void setPartitions(int partitions) {
+        this.partitions = partitions;
+    }
     /**
      * Get the date of the homework.
      * @return The date of the homework.

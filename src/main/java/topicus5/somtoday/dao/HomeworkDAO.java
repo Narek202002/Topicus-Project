@@ -283,6 +283,41 @@ public enum HomeworkDAO {
         return homeworkList;
     }
 
+    public void splitHomework(Homework homework, int userId) {
+        System.out.println(homework.getTime_indication() + " divided by " + homework.getPartitions());
+        int baseDuration = homework.getTime_indication() / homework.getPartitions();
+        int remainingDuration = homework.getTime_indication() % homework.getPartitions();
+        // Update the original homework
+        try (Connection connection = DatabaseUtil.getConnection()) {
+            String query = "UPDATE somtoday.students_and_homework SET duration = ?, added_to_calendar = false," +
+                    " time = null, date = null WHERE student_id = ? AND homework_id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setInt(1, baseDuration + (remainingDuration-- > 0 ? 1 : 0));
+                statement.setInt(2, userId);
+                statement.setInt(3, homework.getId());
+                statement.executeUpdate();
+            }
+            // Insert the new homework partitions
+            String query2 = "INSERT INTO somtoday.students_and_homework (student_id, homework_id, duration) VALUES (?, ?, ?)";
+            try (PreparedStatement statement = connection.prepareStatement(query2)) {
+                for (int i = 0; i < homework.getPartitions() - 1; i++) {
+                    statement.setInt(1, userId);
+                    statement.setInt(2, homework.getId());
+                    statement.setInt(3, baseDuration + (remainingDuration-- > 0 ? 1 : 0));
+                    statement.executeUpdate();
+                }
+            }
+            String query3 = "UPDATE somtoday.homework SET is_cuttable = false WHERE id = ?";
+            // Set the original homework to not cuttable
+            try (PreparedStatement statement = connection.prepareStatement(query3)) {
+                statement.setInt(1, homework.getId());
+                statement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * Generate a random homework id.
      *

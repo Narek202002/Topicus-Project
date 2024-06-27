@@ -9,12 +9,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="teacher can now add homework for a class">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/teacher-homework.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" afterDir="false" />
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="display homework items for teachers">
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/js/lessons.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -299,7 +295,7 @@
       <workItem from="1718923655007" duration="121000" />
       <workItem from="1719249137329" duration="18657000" />
       <workItem from="1719316092408" duration="11691000" />
-      <workItem from="1719482069928" duration="18114000" />
+      <workItem from="1719482069928" duration="18375000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -565,7 +561,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719500694059</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="display homework items for teachers">
+      <option name="closed" value="true" />
+      <created>1719504330403</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1719504330403</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -583,7 +587,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="FIXED THE API FINALLY" />
     <MESSAGE value="added tokens to sessionstorage" />
     <MESSAGE value="added token authentication" />
     <MESSAGE value="fixed login" />
@@ -608,6 +611,7 @@
     <MESSAGE value="fix logout button on calendar" />
     <MESSAGE value="added method to add Homework in HomeworkRoute" />
     <MESSAGE value="teacher can now add homework for a class" />
-    <option name="LAST_COMMIT_MESSAGE" value="teacher can now add homework for a class" />
+    <MESSAGE value="display homework items for teachers" />
+    <option name="LAST_COMMIT_MESSAGE" value="display homework items for teachers" />
   </component>
 </project>

@@ -24,6 +24,7 @@ window.onload = function () {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
+
 fetch('http://localhost:8080/somtoday/api/homework', {
     method: 'GET',
     headers: {
@@ -258,4 +259,3 @@ window.onclick = function(event) {
         event.target.style.display = "none";
     }
 }
-

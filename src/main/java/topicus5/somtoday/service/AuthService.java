@@ -78,7 +78,7 @@ public class AuthService {
             UserDAO.INSTANCE.insertUser(firstName, lastName, email, hasher.hash(password), role);
             return true;
         } catch (Exception e) {
-            return false;
+            throw new RuntimeException(e);
         }
     }
 }

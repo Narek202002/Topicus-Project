@@ -1,7 +1,7 @@
 package topicus5.somtoday.model;
 
 import java.sql.Time;
-import java.util.Date;
+import java.sql.Date;
 
 public class Homework {
     private String description;
@@ -12,13 +12,60 @@ public class Homework {
     private String class_name;
     private Date due_date;
     private String status;
-    private java.sql.Date date;
+    private Date date;
     private Time time;
+    private int partitions;
+    private int studentHomeworkId;
+    private boolean addedToCalendar;
+
+    /**
+     * Get the addedToCalendar status of the homework.
+     * @return The addedToCalendar status of the homework.
+     */
+    public boolean isAddedToCalendar() {
+        return addedToCalendar;
+    }
+
+    /**
+     * Set the addedToCalendar status of the homework.
+     * @param addedToCalendar The addedToCalendar status of the homework.
+     */
+    public void setAddedToCalendar(boolean addedToCalendar) {
+        this.addedToCalendar = addedToCalendar;
+    }
+    /**
+     * Get the studentHomeworkId of the homework.
+     * @return The studentHomeworkId of the homework.
+     */
+    public int getStudentHomeworkId() {
+        return studentHomeworkId;
+    }
+    /**
+     * Set the studentHomeworkId of the homework.
+     * @param studentHomeworkId The studentHomeworkId of the homework.
+     */
+    public void setStudentHomeworkId(int studentHomeworkId) {
+        this.studentHomeworkId = studentHomeworkId;
+    }
+    /**
+     * Get the partitions of the homework.
+     * @return The partitions of the homework.
+     */
+    public int getPartitions() {
+        return partitions;
+    }
+    /**
+     * Set the partitions of the homework.
+     * @param partitions The partitions of the homework.
+     */
+    public void setPartitions(int partitions) {
+        this.partitions = partitions;
+    }
     /**
      * Get the date of the homework.
      * @return The date of the homework.
      */
-    public java.sql.Date getDate() {
+    public Date getDate() {
         return date;
     }
     /**
@@ -39,10 +86,10 @@ public class Homework {
      * Set the time of the homework.
      * @param time The time of the homework.
      */
+
     public void setTime(Time time) {
         this.time = time;
     }
-
 
     /**
      * Get the cuttable status of the homework.
@@ -51,8 +98,6 @@ public class Homework {
     public boolean Iscuttable() {
         return is_cuttable;
     }
-
-
 
     /**
      * Get the status of the homework.

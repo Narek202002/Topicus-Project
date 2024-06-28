@@ -165,8 +165,34 @@ document.addEventListener('DOMContentLoaded', function () {
         renderWeek(currentWeekStart);
     }
 
-    // Example usage: add an event
-    addEvent(new Date(), 10, 3, 'Math', 'Linear Algebra')
+    // Fetch lessons from API and add them as events to the calendar
+    fetch('http://localhost:8080/somtoday/api/lessons/teacher', {
+        method: 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            console.log('no lessons');
+        }
+    }).then(data => {
+        lessons = data;
+        if (lessons) {
+        lessons.forEach(lesson => {
+            addEvent(new Date(lesson.date), parseInt(lesson.start_time.split(":")[0]) + 1,
+                lesson.duration, lesson.className, "");
+        })}
+        renderWeek(currentWeekStart);
+    }).catch(error => {
+        console.error('Error:', error);
+        alert('Error: ' + error.message);
+    });
 
     renderWeek(currentWeekStart);
 });
+document.getElementById('logout').addEventListener('click', function() {
+    sessionStorage.removeItem('token');
+    window.location.href = 'http://localhost:8080/somtoday/login.html';
+})

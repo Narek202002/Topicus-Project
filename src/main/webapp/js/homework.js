@@ -24,6 +24,7 @@ window.onload = function () {
         window.location.href = 'http://localhost:8080/somtoday/login.html'
     });
 }
+
 fetch('http://localhost:8080/somtoday/api/homework', {
     method: 'GET',
     headers: {
@@ -106,9 +107,9 @@ document.querySelectorAll('.status-toggle').forEach(checkbox => {
 });
 
 // Retrieve modals
-var detailModal = document.getElementById("detailsModal");
-var calendarModal = document.getElementById('calendarModal');
-
+const detailModal = document.getElementById("detailsModal");
+const calendarModal = document.getElementById('calendarModal');
+const cutModal = document.getElementById('cutModal');
 // Retrieve close buttons
 var spans = document.querySelectorAll(".close"); // Using a general class for all close buttons
 
@@ -136,9 +137,9 @@ btnDetails.forEach(button => {
 //     });
 // });
 
-function addToCalendar(id) {
+function addToCalendar(id, studentHomeworkId) {
     calendarModal.style.display = "block";
-    document.getElementById('calendarForm').addEventListener('submit', function(event) {
+    document.getElementById('calendarForm').addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent the default form submission
         let day = document.getElementById('calendarDay').value;
         let time = document.getElementById('calendarTime').value;
@@ -149,7 +150,8 @@ function addToCalendar(id) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                homeworkId: id,
+                studentHomeworkId: studentHomeworkId,
+                id: id,
                 date: day,
                 time: time + ":00"
             })
@@ -169,6 +171,27 @@ function addToCalendar(id) {
 
     });
 
+}
+
+function removeFromCalendar(studentHomeworkId) {
+    fetch(`http://localhost:8080/somtoday/api/homework/calendar/${studentHomeworkId}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            alert('Homework removed from Calendar!');
+            location.reload();
+            return response.json();
+        } else {
+            alert('Something went wrong. Please try again.')
+        }
+    }).catch(
+        error => {
+            console.error('Error:', error);
+        }
+    )
 }
 
 // Close modals by clicking outside
@@ -197,12 +220,37 @@ function createHomeworkRow(homework) {
         <td>${new Date(homework.due_date).toLocaleDateString()}</td>
         <td>${homework.time_indication}h</td>
         <td><span class="status ${homework.status}">${homework.status}</span>
-            <input type="checkbox" class="status-toggle" name="${homework.status}"></td>
+            ${displayCheckbox(homework.status, homework.studentHomeworkId)}
+            </td>
         <td>
-            <button onclick="addToCalendar(${homework.id})" >Add to Calendar</button>
-            <button class="cut-button">Cut</button>
+            ${CalendarButton(homework.id, homework.addedToCalendar, homework.studentHomeworkId)}
+            
+            ${cutButton(homework.is_cuttable, homework.id, homework.time_indication)}
         </td>
     </tr>`;
+}
+function CalendarButton(id, addedToCalendar, studentHomeworkId) {
+    if (addedToCalendar) {
+        return `<button onclick="removeFromCalendar(${studentHomeworkId})" class="calendar-button">Remove from Calendar</button>`;
+    } else {
+        return `<button onclick="addToCalendar(${id}, ${studentHomeworkId})" >Add to Calendar</button>`;
+    }
+}
+function displayCheckbox(status, studentHomeworkId) {
+    if (status.toLowerCase() === 'done') {
+        return ``;
+    } else {
+        return `<input type="checkbox" onclick="completeHomework(${studentHomeworkId})" class="status-toggle" name="${status}">`
+    }
+}
+
+function cutButton(isCuttable, id, time_indication) {
+    console.log(isCuttable)
+    if (isCuttable) {
+        return `<button onclick="cutHomework(${id}, ${time_indication})" class="cut-button">Cut</button>`;
+    } else {
+        return ``;
+    }
 }
 
 function completeHomework(id) {
@@ -225,37 +273,51 @@ function showDetails(details) {
     detailsText.innerHTML = details; // Update the text inside the modal
     modal.style.display = 'block'; // Display the modal
 }
-//Calendar form
-// document.getElementById('calendarForm').addEventListener('submit', function(event) {
-//     event.preventDefault(); // Prevent the default form submission
-//     let day = document.getElementById('calendarDay').value;
-//     let time = document.getElementById('calendarTime').value;
-//     console.log('Day:', day, 'Time:', time); // For debugging: log to console or send to server
-//     // Close the modal after submission
-//     document.getElementById('calendarModal').style.display = "none";
-//     alert('Event added to Calendar!');
-// });
-
-// document.addEventListener('click', function(event) {
-//     if (event.target.classList.contains('button-details')) {
-//         let details = event.target.getAttribute('data-details');
-//         showDetails(details);
-//     } else if (event.target.classList.contains('button-img') || event.target.closest('.button-img')) {
-//         document.getElementById('calendarModal').style.display = 'block';
-//     } else if (event.target.classList.contains('cut-button')) {
-//         document.getElementById('cutModal').style.display = 'block';
-//     }
-// });
 
 document.querySelectorAll('.close').forEach(span => {
-    span.addEventListener('click', function() {
+    span.addEventListener('click', function () {
         this.closest('.modal').style.display = "none";
     });
 });
 
-window.onclick = function(event) {
+window.onclick = function (event) {
     if (event.target.classList.contains('modal')) {
         event.target.style.display = "none";
     }
 }
 
+// Cut homework
+function cutHomework(HomeworkId, time_indication) {
+    cutModal.style.display = "block";
+    document.getElementById('cutForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        let partitions = parseInt(document.getElementById('cutSelect').value);
+        if (partitions > time_indication) {
+            alert('The number of partitions must be at least 2 and greater than the time indication of the homework. Please try again.');
+            return;
+        }
+        fetch(`http://localhost:8080/somtoday/api/homework/split`, {
+            method: 'POST',
+            headers: {
+                Authorization: 'Bearer ' + sessionStorage.getItem('token'),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id: HomeworkId,
+                partitions: partitions
+            })
+        }).then(response => {
+            if (response.ok) {
+                alert('Homework cut successfully!');
+                location.reload();
+                return response.json();
+            } else {
+                alert('Something went wrong. Please try again.')
+            }
+        }).catch(
+            error => {
+                console.error('Error:', error);
+            }
+        )
+    });
+}

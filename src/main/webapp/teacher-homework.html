@@ -33,8 +33,8 @@
         <tr>
             <th>Due date</th>
             <th>Duration</th>
-            <th>description</th>
-            <th>cuttable</th>
+            <th>Goals</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody id="homeworkBody">
@@ -42,6 +42,7 @@
     </table>
 </div>
 
+<!-- pop up for adding homework-->
 <div id="addHomeworkModal" class="modal">
     <div class="modal-content">
         <span class="close">&times;</span>
@@ -53,6 +54,10 @@
             <input type="text" id="duration" name="duration" required>
             <label for="description">Description:</label>
             <textarea id="description" name="description" required></textarea>
+            <label for="cuttable" style="display: flex; align-items: center;">Cuttable:
+                <input type="checkbox" id="cuttable" name="cuttable" style="margin-left: 10px;">
+            </label>
+
             <button type="submit">Add Homework</button>
         </form>
     </div>

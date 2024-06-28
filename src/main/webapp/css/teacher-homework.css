@@ -44,7 +44,7 @@ body {
 .content {
     margin-left: 100px;
     padding: 50px;
-    width: calc(100% - 100px); /* Adjusted width */
+    width: calc(100% - 100px);
 }
 
 table {
@@ -85,13 +85,13 @@ th, td {
 .modal-content {
     position: relative;
     background-color: #fefefe;
-    margin: 5% auto; /* Adjusted for better centering */
+    margin: 5% auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 30%; /* Adjusted width */
+    width: 30%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Align items to start */
+    align-items: flex-start;
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
@@ -99,14 +99,14 @@ th, td {
 .modal-content label {
     margin-bottom: 5px;
     font-weight: bold;
-    width: 100%; /* Ensure label takes full width */
+    width: 100%;
 }
 
 .modal-content input,
 .modal-content textarea {
-    width: 95%; /* Adjust input to take full width */
+    width: 95%;
     padding: 10px;
-    margin-bottom: 10px; /* Space between inputs */
+    margin-bottom: 10px;
     border-radius: 5px;
     border: 1px solid #ddd;
 }
@@ -126,7 +126,6 @@ th, td {
     text-decoration: none;
 }
 
-/* Added CSS for buttons */
 button {
     padding: 10px 20px;
     background-color: #5261FE;
@@ -138,4 +137,44 @@ button {
 
 button:hover {
     background-color: #414FB7;
+}
+
+.modal-content label {
+    display: inline-block;
+    margin-right: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#addHomeworkForm label {
+     display: block;
+     margin-bottom: 10px;
+ }
+
+#addHomeworkForm label.checkbox-inline {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#addHomeworkForm label.checkbox-inline input[type="checkbox"] {
+    margin-left: 10px;
+}
+.delete {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    transition-duration: 0.4s;
+}
+
+.delete:hover {
+    background-color: #da190b;
+    color: white;
 }

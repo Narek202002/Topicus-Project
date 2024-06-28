@@ -6,6 +6,9 @@ body, html {
 }
 
 .sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     width: 100px;
     position: fixed;
     left: 0;
@@ -14,11 +17,13 @@ body, html {
     background-color: #5261FE;
     color: white;
     padding: 15px;
+    height: 100vh;
 }
 
 .sidebar ul {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 
@@ -30,12 +35,26 @@ body, html {
     margin-bottom: 10px;
 }
 
+.logout {
+    position: absolute;
+    margin-top: 400px;
+    bottom: 0;
+}
+
+.sidebar ul, .logout {
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
 .sidebar-logo {
     width: 50%;
     height: auto;
     display: block;
     margin: 0 auto 40px;
 }
+
+
 .content {
     flex-grow: 1;
     padding: 20px;
@@ -45,13 +64,13 @@ body, html {
 .class-list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around; /* This will evenly space the classes and handle margins */
+    justify-content: space-around;
 }
 
 .class {
-    width: 300px; /* Fixed width */
-    height: 300px; /* Fixed height */
-    margin: 20px; /* Provides space between class boxes */
+    width: 300px;
+    height: 300px;
+    margin: 20px;
     padding: 15px;
     background-color: #ffffff;
     border: 1px solid #cccccc;
@@ -60,14 +79,14 @@ body, html {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden; /* Ensures no content spills outside */
+    overflow: hidden;
 }
 
 .class ul {
-    overflow-y: auto; /* Enables vertical scroll if content overflows */
+    overflow-y: auto;
     margin: 0;
     padding: 0;
-    height: calc(100% - 60px); /* Adjust based on the space taken by other elements */
+    height: calc(100% - 60px);
 }
 
 .class ul li {
@@ -89,9 +108,9 @@ body, html {
 
 
 .add-new-class-button {
-    position: fixed; /* Keep the button fixed during scrolling */
-    right: 20px; /* Distance from the right edge of the viewport */
-    bottom: 20px; /* Distance from the bottom edge of the viewport */
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
     width: 200px;
     height: 50px;
     background-color: #5261FE;
@@ -104,24 +123,24 @@ body, html {
 }
 
 .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
+    display: none;
+    position: fixed;
+    z-index: 1;
     left: 0;
     top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
 }
 
 .modal-content {
     background-color: #fefefe;
-    margin: 15% auto; /* 15% from the top and centered */
+    margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 80%; /* Could be more or less, depending on screen size */
+    width: 80%;
     max-width: 500px;
 }
 

@@ -11,7 +11,17 @@ import topicus5.somtoday.util.DatabaseUtil;
 import java.sql.Date;
 import java.sql.Time;
 public enum LessonDAO {
+
+
+
     INSTANCE;
+
+    Connection connection;
+
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
+
     /**
      * Get all lessons for a class.
      *
@@ -20,9 +30,9 @@ public enum LessonDAO {
      */
     public List<Lesson> getLessonsForClass(int class_id) {
         List<Lesson> lessons = new ArrayList<>();
-        try(Connection connection = DatabaseUtil.getConnection()) {
+        try(Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "SELECT * FROM somtoday.lesson WHERE class_id = ?;";
-            try(PreparedStatement statement = connection.prepareStatement(query)) {
+            try(PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, class_id);
                 try(ResultSet rs = statement.executeQuery()) {
                     while(rs.next()) {
@@ -50,14 +60,14 @@ public enum LessonDAO {
      * @param lesson the lesson object
      */
     public void addLesson(Lesson lesson) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             int class_id = lesson.getClass_id();
             Date date = lesson.getDate();
             Time start_time = lesson.getStart_time();
             int duration = lesson.getDuration();
             String query =
                     "INSERT INTO somtoday.lesson (class_id, date, start_time, duration) VALUES (?, ?, ?, ?);";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, class_id);
                 statement.setDate(2, date);
                 statement.setTime(3, start_time);
@@ -70,14 +80,45 @@ public enum LessonDAO {
     }
 
     public void deleteLesson(int lessonId) {
-        try (Connection connection = DatabaseUtil.getConnection()) {
+        try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.lesson WHERE id = ?;";
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
+            try (PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setInt(1, lessonId);
                 statement.executeUpdate();
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Lesson> getLessonsForStudent(int studentId) {
+        List<Lesson> lessons = new ArrayList<>();
+        try(Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
+            String query = "SELECT l.*, c.name AS class_name " + "FROM somtoday.lesson l " +
+                    "JOIN somtoday.class c ON l.class_id = c.class_id " +
+                    "WHERE l.class_id IN (SELECT cs.class_id " +
+                    "FROM somtoday.classes_and_students cs " +
+                    "WHERE cs.student_id = ?);";
+            try(PreparedStatement statement = conn.prepareStatement(query)) {
+                statement.setInt(1, studentId);
+                try(ResultSet rs = statement.executeQuery()) {
+                    while(rs.next()) {
+                        Lesson l = new Lesson();
+                        l.setId(rs.getInt("id"));
+                        l.setClassName(rs.getString("class_name"));
+                        l.setClass_id(rs.getInt("class_id"));
+                        l.setDate(rs.getDate("date"));
+                        l.setStart_time(rs.getTime("start_time"));
+                        l.setDuration(rs.getInt("duration"));
+                        lessons.add(l);
+                    }
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        } catch(SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return lessons;
     }
 }

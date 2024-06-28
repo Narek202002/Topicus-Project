@@ -5,6 +5,7 @@ import java.util.List;
 import topicus5.somtoday.dao.HomeworkDAO;
 import topicus5.somtoday.model.Homework;
 
+
 public class SplitterService {
 
     public Homework getHomeworkByID(int id){

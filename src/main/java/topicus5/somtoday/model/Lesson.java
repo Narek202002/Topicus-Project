@@ -9,6 +9,23 @@ public class Lesson {
     private Date date;
     private Time start_time;
     private int duration;
+    private String class_name;
+
+    /**
+     * Get the class name of the lesson.
+     * @return The class name of the lesson.
+     */
+    public String getClassName() {
+        return class_name;
+    }
+    /**
+     * Set the class name of the lesson.
+     * @param class_name The class name of the lesson.
+     */
+    public void setClassName(String class_name) {
+        this.class_name = class_name;
+    }
+
     /**
      * Get the id of the lesson.
      * @return The id of the lesson.

@@ -1,4 +1,30 @@
-document.addEventListener('DOMContentLoaded', function() {
+let lessons = {};
+window.onload = function () {
+    let token = sessionStorage.getItem('token');
+    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+        method: 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + token
+        }
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            console.log('Unauthorized user, redirecting to login page');
+            window.location.href = 'http://localhost:8080/somtoday/login.html';
+        }
+    }).then(data => {
+        if (data.role !== 'teacher') {
+            console.log('Unauthorized user, redirecting to login page');
+            window.location.href = 'http://localhost:8080/somtoday/login.html';
+        }
+    }).catch(error => {
+        console.error('Error:', error);
+        alert('Error: ' + error.message);
+        window.location.href = 'http://localhost:8080/somtoday/login.html'
+    });
+}
+document.addEventListener('DOMContentLoaded', function () {
     const monthNames = ["January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"];
     const daysContainer = document.getElementById('days');
@@ -55,14 +81,21 @@ document.addEventListener('DOMContentLoaded', function() {
             for (let hour = 8; hour <= 23; hour++) {
                 const timeSlot = document.createElement('div');
                 timeSlot.classList.add('time-slot');
-                const eventTimeKey = `${dayDate.toDateString()} ${String(hour).padStart(2, '0')}:00`;
+                let eventTimeKey = `${dayDate.toDateString()} ${String(hour).padStart(2, '0')}:00`;
 
+                for (let i = 0; i < 24; i++) {
+                    const checkEventTimeKey = `${dayDate.toDateString()} ${String(i).padStart(2, '0')}:00`;
+                    if (events[checkEventTimeKey] && hour >= i && hour < i + events[checkEventTimeKey].duration) {
+                        eventTimeKey = checkEventTimeKey;
+                        break;
+                    }
+                }
                 if (events[eventTimeKey]) {
                     const event = document.createElement('div');
                     event.classList.add('event');
                     event.textContent = events[eventTimeKey].text;
                     event.style.top = '10px';
-                    event.style.height = '40px';
+                    event.style.height = `${events[eventTimeKey].duration * 40}px`;
 
                     const tooltip = document.createElement('div');
                     tooltip.classList.add('tooltip');
@@ -109,31 +142,31 @@ document.addEventListener('DOMContentLoaded', function() {
         return new Date(d.setDate(diff));
     }
 
-    prevWeekButton.addEventListener('click', function() {
+    prevWeekButton.addEventListener('click', function () {
         currentWeekStart.setDate(currentWeekStart.getDate() - 7);
         renderWeek(currentWeekStart);
     });
 
-    nextWeekButton.addEventListener('click', function() {
+    nextWeekButton.addEventListener('click', function () {
         currentWeekStart.setDate(currentWeekStart.getDate() + 7);
         renderWeek(currentWeekStart);
     });
 
-    todayButton.addEventListener('click', function() {
+    todayButton.addEventListener('click', function () {
         date = new Date();
         currentWeekStart = getWeekStart(date);
         renderWeek(currentWeekStart);
     });
 
     // Function to add an event
-    function addEvent(date, hour, text, details) {
+    function addEvent(date, hour, duration, text, details) {
         const eventTimeKey = `${date.toDateString()} ${String(hour).padStart(2, '0')}:00`;
-        events[eventTimeKey] = { text, details };
+        events[eventTimeKey] = {text, details, duration};
         renderWeek(currentWeekStart);
     }
 
     // Example usage: add an event
-    addEvent(new Date(), 10, 'Math', 'Linear Algebra');
+    addEvent(new Date(), 10, 3, 'Math', 'Linear Algebra')
 
     renderWeek(currentWeekStart);
 });

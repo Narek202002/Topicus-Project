@@ -1,3 +1,4 @@
+let calendarHomework = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
     fetch('http://localhost:8080/somtoday/api/auth/verify', {
@@ -80,14 +81,22 @@ document.addEventListener('DOMContentLoaded', function() {
             for (let hour = 8; hour <= 23; hour++) {
                 const timeSlot = document.createElement('div');
                 timeSlot.classList.add('time-slot');
-                const eventTimeKey = `${dayDate.toDateString()} ${String(hour).padStart(2, '0')}:00`;
+                let eventTimeKey = `${dayDate.toDateString()} ${String(hour).padStart(2, '0')}:00`;
 
+                for (let i = 0; i < 24; i++) {
+                    const checkEventTimeKey = `${dayDate.toDateString()} ${String(i).padStart(2, '0')}:00`;
+                    if (events[checkEventTimeKey] && hour >= i && hour < i + events[checkEventTimeKey].duration) {
+                        eventTimeKey = checkEventTimeKey;
+                        break;
+                    }
+                }
                 if (events[eventTimeKey]) {
                     const event = document.createElement('div');
                     event.classList.add('event');
                     event.textContent = events[eventTimeKey].text;
                     event.style.top = '10px';
-                    event.style.height = '40px';
+                    event.style.height = `${events[eventTimeKey].duration * 40}px`;
+                    event.style.backgroundColor = events[eventTimeKey].color;
 
                     const tooltip = document.createElement('div');
                     tooltip.classList.add('tooltip');
@@ -151,18 +160,55 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Function to add an event
-    function addEvent(date, hour, text, details) {
+    function addEvent(date, hour, duration, text, details, color) {
         const eventTimeKey = `${date.toDateString()} ${String(hour).padStart(2, '0')}:00`;
-        events[eventTimeKey] = { text, details };
+        events[eventTimeKey] = {text, details, duration, color};
         renderWeek(currentWeekStart);
     }
 
     // Example usage: add an event
-    addEvent(new Date(), 10, 'Math', 'Linear Algebra');
+    fetch('http://localhost:8080/somtoday/api/lessons/student', {
+        method: 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+        }
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            alert('Error fetching lessons');
+        }
+    }).then(data => {
+        lessons = data;
+        lessons.forEach(lesson => {
+            addEvent(new Date(lesson.date), parseInt(lesson.start_time.split(":")[0])+1, lesson.duration, lesson.className, "", "#4f94d4");
 
-    renderWeek(currentWeekStart);
-});
+        });
+        fetch('http://localhost:8080/somtoday/api/homework/calendar', {
+            method: 'GET',
+            headers: {
+                Authorization: 'Bearer ' + sessionStorage.getItem('token')
+            }
+        }).then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    alert('Error fetching homework');
+                }
+            }).then(data => {
+                calendarHomework = data;
+                calendarHomework.forEach(homework => {
+                    addEvent(new Date(homework.date), parseInt(homework.time.split(":")[0])+1, homework.time_indication, homework.className, homework.description, "#68de7c");
+                });
+            renderWeek(currentWeekStart);
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    ).catch(error => {
+        console.error('Error:', error);
+    });
 document.getElementById('logout').addEventListener('click', function() {
     sessionStorage.removeItem('token');
     window.location.href = 'http://localhost:8080/somtoday/login.html';
-});
+})});

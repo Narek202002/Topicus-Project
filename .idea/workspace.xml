@@ -9,9 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="fixed it">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="Add comments to java code">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tests/java/dao/HomeworkDAOTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/java/dao/HomeworkDAOTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +97,6 @@
     &quot;HTTP Request.generated-requests | #4.executor&quot;: &quot;Run&quot;,
     &quot;HTTP Request.generated-requests | #6.executor&quot;: &quot;Run&quot;,
     &quot;HTTP Request.topicus5-endpoints | #1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.All in somtoday.executor&quot;: &quot;Run&quot;,
     &quot;JavaScript Debug.homework.html.executor&quot;: &quot;Run&quot;,
     &quot;JavaScript Debug.login.html.executor&quot;: &quot;Run&quot;,
     &quot;Maven.Unnamed.executor&quot;: &quot;Run&quot;,
@@ -109,6 +108,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;Tomcat Server.Tomcat 10.1.23.executor&quot;: &quot;Run&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/sami/UT/Module-4/Project/topicus5/src/main/webapp/js&quot;,
@@ -144,22 +144,57 @@
     </key>
   </component>
   <component name="RunManager" selected="Tomcat Server.Tomcat 10.1.23">
-    <configuration name="generated-requests | #10" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" index="10" requestIdentifier="#10" runType="Run single request">
-      <method v="2" />
-    </configuration>
-    <configuration name="generated-requests | #11" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" index="11" requestIdentifier="#11" runType="Run single request">
-      <method v="2" />
-    </configuration>
-    <configuration name="generated-requests | #4" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" index="4" requestIdentifier="#4" runType="Run single request">
-      <method v="2" />
-    </configuration>
-    <configuration name="generated-requests | #6" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" index="6" requestIdentifier="#6" runType="Run single request">
-      <method v="2" />
-    </configuration>
-    <configuration name="All in somtoday" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="All in somtoday (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="somtoday" />
       <option name="PACKAGE_NAME" value="" />
       <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in somtoday (2)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="somtoday" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in somtoday (3)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="somtoday" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HomeworkDAOTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="somtoday" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dao.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="dao" />
+      <option name="MAIN_CLASS_NAME" value="dao.HomeworkDAOTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HomeworkDAOTest.testGetHomeworkForStudent" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="somtoday" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dao.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="dao" />
+      <option name="MAIN_CLASS_NAME" value="dao.HomeworkDAOTest" />
+      <option name="METHOD_NAME" value="testGetHomeworkForStudent" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -254,20 +289,20 @@
       </method>
     </configuration>
     <list>
-      <item itemvalue="HTTP Request.generated-requests | #10" />
-      <item itemvalue="HTTP Request.generated-requests | #11" />
-      <item itemvalue="HTTP Request.generated-requests | #4" />
-      <item itemvalue="HTTP Request.generated-requests | #6" />
-      <item itemvalue="JUnit.All in somtoday" />
+      <item itemvalue="JUnit.All in somtoday (1)" />
+      <item itemvalue="JUnit.All in somtoday (2)" />
+      <item itemvalue="JUnit.All in somtoday (3)" />
+      <item itemvalue="JUnit.HomeworkDAOTest" />
+      <item itemvalue="JUnit.HomeworkDAOTest.testGetHomeworkForStudent" />
       <item itemvalue="Tomcat Server.Tomcat 10.1.23" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.All in somtoday" />
-        <item itemvalue="HTTP Request.generated-requests | #11" />
-        <item itemvalue="HTTP Request.generated-requests | #10" />
-        <item itemvalue="HTTP Request.generated-requests | #6" />
-        <item itemvalue="HTTP Request.generated-requests | #4" />
+        <item itemvalue="JUnit.All in somtoday (3)" />
+        <item itemvalue="JUnit.HomeworkDAOTest" />
+        <item itemvalue="JUnit.HomeworkDAOTest.testGetHomeworkForStudent" />
+        <item itemvalue="JUnit.All in somtoday (2)" />
+        <item itemvalue="JUnit.All in somtoday (1)" />
       </list>
     </recent_temporary>
   </component>
@@ -307,7 +342,6 @@
       <workItem from="1719513887026" duration="222000" />
       <workItem from="1719521687599" duration="1502000" />
       <workItem from="1719523199897" duration="7480000" />
-      <workItem from="1719569767363" duration="842000" />
     </task>
     <task id="LOCAL-00001" summary="converted project to maven">
       <option name="closed" value="true" />
@@ -645,15 +679,7 @@
       <option name="project" value="LOCAL" />
       <updated>1719567285767</updated>
     </task>
-    <task id="LOCAL-00043" summary="fixed it">
-      <option name="closed" value="true" />
-      <created>1719568616449</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1719568616449</updated>
-    </task>
-    <option name="localTasksCounter" value="44" />
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -671,6 +697,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="added admin page" />
     <MESSAGE value="add api method to retrieve classes for a given teacher" />
     <MESSAGE value="add javadoc" />
     <MESSAGE value="add logout" />
@@ -695,7 +722,6 @@
     <MESSAGE value="the status of split items can now be set to done" />
     <MESSAGE value="student can now remove items from the calendar" />
     <MESSAGE value="Add comments to java code" />
-    <MESSAGE value="fixed it" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed it" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add comments to java code" />
   </component>
 </project>

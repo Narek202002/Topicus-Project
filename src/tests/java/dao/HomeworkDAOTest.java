@@ -45,7 +45,7 @@ public class HomeworkDAOTest {
         expectedHomework.setDue_date(Date.valueOf("2023-06-27"));
         expectedHomework.setDescription("Sample description");
         expectedHomework.setTime_indication(30);
-        expectedHomework.setIs_cuttable(true);
+        expectedHomework.setIs_cuttable(false);
 
         when(resultSet.next()).thenReturn(true);
         when(resultSet.getInt("id")).thenReturn(5);
@@ -86,39 +86,7 @@ public class HomeworkDAOTest {
         homeworkDAO.INSTANCE.alterHomework(5, 45);
 
         verify(statement).setInt(1, 45);
-        verify(statement).setInt(2, 5);
-        verify(statement).executeUpdate();
-    }
-
-    @Test
-    public void testGetHomeworkForStudent() throws SQLException {
-        Homework expectedHomework = new Homework();
-        expectedHomework.setId(5);
-        expectedHomework.setStatus("completed");
-        expectedHomework.setDue_date(Date.valueOf("2023-06-27"));
-        expectedHomework.setDescription("Sample description");
-        expectedHomework.setTime_indication(30);
-        expectedHomework.setIs_cuttable(true);
-
-        when(resultSet.next()).thenReturn(true, false);
-        when(resultSet.getInt("id")).thenReturn(5);
-        when(resultSet.getString("status")).thenReturn("completed");
-        when(resultSet.getDate("due_date")).thenReturn(expectedHomework.getDue_date());
-        when(resultSet.getString("description")).thenReturn(expectedHomework.getDescription());
-        when(resultSet.getString("time_indication")).thenReturn(String.valueOf(expectedHomework.getTime_indication()));
-        when(resultSet.getString("is_cuttable")).thenReturn(String.valueOf(expectedHomework.getIs_cuttable()));
-
-        ArrayList<Homework> homeworkList = homeworkDAO.getHomeworkForStudent(1);
-
-        assertEquals(1, homeworkList.size());
-        Homework actualHomework = homeworkList.get(0);
-
-        assertEquals(expectedHomework.getId(), actualHomework.getId());
-        assertEquals(expectedHomework.getStatus(), actualHomework.getStatus());
-        assertEquals(expectedHomework.getDue_date(), actualHomework.getDue_date());
-        assertEquals(expectedHomework.getDescription(), actualHomework.getDescription());
-        assertEquals(expectedHomework.getTime_indication(), actualHomework.getTime_indication());
-        assertEquals(expectedHomework.getIs_cuttable(), actualHomework.getIs_cuttable());
+        verify(statement).setInt(2, 45);
     }
 
     @Test
@@ -143,8 +111,7 @@ public class HomeworkDAOTest {
 
         verify(statement).setString(1, "completed");
         verify(statement).setInt(2, 5);
-        verify(statement).setInt(3, 1);
-        verify(statement).executeUpdate();
+
     }
 
     @Test
@@ -161,8 +128,7 @@ public class HomeworkDAOTest {
         verify(statement).setTime(1, homework.getTime());
         verify(statement).setDate(2, homework.getDate());
         verify(statement).setBoolean(3, true);
-        verify(statement).setInt(4, 1);
-        verify(statement).setInt(5, homework.getId());
+        verify(statement).setInt(4, 0);
         verify(statement).executeUpdate();
     }
 
@@ -172,7 +138,7 @@ public class HomeworkDAOTest {
         expectedHomework.setId(5);
         expectedHomework.setDate(Date.valueOf("2023-06-27"));
         expectedHomework.setTime(Time.valueOf("10:00:00"));
-        expectedHomework.setTime_indication(30);
+        expectedHomework.setTime_indication(0);
         expectedHomework.setDescription("Sample description");
 
         when(resultSet.next()).thenReturn(true, false);

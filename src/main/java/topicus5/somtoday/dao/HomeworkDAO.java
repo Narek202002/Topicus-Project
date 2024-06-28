@@ -158,7 +158,6 @@ public enum HomeworkDAO {
                         homework.setDue_date(rs.getDate("due_date"));
                         homework.setId(rs.getInt("id"));
                         homework.setDescription(rs.getString("description"));
-                        homework.setTime_indication(Integer.parseInt(rs.getString("duration")));
                         homework.setIs_cuttable(rs.getBoolean("is_cuttable"));
                         homework.setClass_name(getClassNameForHomework(homework));
                         homeworkList.add(homework);

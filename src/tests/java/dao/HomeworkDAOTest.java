@@ -139,7 +139,7 @@ public class HomeworkDAOTest {
     public void testUpdateHomeworkStatus() throws SQLException {
         when(statement.executeUpdate()).thenReturn(1);
 
-        homeworkDAO.updateHomeworkStatus(5, 1, "completed");
+        homeworkDAO.updateHomeworkStatus(5, "completed");
 
         verify(statement).setString(1, "completed");
         verify(statement).setInt(2, 5);

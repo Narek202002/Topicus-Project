@@ -3,7 +3,15 @@ package topicus5.somtoday.service;
 import java.io.IOException;
 import java.security.*;
 import java.security.MessageDigest;
+/**
+ * Hasher service.
+ */
 public class Hasher {
+    /**
+     * Hash a text using SHA-256.
+     * @param text the text
+     * @return the hash
+     */
     public String hash(String text) {
         try {
             final MessageDigest digest = MessageDigest.getInstance("SHA-256");

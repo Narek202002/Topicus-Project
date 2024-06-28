@@ -9,20 +9,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="?">
+    <list default="true" id="1af563c1-e579-4594-9864-e0bd7b2afddc" name="Changes" comment="student can now remove items from the calendar">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/admin.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/admin.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/calendar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/calendar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/classes.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/classes.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/calendar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/calendar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/classes.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/classes.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/homework.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/lessons.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/lessons.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/styles.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/teacher-homework.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/homework.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/lessons.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/lessons.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/teacher-homework.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/InitializationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/InitializationListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/SomTodayApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/SomTodayApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/ClassDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/HomeworkDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/LessonDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/dao/UserDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Class.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Homework.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Lesson.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/Lesson.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/AuthRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/ClassRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/HomeworkRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/routes/LessonRoute.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/Hasher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/Hasher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/service/SplitterService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/util/DatabaseUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/topicus5/somtoday/util/DatabaseUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,7 +70,7 @@
     </excluded-from-favorite>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature/homework-splitting" />
+        <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -640,15 +646,7 @@
       <option name="project" value="LOCAL" />
       <updated>1719529097537</updated>
     </task>
-    <task id="LOCAL-00042" summary="?">
-      <option name="closed" value="true" />
-      <created>1719531217450</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1719531217450</updated>
-    </task>
-    <option name="localTasksCounter" value="43" />
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -666,6 +664,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="calendar CSS but better" />
     <MESSAGE value="added admin page" />
     <MESSAGE value="add api method to retrieve classes for a given teacher" />
     <MESSAGE value="add javadoc" />
@@ -690,7 +689,6 @@
     <MESSAGE value="fix bug where split items could not be added to the calendar" />
     <MESSAGE value="the status of split items can now be set to done" />
     <MESSAGE value="student can now remove items from the calendar" />
-    <MESSAGE value="?" />
-    <option name="LAST_COMMIT_MESSAGE" value="?" />
+    <option name="LAST_COMMIT_MESSAGE" value="student can now remove items from the calendar" />
   </component>
 </project>

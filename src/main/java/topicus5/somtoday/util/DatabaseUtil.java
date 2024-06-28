@@ -1,6 +1,9 @@
 package topicus5.somtoday.util;
 
 import java.sql.*;
+/**
+ * Database utility.
+ */
 public class DatabaseUtil {
 
     private static final String host = "bronto.ewi.utwente.nl";
@@ -10,6 +13,10 @@ public class DatabaseUtil {
     private final static String password = "r4LDvG5GB0c17pNE";
     private static Connection con;
 
+    /**
+     * Get a connection to the database.
+     * @return The connection to the database.
+     */
     public static Connection getConnection() {
         try {
             Class.forName("org.postgresql.Driver");
@@ -23,15 +30,5 @@ public class DatabaseUtil {
             System.out.println("Error loading driver: " + cnfe);
         }
         return con;
-    }
-
-    public static void main(String[] args) throws SQLException {
-        Connection connection = getConnection();
-        String query = "SELECT * FROM somtoday.person";
-        ResultSet resultset = connection.createStatement().executeQuery(query);
-        while (resultset.next()) {
-            int i = 1;
-            System.out.println(resultset.getString("first_name"));
-        }
     }
 }

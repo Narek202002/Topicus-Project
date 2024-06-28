@@ -10,6 +10,10 @@ import topicus5.somtoday.model.Lesson;
 import topicus5.somtoday.util.DatabaseUtil;
 import java.sql.Date;
 import java.sql.Time;
+
+/**
+ * Lesson Data Access Object.
+ */
 public enum LessonDAO {
 
 
@@ -79,6 +83,11 @@ public enum LessonDAO {
         }
     }
 
+    /**
+     * Delete a lesson from the database.
+     *
+     * @param lessonId the lesson id
+     */
     public void deleteLesson(int lessonId) {
         try (Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
             String query = "DELETE FROM somtoday.lesson WHERE id = ?;";
@@ -91,6 +100,12 @@ public enum LessonDAO {
         }
     }
 
+    /**
+     * Get all lessons for a student.
+     *
+     * @param studentId the student id
+     * @return a list of lessons
+     */
     public List<Lesson> getLessonsForStudent(int studentId) {
         List<Lesson> lessons = new ArrayList<>();
         try(Connection conn = this.connection != null ? this.connection : DatabaseUtil.getConnection()) {
@@ -122,6 +137,12 @@ public enum LessonDAO {
         return lessons;
     }
 
+    /**
+     * Get all lessons for a teacher.
+     *
+     * @param teacherId the teacher id
+     * @return a list of lessons
+     */
     public List<Lesson> getLessonsForTeacher(int teacherId) {
         List<Lesson> lessons = new ArrayList<>();
         try(Connection connection = DatabaseUtil.getConnection()) {

@@ -14,27 +14,18 @@ import topicus5.somtoday.model.*;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Response;
 import topicus5.somtoday.service.AuthService;
-import topicus5.somtoday.service.SplitterService;
 
-
+/**
+ * Homework route.
+ */
 @Path("/homework")
 public class HomeworkRoute {
 
-    //    private SplitterService splitterService;
-    //
-    //    @PUT
-    //    @Path("/{id}/split")
-    //    public Response splitHomework(int id, int parts){
-    //        for(Homework homework: SplitterService.splitHomework(id, parts)){
-    //            HomeworkDAO.INSTANCE.addHomework(homework);
-    //        }
-    //
-    //        HomeworkDAO.INSTANCE.alterHomework(id, HomeworkDAO.INSTANCE.findHomeworkByID(id).getTime_indication());
-    //
-    //
-    //        return Response.ok().build();
-    //    }
-
+    /**
+     * Get the homework for a student.
+     * @param headers the headers to get the token
+     * @return a response with the homework for the student
+     */
     @GET
     @Produces("application/json")
     public Response getHomework(@Context HttpHeaders headers) {
@@ -56,6 +47,12 @@ public class HomeworkRoute {
         return Response.ok(json).build();
     }
 
+    /**
+     * Complete a homework.
+     * @param studentHomeworkId the id of the student homework
+     * @param headers the headers to get the token
+     * @return a response with the completed homework
+     */
     @PUT
     @Path("/{id}")
     public Response completeHomework(@PathParam("id") int studentHomeworkId, @Context HttpHeaders headers) {
@@ -68,6 +65,12 @@ public class HomeworkRoute {
         return Response.ok().build();
     }
 
+    /**
+     * Add a homework to the calendar.
+     * @param headers the headers to get the token
+     * @param homework the homework
+     * @return a response with the added homework
+     */
     @PUT
     @Path("/calendar")
     public Response addToCalendar(@Context HttpHeaders headers, Homework homework)

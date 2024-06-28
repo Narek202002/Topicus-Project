@@ -3,6 +3,9 @@ package topicus5.somtoday.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Class model.
+ */
 public class Class {
     private String name;
     private int teacher_id;

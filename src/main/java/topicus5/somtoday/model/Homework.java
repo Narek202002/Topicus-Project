@@ -2,7 +2,9 @@ package topicus5.somtoday.model;
 
 import java.sql.Time;
 import java.sql.Date;
-
+/**
+ * Homework model.
+ */
 public class Homework {
     private String description;
     private int time_indication;

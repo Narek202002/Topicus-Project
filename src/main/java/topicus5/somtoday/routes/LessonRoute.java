@@ -13,10 +13,17 @@ import topicus5.somtoday.dao.LessonDAO;
 import topicus5.somtoday.dao.UserDAO;
 import topicus5.somtoday.model.Lesson;
 import topicus5.somtoday.service.AuthService;
-
+/**
+ * Lesson route.
+ */
 @Path("/lessons")
 public class LessonRoute {
 
+    /**
+     * Get a lesson by id.
+     * @param id The id of the lesson.
+     * @return The lesson.
+     */
         @GET
         @Path("/{id}")
         @Produces(MediaType.APPLICATION_JSON)
@@ -34,6 +41,12 @@ public class LessonRoute {
             return Response.ok(json).build();
         }
 
+        /**
+         * Add a lesson.
+         * @param headers the headers to get the token
+         * @param lesson the lesson
+         * @return a response with the added lesson
+         */
         @POST
         @Consumes(MediaType.APPLICATION_JSON)
         @Produces(MediaType.APPLICATION_JSON)
@@ -59,6 +72,12 @@ public class LessonRoute {
             return Response.ok(json).build();
         }
 
+        /**
+         * Delete a lesson.
+         * @param headers the headers to get the token
+         * @param id the lesson id
+         * @return a response if the lesson is deleted
+         */
         @DELETE
         @Path("/{id}")
         public Response deleteLesson(@Context HttpHeaders headers, @PathParam("id") int id) {
@@ -77,6 +96,11 @@ public class LessonRoute {
             return Response.ok().build();
         }
 
+        /**
+         * Get all lessons for a student.
+         * @param headers the headers to get the token
+         * @return a response with the lessons
+         */
         @GET
         @Path("/student")
         @Produces(MediaType.APPLICATION_JSON)
@@ -106,6 +130,11 @@ public class LessonRoute {
             return Response.ok(json).build();
         }
 
+        /**
+         * Get all lessons for a teacher.
+         * @param headers the headers to get the token
+         * @return a response with the lessons
+         */
         @GET
         @Path("/teacher")
         @Produces(MediaType.APPLICATION_JSON)

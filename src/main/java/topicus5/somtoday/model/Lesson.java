@@ -2,7 +2,9 @@ package topicus5.somtoday.model;
 
 import java.sql.Date;
 import java.sql.Time;
-
+/**
+ * Lesson model.
+ */
 public class Lesson {
     private int id;
     private int class_id;

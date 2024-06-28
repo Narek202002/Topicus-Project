@@ -1,5 +1,7 @@
 package topicus5.somtoday.model;
-
+/**
+ * User model.
+ */
 public class User {
     private String email;
     private String password;

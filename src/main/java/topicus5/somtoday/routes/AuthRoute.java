@@ -8,7 +8,9 @@ import jakarta.ws.rs.core.Response;
 import java.sql.SQLException;
 import topicus5.somtoday.model.User;
 import topicus5.somtoday.service.AuthService;
-
+/**
+ * Authentication route.
+ */
 @Path("/auth")
 public class AuthRoute {
     private final AuthService authService = new AuthService();

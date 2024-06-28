@@ -12,7 +12,9 @@ import topicus5.somtoday.dao.UserDAO;
 import topicus5.somtoday.model.Class;
 import topicus5.somtoday.model.User;
 import topicus5.somtoday.service.AuthService;
-
+/**
+ * Class route.
+ */
 @Path("/classes")
 public class ClassRoute {
 
@@ -36,6 +38,12 @@ public class ClassRoute {
         return Response.ok(json).build();
     }
 
+    /**
+     * Create a class.
+     * @param headers the headers to get the token
+     * @param c the class
+     * @return a response with the created class
+     */
     @POST
     @Consumes("application/json")
     @Produces("application/json")
@@ -58,6 +66,12 @@ public class ClassRoute {
         return Response.ok(json).build();
     }
 
+    /**
+     * Delete a class.
+     * @param headers the headers to get the token
+     * @param id the class id
+     * @return a response if the class is deleted
+     */
     @DELETE
     @Path("/{id}")
     public Response deleteClass(@Context HttpHeaders headers, @PathParam("id") int id) {
@@ -74,6 +88,13 @@ public class ClassRoute {
         ClassDAO.INSTANCE.deleteClass(id);
         return Response.ok().build();
     }
+
+    /**
+     * Add a student to a class.
+     * @param headers the headers to get the token
+     * @param id the class id
+     * @return a response with the added student
+     */
     @POST
     @Path("/{id}/students")
     @Consumes("application/json")

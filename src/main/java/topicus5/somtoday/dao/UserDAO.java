@@ -6,7 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import topicus5.somtoday.model.User;
 import topicus5.somtoday.util.DatabaseUtil;
-
+/**
+ * User Data Access Object.
+ */
 public enum UserDAO {
     INSTANCE;
 

@@ -9,7 +9,9 @@ import java.util.List;
 import topicus5.somtoday.model.Class;
 import topicus5.somtoday.model.User;
 import topicus5.somtoday.util.DatabaseUtil;
-
+/**
+ * Class Data Access Object.
+ */
 public enum ClassDAO {
     INSTANCE;
 

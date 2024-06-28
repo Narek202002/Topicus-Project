@@ -153,14 +153,14 @@ a:hover{
 }
 
 .select-field {
-    appearance: none; /* Removes native dropdown styling */
-    width: 100%; /* Full width - consistent with other input fields */
-    height: 55px; /* Matches height of other input fields */
-    border-radius: 15px; /* Rounded corners */
+    appearance: none;
+    width: 100%;
+    height: 55px;
+    border-radius: 15px;
     border: 5px solid var(--primary-color);
-    padding: 0 20px; /* Text padding */
-    background: white; /* Background color */
-    color: #666; /* Text color */
-    font-size: 16px; /* Text size */
-    cursor: pointer; /* Indicates it's clickable */
+    padding: 0 20px;
+    background: white;
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
 }

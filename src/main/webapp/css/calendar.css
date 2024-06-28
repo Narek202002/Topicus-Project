@@ -10,9 +10,9 @@ body {
 }
 
 .sidebar {
-    display: flex;         /* Enable flexbox */
-    flex-direction: column; /* Stack children vertically */
-    justify-content: space-between; /* Distribute space between top content and logout */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     width: 100px;
     position: fixed;
     left: 0;
@@ -141,7 +141,6 @@ body {
 }
 
 .day-column .date {
-    /*position: static;*/
     top: 0;
     left: 0;
     padding: 5px;

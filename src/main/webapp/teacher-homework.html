@@ -42,6 +42,7 @@
     </table>
 </div>
 
+<!-- pop up for adding homework-->
 <div id="addHomeworkModal" class="modal">
     <div class="modal-content">
         <span class="close">&times;</span>
@@ -49,14 +50,10 @@
         <form id="addHomeworkForm">
             <label for="dueDate">Due Date:</label>
             <input type="date" id="dueDate" name="dueDate" required>
-
             <label for="duration">Duration:</label>
             <input type="text" id="duration" name="duration" required>
-
             <label for="description">Description:</label>
             <textarea id="description" name="description" required></textarea>
-
-            <!-- Updated checkbox and label placement -->
             <label for="cuttable" style="display: flex; align-items: center;">Cuttable:
                 <input type="checkbox" id="cuttable" name="cuttable" style="margin-left: 10px;">
             </label>

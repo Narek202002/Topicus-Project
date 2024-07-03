@@ -1,7 +1,8 @@
+let baseUrl = window.location.origin;
 let lessons = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -11,17 +12,17 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'teacher') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 document.addEventListener('DOMContentLoaded', function () {
@@ -166,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Fetch lessons from API and add them as events to the calendar
-    fetch('http://localhost:8080/somtoday/api/lessons/teacher', {
+    fetch(`${baseUrl}/somtoday/api/lessons/teacher`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -194,5 +195,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 document.getElementById('logout').addEventListener('click', function() {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 })

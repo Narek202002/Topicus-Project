@@ -1,7 +1,8 @@
+let baseUrl = window.location.origin;
 let classes = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -11,21 +12,21 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'teacher') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 
-fetch('http://localhost:8080/somtoday/api/classes', {
+fetch(`${baseUrl}/somtoday/api/classes`, {
     method: 'GET',
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -88,7 +89,7 @@ function addStudent(id) {
     const studentName = document.getElementById('new-' + id + '-student').value;
     const firstName = studentName.split(' ')[0];
     const lastName = studentName.split(' ')[1];
-    fetch('http://localhost:8080/somtoday/api/classes/' + id + '/students', {
+    fetch(`${baseUrl}/somtoday/api/classes/` + id + `/students`, {
         method: 'POST',
         headers: {
             Authorization: 'Bearer ' + sessionStorage.getItem('token'),
@@ -107,7 +108,7 @@ function addStudent(id) {
 }
 
 function deleteStudent(classId, studentId) {
-    fetch('http://localhost:8080/somtoday/api/classes/' + classId + '/students/' + studentId, {
+    fetch(`${baseUrl}/somtoday/api/classes/` + classId + `/students/` + studentId, {
         method: 'DELETE',
         headers: {
             Authorization: 'Bearer ' + sessionStorage.getItem('token')
@@ -135,20 +136,8 @@ function addClass() {
     }
 }
 
-// Handle the submission of the new class name
-// function submitNewClass() {
-//     var className = document.getElementById('newClassName').value.trim();
-//     if (className !== '') {
-//         createClass(className);
-//         document.getElementById('addClassModal').style.display = 'none';
-//         document.getElementById('newClassName').value = ''; // Clear the input for next use
-//     } else {
-//         alert('Please enter a valid class name.'); // Consider in-modal feedback instead of alert
-//     }
-// }
-
 function createClass(className) {
-    fetch('http://localhost:8080/somtoday/api/classes', {
+    fetch(`${baseUrl}/somtoday/api/classes`, {
         method: 'POST',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
@@ -199,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Delete class functionality
 function deleteClass(id, classElement) {
-    fetch('http://localhost:8080/somtoday/api/classes/' + id, {
+    fetch(`${baseUrl}/somtoday/api/classes/` + id, {
         method: 'DELETE',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -224,7 +213,7 @@ function deleteClass(id, classElement) {
 // Logout functionality
 document.getElementById('logout').addEventListener('click', function (event) {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 });
 
 document.getElementById('newClassForm').addEventListener('submit', function (event) {

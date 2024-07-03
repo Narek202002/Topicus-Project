@@ -1,4 +1,4 @@
-// Get the modal
+let baseUrl = window.location.origin;
 let homeworkItems = {};
 var modal = document.getElementById("addHomeworkModal");
 
@@ -12,7 +12,7 @@ const classId = new URLSearchParams(window.location.search).get('classId');
 // Verify the user is a teacher
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method : 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -22,22 +22,22 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'teacher') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 
 // Fetch homework items from the server
-fetch('http://localhost:8080/somtoday/api/homework/' + classId, {
+fetch(`${baseUrl}/somtoday/api/homework/` + classId, {
     method: 'GET',
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -86,7 +86,7 @@ function createHomeworkRow(homework) {
 }
 
 function deleteHomework(id) {
-    fetch(`http://localhost:8080/somtoday/api/homework/${id}`, {
+    fetch(`${baseUrl}/somtoday/api/homework/${id}`, {
         method: 'DELETE',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -111,7 +111,7 @@ document.getElementById('addHomeworkForm').addEventListener('submit', function(e
     let is_cuttable = document.getElementById('cuttable').checked;
     console.log(dueDate, duration, description);
     //Call to API to add the homework to the database
-    fetch('http://localhost:8080/somtoday/api/homework/add', {
+    fetch(`${baseUrl}/somtoday/api/homework/add`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -140,5 +140,5 @@ document.getElementById('addHomeworkForm').addEventListener('submit', function(e
 // Add event listener for the log out button. When clicked, remove the token from the session storage and redirect to the login page
 document.getElementById('logout').addEventListener('click', function() {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 });

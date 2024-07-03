@@ -1,7 +1,8 @@
+let baseUrl = window.location.origin;
 let homeworkItems = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -11,21 +12,21 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'student') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 
-fetch('http://localhost:8080/somtoday/api/homework', {
+fetch(`${baseUrl}/somtoday/api/homework`, {
     method: 'GET',
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -143,7 +144,7 @@ function addToCalendar(id, studentHomeworkId) {
         event.preventDefault(); // Prevent the default form submission
         let day = document.getElementById('calendarDay').value;
         let time = document.getElementById('calendarTime').value;
-        fetch(`http://localhost:8080/somtoday/api/homework/calendar`, {
+        fetch(`${baseUrl}/somtoday/api/homework/calendar`, {
             method: 'PUT',
             headers: {
                 Authorization: 'Bearer ' + sessionStorage.getItem('token'),
@@ -174,7 +175,7 @@ function addToCalendar(id, studentHomeworkId) {
 }
 
 function removeFromCalendar(studentHomeworkId) {
-    fetch(`http://localhost:8080/somtoday/api/homework/calendar/${studentHomeworkId}`, {
+    fetch(`${baseUrl}/somtoday/api/homework/calendar/${studentHomeworkId}`, {
         method: 'DELETE',
         headers: {
             Authorization: 'Bearer ' + sessionStorage.getItem('token')
@@ -203,7 +204,7 @@ window.onclick = function (event) {
 
 document.getElementById('logout').addEventListener('click', function () {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = '${baseUrl}/somtoday/login.html';
 });
 
 function createHomeworkTable() {
@@ -254,7 +255,7 @@ function cutButton(isCuttable, id, time_indication) {
 }
 
 function completeHomework(id) {
-    fetch(`http://localhost:8080/somtoday/api/homework/${id}`, {
+    fetch(`${baseUrl}/somtoday/api/homework/${id}`, {
         method: 'PUT',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
@@ -296,7 +297,7 @@ function cutHomework(HomeworkId, time_indication) {
             alert('The number of partitions must be at least 2 and greater than the time indication of the homework. Please try again.');
             return;
         }
-        fetch(`http://localhost:8080/somtoday/api/homework/split`, {
+        fetch(`${baseUrl}/somtoday/api/homework/split`, {
             method: 'POST',
             headers: {
                 Authorization: 'Bearer ' + sessionStorage.getItem('token'),

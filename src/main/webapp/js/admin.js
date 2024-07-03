@@ -1,6 +1,7 @@
+let baseUrl = window.location.origin;
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method : 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -10,23 +11,23 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'admin') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 
 document.getElementById("logout").addEventListener("click", function (event) {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 });
 
 document.getElementById("createAccountForm").addEventListener("submit", function (event) {
@@ -37,7 +38,7 @@ document.getElementById("createAccountForm").addEventListener("submit", function
     let password = document.getElementById("password").value;
     let role = document.getElementById("role").value;
 
-    fetch('http://localhost:8080/somtoday/api/auth/register', {
+    fetch(`${baseUrl}/somtoday/api/auth/register`, {
         method: 'POST',
         headers: {
             'AUTHORIZATION': 'Bearer ' + sessionStorage.getItem('token'),
@@ -56,5 +57,5 @@ document.getElementById("createAccountForm").addEventListener("submit", function
 
 document.getElementById('logout').addEventListener('click', function (event) {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 });

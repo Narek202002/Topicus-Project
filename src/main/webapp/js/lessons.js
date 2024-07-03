@@ -1,7 +1,8 @@
 let lessons = {};
+let baseUrl = window.location.origin;
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -11,22 +12,22 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'teacher') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 const classId = new URLSearchParams(window.location.search).get('classId');
 // Fetch lessons from the server
-fetch('http://localhost:8080/somtoday/api/lessons/' + classId, {
+fetch(`${baseUrl}/somtoday/api/lessons/` + classId, {
     method: 'GET',
     headers: {
         'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -79,7 +80,7 @@ document.getElementById('addLesson').addEventListener('submit', function (event)
     const duration = document.getElementById('lessonDuration').value;
 
     if (date && time && duration) {
-        fetch('http://localhost:8080/somtoday/api/lessons', {
+        fetch(`${baseUrl}/somtoday/api/lessons`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -124,11 +125,11 @@ window.onclick = function(event) {
 }
 document.getElementById('logout').addEventListener('click', function (event) {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = '${baseUrl}/somtoday/login.html';
 });
 
 function deleteLesson(lessonId) {
-    fetch('http://localhost:8080/somtoday/api/lessons/' + lessonId, {
+    fetch(`${baseUrl}/somtoday/api/lessons/` + lessonId, {
         method: 'DELETE',
         headers: {
             Authorization: 'Bearer ' + sessionStorage.getItem('token')

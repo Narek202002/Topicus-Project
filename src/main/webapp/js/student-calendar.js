@@ -1,7 +1,8 @@
+let baseUrl = window.location.origin;
 let calendarHomework = {};
 window.onload = function () {
     let token = sessionStorage.getItem('token');
-    fetch('http://localhost:8080/somtoday/api/auth/verify', {
+    fetch(`${baseUrl}/somtoday/api/auth/verify`, {
         method : 'GET',
         headers: {
             'Authorization': 'Bearer ' + token
@@ -11,17 +12,17 @@ window.onload = function () {
             return response.json();
         } else {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).then(data => {
         if (data.role !== 'student') {
             console.log('Unauthorized user, redirecting to login page');
-            window.location.href = 'http://localhost:8080/somtoday/login.html';
+            window.location.href = `${baseUrl}/somtoday/login.html`;
         }
     }).catch(error => {
         console.error('Error:', error);
         alert('Error: ' + error.message);
-        window.location.href = 'http://localhost:8080/somtoday/login.html'
+        window.location.href = `${baseUrl}/somtoday/login.html`
     });
 }
 document.addEventListener('DOMContentLoaded', function() {
@@ -167,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Example usage: add an event
-    fetch('http://localhost:8080/somtoday/api/lessons/student', {
+    fetch(`${baseUrl}/somtoday/api/lessons/student`, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + sessionStorage.getItem('token')
@@ -184,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
         lessons.forEach(lesson => {
             addEvent(new Date(lesson.date), parseInt(lesson.start_time.split(":")[0])+1, lesson.duration, lesson.className, "", "#4f94d4");
         })}
-        fetch('http://localhost:8080/somtoday/api/homework/calendar', {
+        fetch(`${baseUrl}/somtoday/api/homework/calendar`, {
             method: 'GET',
             headers: {
                 Authorization: 'Bearer ' + sessionStorage.getItem('token')
@@ -210,5 +211,5 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 document.getElementById('logout').addEventListener('click', function() {
     sessionStorage.removeItem('token');
-    window.location.href = 'http://localhost:8080/somtoday/login.html';
+    window.location.href = `${baseUrl}/somtoday/login.html`;
 })});
